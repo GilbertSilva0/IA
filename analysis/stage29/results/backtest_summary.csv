@@ -1,0 +1,26 @@
+series,target,origin,best_mae_pp,worst_mae_pp,best_coverage
+Etapa 21 base_seed0 BC16 (treino),contato no treino,40,15.833333333333325,42.508026169221424,0.3333333333333333
+Etapa 21 base_seed0 BC16 (treino),contato no treino,60,19.99999999999999,21.94501985248445,1.0
+Etapa 21 base_seed1 BC16 (treino),contato no treino,40,15.453943689798802,29.999999999999993,0.5
+Etapa 21 base_seed1 BC16 (treino),contato no treino,60,3.4625213374565376,21.666666666666668,1.0
+Etapa 21 base_seed2 BC16 (treino),contato no treino,40,11.724280530767356,31.25000000000001,0.75
+Etapa 21 base_seed2 BC16 (treino),contato no treino,60,8.775220377743048,33.33333333333332,1.0
+Etapa 21 uvf_seed0 BC16 (treino),contato no treino,40,13.144468938166328,34.99999999999999,0.6666666666666666
+Etapa 21 uvf_seed0 BC16 (treino),contato no treino,60,9.84107689714781,27.500000000000004,0.5
+Etapa 21 uvf_seed1 BC16 (treino),contato no treino,40,6.250000000000002,29.282165603347988,1.0
+Etapa 21 uvf_seed1 BC16 (treino),contato no treino,60,4.567217054319564,15.000000000000016,1.0
+Etapa 21 uvf_seed2 BC16 (treino),contato no treino,40,9.356990527086824,38.33333333333333,1.0
+Etapa 21 uvf_seed2 BC16 (treino),contato no treino,60,10.192057746588816,28.66666666666668,1.0
+Etapa 24D base (treino),contato no treino,40,3.333333333333334,49.68462291766107,1.0
+Etapa 24D base (treino),contato no treino,60,1.861160205079411,9.999999999999998,1.0
+Etapa 27 UVF (avaliações),contato determinístico,40,20.0,54.64657325132413,0.5
+Etapa 27 UVF (avaliações),contato determinístico,60,9.107142857142856,59.66735255032249,0.8571428571428571
+Etapa 27 UVF (avaliações),contato determinístico,100,9.0,55.38537755086921,1.0
+Etapa 27 UVF (treino),contato no treino,40,21.711929577681644,35.14725207465374,0.5
+Etapa 27 UVF (treino),contato no treino,60,10.714285714285714,41.277845749297,0.8571428571428571
+Etapa 27 UVF (treino),contato no treino,100,9.000000000000005,37.22037097381003,1.0
+Etapa 27 UVF (treino),contato no treino,140,7.380952380952377,16.666666666666675,1.0
+Etapa 7 base v1 (treino),contato no treino,107,13.357736240913809,85.74859132127072,0.1111111111111111
+Etapa 7 base v1 (treino),contato no treino,200,24.27777777777778,90.89806869963843,0.05555555555555555
+Etapa 7 base v1 (treino),contato no treino,300,29.3921568627451,89.84473803812104,0.058823529411764705
+Etapa 7 base v1 (treino),contato no treino,500,10.989847841294045,33.432068161290616,0.2

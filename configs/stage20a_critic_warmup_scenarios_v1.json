@@ -1,0 +1,800 @@
+{
+  "schema_version": 1,
+  "suite_id": "stage20a_critic_warmup_scenarios_v1",
+  "reserved_final_scenarios_used": false,
+  "categories": [
+    "clear_line",
+    "blocked_line",
+    "offset_target",
+    "reverse_heading",
+    "ball_near_wall"
+  ],
+  "purpose": "Coleta física com Actor 16D congelado para aquecer e calibrar o Critic (Etapa 20A).",
+  "seed_range": {
+    "first": 2010000,
+    "last": 2014003
+  },
+  "split_rule": "índice 3 de cada categoria = calibration_holdout (5); demais = critic_train (15)",
+  "scenarios": [
+    {
+      "scenario_id": "s20a-warmup-clear_line-000",
+      "category": "clear_line",
+      "seed": 2010000,
+      "agent": {
+        "x": 0.5952066663560179,
+        "y": -0.3972272627998388,
+        "orientation_rad": 1.7644979171536699
+      },
+      "target": {
+        "x": -0.07393867443304925,
+        "y": 0.32221427176769935
+      },
+      "obstacles": [
+        {
+          "x": 0.5629896843419989,
+          "y": 0.27244283084359067,
+          "orientation_rad": 2.1962822512155435
+        },
+        {
+          "x": -0.4140676280938945,
+          "y": 0.2608012914857385,
+          "orientation_rad": -2.6552443314273213
+        },
+        {
+          "x": -0.5015747791459758,
+          "y": 0.021388170610220802,
+          "orientation_rad": 1.9076607859172157
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.5554912651399557,
+        "min_obstacle_clearance_to_line_m": 0.34562878824764287,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.3277857282323007,
+        "initial_distance_m": 0.9825230830675741
+      },
+      "split": "critic_train"
+    },
+    {
+      "scenario_id": "s20a-warmup-clear_line-001",
+      "category": "clear_line",
+      "seed": 2010001,
+      "agent": {
+        "x": 0.20540109002637608,
+        "y": 0.042418411447253224,
+        "orientation_rad": 3.1324889635427375
+      },
+      "target": {
+        "x": -0.2172697961038555,
+        "y": -0.2073455580246123
+      },
+      "obstacles": [
+        {
+          "x": 0.5173451229805809,
+          "y": 0.21470060928184653,
+          "orientation_rad": 2.8515932114482263
+        },
+        {
+          "x": 0.2399873098919626,
+          "y": -0.2137567610974277,
+          "orientation_rad": -0.6866303154127178
+        },
+        {
+          "x": -0.01189856857654803,
+          "y": 0.3044182846156853,
+          "orientation_rad": 1.8287973065139216
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.5428187213803092,
+        "min_obstacle_clearance_to_line_m": 0.2381423380343182,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.4426544419753877,
+        "initial_distance_m": 0.4909508309682938
+      },
+      "split": "critic_train"
+    },
+    {
+      "scenario_id": "s20a-warmup-clear_line-002",
+      "category": "clear_line",
+      "seed": 2010002,
+      "agent": {
+        "x": 0.4323465138925827,
+        "y": -0.45775866478395233,
+        "orientation_rad": -2.9855369127610745
+      },
+      "target": {
+        "x": -0.19142731642862237,
+        "y": -0.03915838442868724
+      },
+      "obstacles": [
+        {
+          "x": 0.417601455293806,
+          "y": -0.1835480742336767,
+          "orientation_rad": -2.599402788867064
+        },
+        {
+          "x": 0.5695953371019448,
+          "y": 0.3187076152806966,
+          "orientation_rad": -2.465264412239155
+        },
+        {
+          "x": -0.4723280094749359,
+          "y": 0.28822831845119357,
+          "orientation_rad": 1.9149003602329167
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.7471054507770136,
+        "min_obstacle_clearance_to_line_m": 0.21947603229321283,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.5585726835713776,
+        "initial_distance_m": 0.751212344219059
+      },
+      "split": "critic_train"
+    },
+    {
+      "scenario_id": "s20a-warmup-clear_line-003",
+      "category": "clear_line",
+      "seed": 2010003,
+      "agent": {
+        "x": 0.142718832692182,
+        "y": 0.4095986762428091,
+        "orientation_rad": -2.6377361465514486
+      },
+      "target": {
+        "x": -0.11567800191988897,
+        "y": 0.15527847770201175
+      },
+      "obstacles": [
+        {
+          "x": 0.4984517822233433,
+          "y": 0.28351210353698597,
+          "orientation_rad": -0.06410143343943853
+        },
+        {
+          "x": -0.007153209089840962,
+          "y": -0.4839195884775501,
+          "orientation_rad": 3.0161255795323045
+        },
+        {
+          "x": -0.44889202335314293,
+          "y": 0.3699529218150598,
+          "orientation_rad": -1.8020397296784394
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.27359077916206725,
+        "min_obstacle_clearance_to_line_m": 0.3774172163519314,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.49472152229798827,
+        "initial_distance_m": 0.3625571506995394
+      },
+      "split": "calibration_holdout"
+    },
+    {
+      "scenario_id": "s20a-warmup-blocked_line-000",
+      "category": "blocked_line",
+      "seed": 2011000,
+      "agent": {
+        "x": -0.5132195460106851,
+        "y": 0.15615450816494125,
+        "orientation_rad": 0.6642191907907624
+      },
+      "target": {
+        "x": 0.07061355195656993,
+        "y": 0.3583823618937675
+      },
+      "obstacles": [
+        {
+          "x": -0.18376744970202036,
+          "y": 0.3095769185119843,
+          "orientation_rad": 2.210672118272905
+        },
+        {
+          "x": -0.518267826600259,
+          "y": -0.3955978881457529,
+          "orientation_rad": 2.662251969952326
+        },
+        {
+          "x": 0.23471187305254437,
+          "y": -0.13100183929356424,
+          "orientation_rad": -1.8660922208855049
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.33077333830264033,
+        "min_obstacle_clearance_to_line_m": 0.0371419157894791,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.29161763810623254,
+        "initial_distance_m": 0.617865026608409
+      },
+      "split": "critic_train"
+    },
+    {
+      "scenario_id": "s20a-warmup-blocked_line-001",
+      "category": "blocked_line",
+      "seed": 2011001,
+      "agent": {
+        "x": 0.4650146575631745,
+        "y": -0.2950453240015971,
+        "orientation_rad": -3.018180057351549
+      },
+      "target": {
+        "x": -0.47572965959617486,
+        "y": 0.32367997229601597
+      },
+      "obstacles": [
+        {
+          "x": -0.17168837327675454,
+          "y": 0.11723256684549105,
+          "orientation_rad": -2.800154410008118
+        },
+        {
+          "x": -0.09364131295978728,
+          "y": -0.47095834333870745,
+          "orientation_rad": -2.5407458479845557
+        },
+        {
+          "x": 0.38643185321766105,
+          "y": 0.23444957803182076,
+          "orientation_rad": -1.9062633088155212
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.7051801282267134,
+        "min_obstacle_clearance_to_line_m": 0.00541413948950174,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.27427034040382514,
+        "initial_distance_m": 1.1259755159621276
+      },
+      "split": "critic_train"
+    },
+    {
+      "scenario_id": "s20a-warmup-blocked_line-002",
+      "category": "blocked_line",
+      "seed": 2011002,
+      "agent": {
+        "x": -0.49729845992813765,
+        "y": 0.4575377335564539,
+        "orientation_rad": -1.6300682162201676
+      },
+      "target": {
+        "x": -0.2880016188742674,
+        "y": -0.12070185418754786
+      },
+      "obstacles": [
+        {
+          "x": -0.36170848214074663,
+          "y": 0.15577631660395264,
+          "orientation_rad": 1.5102559212807058
+        },
+        {
+          "x": 0.5216545394510222,
+          "y": 0.1560190521448973,
+          "orientation_rad": -0.2603036950148576
+        },
+        {
+          "x": 0.1483919492594089,
+          "y": -0.32957656192467766,
+          "orientation_rad": 1.6013441636669388
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.4065572921865006,
+        "min_obstacle_clearance_to_line_m": 0.024791816236323882,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.4619983811257326,
+        "initial_distance_m": 0.6149521839212234
+      },
+      "split": "critic_train"
+    },
+    {
+      "scenario_id": "s20a-warmup-blocked_line-003",
+      "category": "blocked_line",
+      "seed": 2011003,
+      "agent": {
+        "x": 0.5762918149076884,
+        "y": 0.16986022967425718,
+        "orientation_rad": -2.5903807487889057
+      },
+      "target": {
+        "x": -0.19076817103004073,
+        "y": -0.3235409291194421
+      },
+      "obstacles": [
+        {
+          "x": 0.22023318163915143,
+          "y": -0.07762452136612057,
+          "orientation_rad": -1.2929192974841324
+        },
+        {
+          "x": 0.05130759798618245,
+          "y": -0.42605096850267954,
+          "orientation_rad": -0.11356478697301187
+        },
+        {
+          "x": 0.24880834809268226,
+          "y": 0.48720593225089914,
+          "orientation_rad": -0.779893465216781
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.02039411898603527,
+        "min_obstacle_clearance_to_line_m": 0.01552106577314422,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.3264590708805579,
+        "initial_distance_m": 0.9120448045604748
+      },
+      "split": "calibration_holdout"
+    },
+    {
+      "scenario_id": "s20a-warmup-offset_target-000",
+      "category": "offset_target",
+      "seed": 2012000,
+      "agent": {
+        "x": 0.30404713731466204,
+        "y": 0.247288770920721,
+        "orientation_rad": -0.38584773130530037
+      },
+      "target": {
+        "x": 0.037044733513971195,
+        "y": -0.32798714225496894
+      },
+      "obstacles": [
+        {
+          "x": -0.10808295231579979,
+          "y": 0.31896040344205456,
+          "orientation_rad": 2.1387367289709047
+        },
+        {
+          "x": 0.3808126478661701,
+          "y": -0.4558303371939415,
+          "orientation_rad": -1.6879691373065884
+        },
+        {
+          "x": -0.4875661069336177,
+          "y": 0.42594614327445623,
+          "orientation_rad": 0.13924790233868034
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.6194901219343385,
+        "min_obstacle_clearance_to_line_m": 0.36564050043020113,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.3220128577450311,
+        "initial_distance_m": 0.6342181485226287
+      },
+      "split": "critic_train"
+    },
+    {
+      "scenario_id": "s20a-warmup-offset_target-001",
+      "category": "offset_target",
+      "seed": 2012001,
+      "agent": {
+        "x": 0.23869202630002606,
+        "y": 0.42357682516251816,
+        "orientation_rad": 1.1734115192652386
+      },
+      "target": {
+        "x": 0.5843354500459442,
+        "y": 0.16947122773677992
+      },
+      "obstacles": [
+        {
+          "x": -0.19460310863931052,
+          "y": -0.23833665705881368,
+          "orientation_rad": 0.7685462544609951
+        },
+        {
+          "x": -0.3863518260310962,
+          "y": 0.48153690072770683,
+          "orientation_rad": -0.37855657978051305
+        },
+        {
+          "x": -0.20403972604598258,
+          "y": 0.28017376248575987,
+          "orientation_rad": -2.346247224829364
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.807351647317754,
+        "min_obstacle_clearance_to_line_m": 0.46537709754611023,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.16566454995405577,
+        "initial_distance_m": 0.428997705147582
+      },
+      "split": "critic_train"
+    },
+    {
+      "scenario_id": "s20a-warmup-offset_target-002",
+      "category": "offset_target",
+      "seed": 2012002,
+      "agent": {
+        "x": 0.3424672346318398,
+        "y": -0.3567810136195656,
+        "orientation_rad": -2.5771789413308532
+      },
+      "target": {
+        "x": -0.3202188226881891,
+        "y": 0.3671287381383166
+      },
+      "obstacles": [
+        {
+          "x": 0.5732381120806157,
+          "y": 0.2822852558157216,
+          "orientation_rad": 2.459621403974804
+        },
+        {
+          "x": -0.2070450300034572,
+          "y": -0.1767796372723287,
+          "orientation_rad": 0.15150502987663073
+        },
+        {
+          "x": -0.5401521058460552,
+          "y": -0.44989425872916144,
+          "orientation_rad": -0.9057053231310732
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.393937174351292,
+        "min_obstacle_clearance_to_line_m": 0.28378371779694855,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.28287126186168343,
+        "initial_distance_m": 0.9814265837323356
+      },
+      "split": "critic_train"
+    },
+    {
+      "scenario_id": "s20a-warmup-offset_target-003",
+      "category": "offset_target",
+      "seed": 2012003,
+      "agent": {
+        "x": 0.34620272507842154,
+        "y": 0.31256490584198937,
+        "orientation_rad": -0.7546344207267808
+      },
+      "target": {
+        "x": -0.49929205200700666,
+        "y": -0.21029012810334324
+      },
+      "obstacles": [
+        {
+          "x": 0.008200446926371452,
+          "y": -0.10899668865017809,
+          "orientation_rad": -1.7050720223366926
+        },
+        {
+          "x": 0.5913992028140006,
+          "y": 0.1656853726730979,
+          "orientation_rad": 1.3679539515127725
+        },
+        {
+          "x": -0.18618967742088627,
+          "y": 0.48367497498905854,
+          "orientation_rad": -1.4506680111215409
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.833118158949635,
+        "min_obstacle_clearance_to_line_m": 0.1807681023594081,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.25070794799299334,
+        "initial_distance_m": 0.9941020091523368
+      },
+      "split": "calibration_holdout"
+    },
+    {
+      "scenario_id": "s20a-warmup-reverse_heading-000",
+      "category": "reverse_heading",
+      "seed": 2013000,
+      "agent": {
+        "x": -0.2251020977531149,
+        "y": 0.19989237462459541,
+        "orientation_rad": 2.3947168682990645
+      },
+      "target": {
+        "x": 0.0916607951492674,
+        "y": -0.42175731719359066
+      },
+      "obstacles": [
+        {
+          "x": 0.1985863701721189,
+          "y": 0.044648123682292984,
+          "orientation_rad": 1.6087914653322501
+        },
+        {
+          "x": 0.3680015630823913,
+          "y": -0.22261207156642404,
+          "orientation_rad": -2.7889272937481224
+        },
+        {
+          "x": -0.2643547940103917,
+          "y": -0.4066169447846575,
+          "orientation_rad": 2.264001523523656
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.788932150898595,
+        "min_obstacle_clearance_to_line_m": 0.307022783300893,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.22824268280640936,
+        "initial_distance_m": 0.6977012753733017
+      },
+      "split": "critic_train"
+    },
+    {
+      "scenario_id": "s20a-warmup-reverse_heading-001",
+      "category": "reverse_heading",
+      "seed": 2013001,
+      "agent": {
+        "x": 0.37708684380922197,
+        "y": 0.3250068578241406,
+        "orientation_rad": 0.31750000683510704
+      },
+      "target": {
+        "x": -0.03339964795793815,
+        "y": 0.13409547895834206
+      },
+      "obstacles": [
+        {
+          "x": -0.5288831215073795,
+          "y": -0.34535608798190287,
+          "orientation_rad": -2.285104977082727
+        },
+        {
+          "x": -0.4594489450659689,
+          "y": 0.11868583508779929,
+          "orientation_rad": -0.3062966628129655
+        },
+        {
+          "x": -0.28843836222872654,
+          "y": 0.3933202634982469,
+          "orientation_rad": 2.2944448854025286
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 3.0237645629902183,
+        "min_obstacle_clearance_to_line_m": 0.363651254221207,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.515904521041658,
+        "initial_distance_m": 0.45270996731213164
+      },
+      "split": "critic_train"
+    },
+    {
+      "scenario_id": "s20a-warmup-reverse_heading-002",
+      "category": "reverse_heading",
+      "seed": 2013002,
+      "agent": {
+        "x": -0.09354849205225524,
+        "y": -0.4840364028838535,
+        "orientation_rad": -0.1836882236678723
+      },
+      "target": {
+        "x": -0.4957573924880847,
+        "y": -0.3694983661422788
+      },
+      "obstacles": [
+        {
+          "x": -0.32619471089859636,
+          "y": 0.37842641966815926,
+          "orientation_rad": -2.4609816875063246
+        },
+        {
+          "x": -0.024312192320936732,
+          "y": 0.19818013195374562,
+          "orientation_rad": 0.9232270006848688
+        },
+        {
+          "x": -0.36960109570546307,
+          "y": -0.012178655938967053,
+          "orientation_rad": -0.13376501488978354
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 3.047852136165981,
+        "min_obstacle_clearance_to_line_m": 0.3782089628346797,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.2542426075119153,
+        "initial_distance_m": 0.41819966696592825
+      },
+      "split": "critic_train"
+    },
+    {
+      "scenario_id": "s20a-warmup-reverse_heading-003",
+      "category": "reverse_heading",
+      "seed": 2013003,
+      "agent": {
+        "x": -0.08097633986934083,
+        "y": 0.06112796972179768,
+        "orientation_rad": -2.509148328238826
+      },
+      "target": {
+        "x": 0.37319814948044194,
+        "y": 0.23390906384499854
+      },
+      "obstacles": [
+        {
+          "x": 0.2163839305151518,
+          "y": -0.3446958958536892,
+          "orientation_rad": -0.17386008764018035
+        },
+        {
+          "x": 0.025400018553525805,
+          "y": 0.4968341207901953,
+          "orientation_rad": -3.1286701400660477
+        },
+        {
+          "x": -0.33203410342639,
+          "y": -0.11922561706478818,
+          "orientation_rad": -1.3701602612576727
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.8726700523648705,
+        "min_obstacle_clearance_to_line_m": 0.3091236272255063,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.37680185051955806,
+        "initial_distance_m": 0.48592980281368453
+      },
+      "split": "calibration_holdout"
+    },
+    {
+      "scenario_id": "s20a-warmup-ball_near_wall-000",
+      "category": "ball_near_wall",
+      "seed": 2014000,
+      "agent": {
+        "x": 0.07055527691883112,
+        "y": 0.04452636604636995,
+        "orientation_rad": -0.3360274287854814
+      },
+      "target": {
+        "x": -0.14510747430032644,
+        "y": -0.5634011432543631
+      },
+      "obstacles": [
+        {
+          "x": -0.23081892273969307,
+          "y": -0.24218604383491837,
+          "orientation_rad": -2.503170770654706
+        },
+        {
+          "x": 0.5449706405939475,
+          "y": 0.3304156999152579,
+          "orientation_rad": -2.1119956062355607
+        },
+        {
+          "x": 0.19626402018039157,
+          "y": 0.39252088105801275,
+          "orientation_rad": 0.16360247317825705
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.575669742770347,
+        "min_obstacle_clearance_to_line_m": 0.18817293178095973,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.08659885674563694,
+        "initial_distance_m": 0.6450475012183282
+      },
+      "split": "critic_train"
+    },
+    {
+      "scenario_id": "s20a-warmup-ball_near_wall-001",
+      "category": "ball_near_wall",
+      "seed": 2014001,
+      "agent": {
+        "x": 0.28317585286416325,
+        "y": -0.07196439551269751,
+        "orientation_rad": 2.485756224724409
+      },
+      "target": {
+        "x": -0.6462653318065902,
+        "y": -0.37483393904324636
+      },
+      "obstacles": [
+        {
+          "x": 0.21444044637368787,
+          "y": -0.33035492272653066,
+          "orientation_rad": -2.4160917617558204
+        },
+        {
+          "x": -0.4861132444772664,
+          "y": -0.029986281927397496,
+          "orientation_rad": -0.31408554943049793
+        },
+        {
+          "x": -0.4184044529522825,
+          "y": 0.3629416378374728,
+          "orientation_rad": 1.8037853754426134
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.970847760561955,
+        "min_obstacle_clearance_to_line_m": 0.2243797688107305,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.10373466819340982,
+        "initial_distance_m": 0.9775432860802515
+      },
+      "split": "critic_train"
+    },
+    {
+      "scenario_id": "s20a-warmup-ball_near_wall-002",
+      "category": "ball_near_wall",
+      "seed": 2014002,
+      "agent": {
+        "x": 0.22218429627071878,
+        "y": 0.1066579229194774,
+        "orientation_rad": -0.6516909822977759
+      },
+      "target": {
+        "x": -0.6492471843430067,
+        "y": -0.4398248786643251
+      },
+      "obstacles": [
+        {
+          "x": -0.2290850519385837,
+          "y": -0.014737797374130168,
+          "orientation_rad": -3.0673675425661036
+        },
+        {
+          "x": 0.5025516358685292,
+          "y": -0.4209407776269335,
+          "orientation_rad": -2.6926085303493204
+        },
+        {
+          "x": -0.4019544855134036,
+          "y": 0.2544432681129003,
+          "orientation_rad": -3.1081883165009847
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.9297869806775267,
+        "min_obstacle_clearance_to_line_m": 0.13690615045772359,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.10075281565699334,
+        "initial_distance_m": 1.0286089042155486
+      },
+      "split": "critic_train"
+    },
+    {
+      "scenario_id": "s20a-warmup-ball_near_wall-003",
+      "category": "ball_near_wall",
+      "seed": 2014003,
+      "agent": {
+        "x": 0.03454369119909828,
+        "y": -0.36686261868906456,
+        "orientation_rad": -1.1365667732078601
+      },
+      "target": {
+        "x": -0.39000119348592766,
+        "y": -0.5217240734297612
+      },
+      "obstacles": [
+        {
+          "x": 0.512786971604919,
+          "y": 0.05381008613086424,
+          "orientation_rad": 2.148499563202729
+        },
+        {
+          "x": -0.020262054261424245,
+          "y": 0.3855682746443,
+          "orientation_rad": -0.6837102202217653
+        },
+        {
+          "x": -0.5431058779423269,
+          "y": -0.13457410363972944,
+          "orientation_rad": -3.1011060755114443
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.655253549230745,
+        "min_obstacle_clearance_to_line_m": 0.41632456510625954,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.12827592657023879,
+        "initial_distance_m": 0.4519075450538825
+      },
+      "split": "calibration_holdout"
+    }
+  ]
+}

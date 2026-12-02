@@ -1,0 +1,7 @@
+run_key,variant,seed,episodes,target,source_summary_status,process_alive_at_capture,guard_events,successes,obstacle_collisions,wall_collisions,timeouts,environment_steps,update_steps
+td3bc_base_seed0,base,0,2000,2000,completed,False,0,1788,68,140,4,69191,69191
+td3bc_uvf_seed0,uvf,0,2000,2000,completed,False,0,1821,42,120,17,77766,77766
+td3bc_base_seed1,base,1,2000,2000,completed,False,0,1847,46,91,16,78785,78785
+td3bc_uvf_seed1,uvf,1,2000,2000,completed,False,0,1795,54,141,10,73867,73867
+td3bc_base_seed2,base,2,2000,2000,completed,False,0,1853,40,96,11,72928,72928
+td3bc_uvf_seed2,uvf,2,2000,2000,completed,False,0,1809,60,114,17,76398,76398

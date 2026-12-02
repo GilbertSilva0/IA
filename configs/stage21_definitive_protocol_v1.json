@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "protocol_id": "stage21-ddpg-definitive-12k-v1",
+  "status": "prepared_not_executed",
+  "created_utc": "2026-11-12T02:39:50.841679+00:00",
+  "question": "DDPG base vs DDPG + shaping UVF, ambos iniciados no mesmo Actor BC16 (imitação do UVF, que recebe a direção UVF na observação 16D) e com Critics aquecidos de forma equivalente.",
+  "declared_initialization": {
+    "actor": "BC16 (Etapa 19B): Behavior Cloning do UVF, contrato observation_16_uvf; comum às duas variantes",
+    "bc16_cost": {
+      "expert_demonstration_episodes": 200,
+      "expert_transitions": 6126,
+      "supervised_updates": 1422,
+      "training_cpu_s": 8.7,
+      "note": "custo comum às duas variantes; a direção UVF está na entrada do Actor"
+    }
+  },
+  "actor": {
+    "checkpoint": "logs/stage19b_bc/training/bc16_round0/actor_best.pt",
+    "sha256": "9275eff2899a9020e1d28f5ad505a752853d3eaf5ddc7abe5aa4ce94bac4e9ee",
+    "weights_fingerprint": "ef001c8aa34ff3f28c1d7399c8b7c1dd0441ce0e37785e0c322393795bfd53c2",
+    "observation_contract": "observation_16_uvf",
+    "note": "o Actor recebe a direção UVF na observação (copia o UVF; ver STAGE19B)"
+  },
+  "warmup_dataset": {
+    "path": "data/stage20b/warmup_transitions_v1.npz",
+    "sha256": "dbd619c9ec4667138b8f50078f652ad53a493c29a0a70e1740b984b8abf5700a",
+    "transitions_used": 2249
+  },
+  "critic_initialization": {
+    "seed": null,
+    "critic_updates": 20000,
+    "tool": "tools/stage20b_prepare_initialization.py --protocol <este arquivo> --warmup-seed <run.warmup_seed>",
+    "evidence_and_limits": "20A: 2.000 atualizações insuficientes (propagação). 20A.2: estabilidade em 20.000, calibração ainda reprovada. Critic NÃO declarado calibrado."
+  },
+  "pairing_policy": {
+    "within_seed": "base e uvf com a mesma seed compartilham: cenários de treino (reset_seed = 10000000 + seed*100000 + episódio), seed do ruído e do replay, seed de aquecimento (2100+seed), dataset e número de atualizações do aquecimento. Diferem só na recompensa (e, por consequência, no Critic aquecido e no replay pré-preenchido).",
+    "across_seeds": "seeds 0,1,2 independentes: aquecimentos com seeds distintas (2100,2101,2102); nenhuma execução usa Critic, replay, otimizador ou checkpoint de outra.",
+    "warmup_data": "mesmo conjunto de 2.249 transições (Actor BC16 congelado, v2) para todas as execuções; cientificamente compatível porque todas partem do mesmo Actor"
+  },
+  "runs": [
+    {
+      "order": 1,
+      "run_id": "stage21_base_seed0",
+      "variant": "base",
+      "seed": 0,
+      "episodes": 2000,
+      "profile": "configs/stage21_ddpg_base_seed0_v1.json",
+      "profile_sha256": "664cc94c14b2ecaabaafefe489d81de851776d14fd3fd969482b3c31106a3958",
+      "guard": "configs/stage20b_guard_base_v1.json",
+      "guard_sha256": "a454b97cdb3b253454d8ffd98e906eadbdfe037c1ccd241f5965d217b6ac2a66",
+      "warmup_seed": 2100,
+      "init_dir": "logs/stage21/init/base_seed0",
+      "run_dir": "logs/stage21/runs/base_seed0"
+    },
+    {
+      "order": 2,
+      "run_id": "stage21_uvf_seed0",
+      "variant": "uvf",
+      "seed": 0,
+      "episodes": 2000,
+      "profile": "configs/stage21_ddpg_uvf_seed0_v1.json",
+      "profile_sha256": "754cb17f19d7024f85166e0802118bd3e7cabaa25dd54eb12b4e155a3a7c1d74",
+      "guard": "configs/stage20b_guard_uvf_v1.json",
+      "guard_sha256": "40f225bf4e8faadca5927823b608ced6b13264a03cfc70e5094fd485ef709e86",
+      "warmup_seed": 2100,
+      "init_dir": "logs/stage21/init/uvf_seed0",
+      "run_dir": "logs/stage21/runs/uvf_seed0"
+    },
+    {
+      "order": 3,
+      "run_id": "stage21_base_seed1",
+      "variant": "base",
+      "seed": 1,
+      "episodes": 2000,
+      "profile": "configs/stage21_ddpg_base_seed1_v1.json",
+      "profile_sha256": "3d43a74475e30be0266d1462a4b02a9c3fbd766fc68df745bc270e05041bf3c9",
+      "guard": "configs/stage20b_guard_base_v1.json",
+      "guard_sha256": "a454b97cdb3b253454d8ffd98e906eadbdfe037c1ccd241f5965d217b6ac2a66",
+      "warmup_seed": 2101,
+      "init_dir": "logs/stage21/init/base_seed1",
+      "run_dir": "logs/stage21/runs/base_seed1"
+    },
+    {
+      "order": 4,
+      "run_id": "stage21_uvf_seed1",
+      "variant": "uvf",
+      "seed": 1,
+      "episodes": 2000,
+      "profile": "configs/stage21_ddpg_uvf_seed1_v1.json",
+      "profile_sha256": "5cf34089bc309877022cab788ca2bc71034827970b33c0ee5c09226ee21aee35",
+      "guard": "configs/stage20b_guard_uvf_v1.json",
+      "guard_sha256": "40f225bf4e8faadca5927823b608ced6b13264a03cfc70e5094fd485ef709e86",
+      "warmup_seed": 2101,
+      "init_dir": "logs/stage21/init/uvf_seed1",
+      "run_dir": "logs/stage21/runs/uvf_seed1"
+    },
+    {
+      "order": 5,
+      "run_id": "stage21_base_seed2",
+      "variant": "base",
+      "seed": 2,
+      "episodes": 2000,
+      "profile": "configs/stage21_ddpg_base_seed2_v1.json",
+      "profile_sha256": "35f397596e88038953efd5534d1e9c06d3e679968a801f56d6a4d80703d6a7bc",
+      "guard": "configs/stage20b_guard_base_v1.json",
+      "guard_sha256": "a454b97cdb3b253454d8ffd98e906eadbdfe037c1ccd241f5965d217b6ac2a66",
+      "warmup_seed": 2102,
+      "init_dir": "logs/stage21/init/base_seed2",
+      "run_dir": "logs/stage21/runs/base_seed2"
+    },
+    {
+      "order": 6,
+      "run_id": "stage21_uvf_seed2",
+      "variant": "uvf",
+      "seed": 2,
+      "episodes": 2000,
+      "profile": "configs/stage21_ddpg_uvf_seed2_v1.json",
+      "profile_sha256": "7ca4380b93cffa047a5cee502569443394138636344f5ef99081590da4491121",
+      "guard": "configs/stage20b_guard_uvf_v1.json",
+      "guard_sha256": "40f225bf4e8faadca5927823b608ced6b13264a03cfc70e5094fd485ef709e86",
+      "warmup_seed": 2102,
+      "init_dir": "logs/stage21/init/uvf_seed2",
+      "run_dir": "logs/stage21/runs/uvf_seed2"
+    }
+  ],
+  "execution_order": "sequencial, na ordem de 'order'; uma instância do FIRASim",
+  "evaluation": {
+    "scenarios": "configs/stage20b_pilot_evaluation_scenarios_v1.json",
+    "scenarios_sha256": "103b7db5bb75a3980aec16b19604e605dd5dac986bdc5a86dc8f691c62afc16f",
+    "initial_evaluation": "episódio 0 (BC16 + Critic aquecido, antes de atualizar o Actor) = referência de retenção do BC16",
+    "every_episodes": 100,
+    "deterministic": true,
+    "max_steps": 600
+  },
+  "checkpoint_selection_rule": "entre as avaliações (episódios 0,20,...,100): maior taxa de contato; empate -> menor taxa de colisão (obstáculo+parede); empate -> episódio mais cedo. O episódio 0 (BC16 + Critic aquecido) é candidato.",
+  "guards": "mesmas configurações do piloto 20B (configs/stage20b_guard_*_v1.json); uma execução interrompida pela guarda NÃO é retomada automaticamente",
+  "pilot_gate": {
+    "pilot_protocol": "configs/stage20b_pilot_protocol_v1.json",
+    "registered_before_pilot_results": true,
+    "criteria_per_variant": {
+      "G1_completed": "status 'completed' com 100 episódios",
+      "G2_no_guard": "nenhum evento da guarda",
+      "G3_numeric": "numerical_anomalies == 0",
+      "G4_no_large_degradation": "contato da avaliação do episódio 100 >= contato do episódio 0 - 0,20",
+      "G5_q_bound": "Q médio de todos os episódios <= max_episode_mean_q da guarda da variante"
+    },
+    "approved_if": "G1-G5 para base E uvf",
+    "if_not_approved": "o treinamento definitivo só inicia com logs/stage21/PILOT_OVERRIDE_DECISION.json assinado listando exatamente os critérios reprovados e a justificativa",
+    "meaning": "porta operacional de segurança; aprovação NÃO significa que o DDPG melhora o BC16"
+  },
+  "final_evaluation": {
+    "status": "não executar até congelar métodos, checkpoints e critérios",
+    "scenarios": "conjunto final reservado (60) — NÃO incluído no pacote de treinamento",
+    "procedure": "tools/stage21_final_evaluation.py exige arquivo de congelamento (stage21 freeze) e confirmação explícita"
+  },
+  "budget": {
+    "definitive_episodes": 12000,
+    "pilot_episodes_outside_budget": 200
+  },
+  "prohibitions": {
+    "final60_use_during_training": false,
+    "reward_changes": false,
+    "architecture_changes": false,
+    "algorithm_changes": false,
+    "parallel_firasim_instances": false
+  }
+}

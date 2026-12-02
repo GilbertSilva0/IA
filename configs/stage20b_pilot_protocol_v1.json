@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "protocol_id": "stage20b-ddpg-pilot-v1",
+  "status": "prepared_not_executed",
+  "created_utc": "2026-11-12T02:11:54.395084+00:00",
+  "execution_requires": "lançamento manual explícito no computador de destino (scripts/stage20b_pilot.sh); nada inicia automaticamente",
+  "question": "A partir do mesmo Actor BC16 e de Critics aquecidos de forma equivalente, o DDPG com atualização do Actor melhora, mantém ou degrada a navegação, com recompensa base vs base + shaping UVF?",
+  "actor": {
+    "checkpoint": "logs/stage19b_bc/training/bc16_round0/actor_best.pt",
+    "sha256": "9275eff2899a9020e1d28f5ad505a752853d3eaf5ddc7abe5aa4ce94bac4e9ee",
+    "weights_fingerprint": "ef001c8aa34ff3f28c1d7399c8b7c1dd0441ce0e37785e0c322393795bfd53c2",
+    "observation_contract": "observation_16_uvf",
+    "note": "o Actor recebe a direção UVF na observação (copia o UVF; ver STAGE19B)"
+  },
+  "warmup_dataset": {
+    "path": "data/stage20b/warmup_transitions_v1.npz",
+    "sha256": "dbd619c9ec4667138b8f50078f652ad53a493c29a0a70e1740b984b8abf5700a",
+    "transitions_used": 2249
+  },
+  "critic_initialization": {
+    "seed": 2001,
+    "critic_updates": 20000,
+    "equivalence": "mesma seed de inicialização, mesmo replay na mesma ordem, mesmos minibatches, mesmo número de atualizações; só a recompensa difere",
+    "evidence": "20A: 2.000 atualizações insuficientes (propagação). 20A.2: estabilidade em 20.000, calibração ainda reprovada. Critic NÃO declarado calibrado.",
+    "tool": "tools/stage20b_prepare_initialization.py"
+  },
+  "variants": {
+    "base": {
+      "profile": "configs/stage20b_pilot_base_v1.json",
+      "profile_sha256": "59388b4f7caf7d3f43f7c8e485ab05eaad73cc8dba47ee77a04526093ab6cf56",
+      "guard": "configs/stage20b_guard_base_v1.json",
+      "guard_sha256": "a454b97cdb3b253454d8ffd98e906eadbdfe037c1ccd241f5965d217b6ac2a66"
+    },
+    "uvf": {
+      "profile": "configs/stage20b_pilot_uvf_v1.json",
+      "profile_sha256": "885669728bb9edad0577b89c11de73143b087931d4f151e40113ed6eed861339",
+      "guard": "configs/stage20b_guard_uvf_v1.json",
+      "guard_sha256": "40f225bf4e8faadca5927823b608ced6b13264a03cfc70e5094fd485ef709e86"
+    }
+  },
+  "environment": {
+    "collision_model": "v2_physical_contact",
+    "max_steps": 600
+  },
+  "training": {
+    "seed": 2002,
+    "episodes_per_variant": 100,
+    "training_scenarios": "amostragem aleatória do ambiente com reset_seed = 10000000 + 2002*100000 + episódio (idêntica entre variantes)",
+    "exploration": "ruído gaussiano do perfil (0,5 -> 0,05 em 100.000 passos; ~0,5 durante o piloto)",
+    "updates": "1 atualização Actor+Critic por passo (DDPG histórico, inalterado)",
+    "replay": "pré-preenchido com as 2.249 transições do aquecimento da variante",
+    "checkpoints_every_episodes": 20,
+    "device": "cpu ou cuda conforme verificação; registrado no runtime"
+  },
+  "evaluation": {
+    "scenarios": "configs/stage20b_pilot_evaluation_scenarios_v1.json",
+    "scenarios_sha256": "103b7db5bb75a3980aec16b19604e605dd5dac986bdc5a86dc8f691c62afc16f",
+    "deterministic": true,
+    "noise": 0.0,
+    "initial_evaluation": "episódio 0, ANTES de qualquer atualização do Actor (--evaluate-initial)",
+    "every_episodes": 20,
+    "max_steps": 600
+  },
+  "checkpoint_selection_rule": "entre as avaliações (episódios 0,20,...,100): maior taxa de contato; empate -> menor taxa de colisão (obstáculo+parede); empate -> episódio mais cedo. O episódio 0 (BC16 + Critic aquecido) é candidato.",
+  "guards": "ddpg/train.py --guard-config: parada segura se Q médio do episódio > 2x limite teórico por 5 episódios, ou contato determinístico cair > 30 p.p. abaixo do inicial em 2 avaliações; NaN/Inf interrompe sempre",
+  "reporting": [
+    "avaliação inicial (antes do Actor) por variante",
+    "curvas de contato, colisões, Q e perdas",
+    "comparação pareada base vs uvf no mesmo cenário",
+    "eventos da guarda",
+    "checkpoint selecionado pela regra"
+  ],
+  "not_conclusive": "1 seed por variante: piloto exploratório; inferência exige seeds adicionais pré-registradas",
+  "prohibitions": {
+    "final60_use": false,
+    "reward_changes": false,
+    "td3": false,
+    "architecture_changes": false
+  }
+}

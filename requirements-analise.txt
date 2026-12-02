@@ -1,0 +1,6 @@
+# Ambiente de análise (reprodução das figuras da Etapa 29), versões com que as figuras
+# commitadas foram geradas. Uso: pip install -r requirements-analise.txt
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.14.0
+matplotlib==3.10.9

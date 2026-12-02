@@ -1,0 +1,7 @@
+{
+  "max_episode_mean_q": 218.0,
+  "consecutive_q_violations": 5,
+  "max_contact_rate_drop": 0.3,
+  "consecutive_evaluation_violations": 2,
+  "rule": "Etapa 24C, variante UVF (Eq. 2 no lugar do progresso): 2x o limite superior teórico 0,99/(1-0,99)+10 = 109; queda de 30 p.p. vs avaliação inicial (inerte com política aleatória)"
+}

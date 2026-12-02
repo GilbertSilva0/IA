@@ -1,0 +1,87 @@
+# ---------------------------------------------------------------------------
+# Ambientes e dependências locais (recriados pelos scripts de instalação)
+.venv/
+venv/
+build/
+install/
+third_party/
+*.egg-info/
+
+# ---------------------------------------------------------------------------
+# Dados brutos completos e pacotes (ficam no disco local e no backup)
+logs/
+captures/
+dist/
+saidas/
+*.pt
+*.pt.sha256.json
+# Exceção: checkpoints escolhidos e copiados (conferidos) para verificar os resultados
+!resultados/**/*.pt
+!resultados/**/*.pt.sha256.json
+*.zip
+*.rar
+*.7z
+*.tar
+*.bundle
+*.npz
+# Exceção: replay inicial do TD3+BC, pequeno e conferido por manifesto
+!data/stage20b/warmup_transitions_v1.npz
+
+# Material bruto, cópias antigas e backups (nunca publicar)
+/IA/
+/BACKUP*/
+
+# ---------------------------------------------------------------------------
+# Informações pessoais: arquivos do TD3+BC que registram caminhos do computador do Vi
+# (com o nome do usuário). Ficam na cópia local e no backup; os dados que sustentam
+# as conclusões (dados/*.csv, gráficos, perfis e pré-registro) são publicados.
+resultados/td3bc_vi/VALIDACAO.json
+resultados/td3bc_vi/01_coleta_final_20261117T073345_942874Z/proveniencia.json
+resultados/td3bc_vi/01_coleta_final_20261117T073345_942874Z/fontes/
+resultados/td3bc_vi/02_preregistro_e_perfis/*
+!resultados/td3bc_vi/02_preregistro_e_perfis/pacote_original/
+resultados/td3bc_vi/03_documentacao_campanha/*
+!resultados/td3bc_vi/03_documentacao_campanha/LEIA_ME.md
+!resultados/td3bc_vi/03_documentacao_campanha/EVENTOS_OPERACIONAIS.md
+!resultados/td3bc_vi/03_documentacao_campanha/NOTAS_DE_FORMATO.md
+resultados/td3bc_vi/04_queda_energia_diagnostico/
+resultados/td3bc_vi/05_retomada_20261116/
+
+# Material de estudo pessoal da dupla
+docs/estudo_local/
+
+# Material da apresentação que não é publicado (roteiros, falas, atalhos locais)
+npa/
+apresentacao/sct/
+apresentacao/*.bat
+apresentacao/*.sh
+apresentacao/html/dados/dados_apresentacao.json
+
+# ---------------------------------------------------------------------------
+# Caches e temporários
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.tmp
+.*.tmp
+*.lock
+*.pid
+
+# Editor e sistema operacional
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos auxiliares da compilação LaTeX do artigo
+docs/artigo/*.aux
+docs/artigo/*.bbl
+docs/artigo/*.blg
+docs/artigo/*.log
+docs/artigo/*.out
+docs/artigo/*.fls
+docs/artigo/*.fdb_latexmk
+docs/artigo/*.synctex.gz

@@ -1,0 +1,6 @@
+{
+  "requested_by": "stage23 stop",
+  "requested_utc": "2026-11-13T14:25:55.622967+00:00",
+  "schema_version": 1,
+  "semantics": "stop at the next valid episode boundary"
+}

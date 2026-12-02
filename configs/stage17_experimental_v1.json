@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "profile_id": "stage17-navigation-reward-comparison-v1-experimental",
+  "description": "Stage 17 experimental arm: exact control DDPG parameters with the unchanged Stage 16 navigation/obstacle-potential reward.",
+  "methodology_contract": {
+    "observation_dimension": 16,
+    "action_dimension": 1,
+    "action_semantics": "absolute_heading_radians"
+  },
+  "ddpg": {
+    "hidden_sizes": [256, 256],
+    "actor_learning_rate": 0.0001,
+    "critic_learning_rate": 0.001,
+    "gamma": 0.99,
+    "batch_size": 128,
+    "replay_capacity": 100000,
+    "exploration_noise_start": 0.5,
+    "exploration_noise_end": 0.05,
+    "tau": 0.005,
+    "warmup_steps": 256,
+    "update_after_steps": 256,
+    "update_frequency": 1,
+    "gradient_steps": 1,
+    "exploration_decay_steps": 100000
+  },
+  "environment": {
+    "max_steps": 600,
+    "control_interval_s": 0.1,
+    "observation_normalization": "none"
+  },
+  "reward": {
+    "success_reward": 10.0,
+    "collision_penalty": -10.0,
+    "out_of_bounds_penalty": -10.0,
+    "progress_scale": 1.0,
+    "base_step_penalty": 0.01,
+    "uvf_reward_profile": "uvf_v2_beta_0_01",
+    "uvf_beta": 0.01,
+    "uvf_relative_step_penalty": 0.01,
+    "vmax_mps": 0.5
+  },
+  "experimental_reward": {
+    "profile_id": "stage16_navigation_obstacle_potential_v1",
+    "gamma": 0.99,
+    "goal_progress_scale": 1.0,
+    "step_penalty": 0.01,
+    "obstacle_safe_center_distance_m": 0.2,
+    "obstacle_potential_scale": 0.5,
+    "success_reward": 10.0,
+    "collision_penalty": -10.0,
+    "wall_collision_penalty": -10.0
+  },
+  "execution": {
+    "variant": "experimental",
+    "seed": 1701,
+    "episodes": 100,
+    "checkpoint_every": 20,
+    "evaluation_frequency": 0,
+    "execution_authorized": true
+  }
+}

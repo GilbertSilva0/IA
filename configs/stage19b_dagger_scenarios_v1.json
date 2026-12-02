@@ -1,0 +1,4702 @@
+{
+  "schema_version": 1,
+  "reserved_final_scenarios_used": false,
+  "categories": [
+    "clear_line",
+    "blocked_line",
+    "offset_target",
+    "reverse_heading",
+    "ball_near_wall"
+  ],
+  "generator": "tools/stage19b_generate_scenarios.py + src/vsss_ai/imitation/scenarios.py",
+  "reset_rules": "margem 0,15 m (robôs), 0,25 m robô-robô e bola-obstáculo, 0,35 m agente-bola",
+  "suite_id": "stage19b_dagger_scenarios_v1",
+  "purpose": "Cenários para rodadas DAgger (estados do aprendiz rotulados pelo UVF); somente treino.",
+  "seed_range": {
+    "first": 1930000,
+    "last": 1934023
+  },
+  "round_chunks": "rodada k (1-3) usa os cenários de índice [8(k-1), 8k) de cada categoria (40 por rodada)",
+  "scenarios": [
+    {
+      "scenario_id": "s19b-dagger-clear_line-000",
+      "category": "clear_line",
+      "seed": 1930000,
+      "agent": {
+        "x": 0.44708417763440444,
+        "y": -0.4996080584156696,
+        "orientation_rad": 1.201877594864441
+      },
+      "target": {
+        "x": 0.37077437292192206,
+        "y": 0.3004950652322288
+      },
+      "obstacles": [
+        {
+          "x": -0.2312308076309913,
+          "y": 0.11878174251917328,
+          "orientation_rad": -1.8468531175531706
+        },
+        {
+          "x": -0.3417002694576264,
+          "y": -0.43307243069430446,
+          "orientation_rad": 3.023228922360026
+        },
+        {
+          "x": -0.5682624398741832,
+          "y": 0.029315314401239245,
+          "orientation_rad": 2.0503947165584204
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.4640060726457085,
+        "min_obstacle_clearance_to_line_m": 0.6165382954352516,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.3495049347677712,
+        "initial_distance_m": 0.8037339079361909
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-001",
+      "category": "clear_line",
+      "seed": 1930001,
+      "agent": {
+        "x": 0.27671696198072626,
+        "y": 0.4772327646162896,
+        "orientation_rad": -1.8279317015525995
+      },
+      "target": {
+        "x": -0.30424591523944994,
+        "y": 0.0350352978432078
+      },
+      "obstacles": [
+        {
+          "x": -0.2974974181681605,
+          "y": -0.3599447565150721,
+          "orientation_rad": -2.346959598990013
+        },
+        {
+          "x": 0.2585453444755831,
+          "y": -0.44320353547438873,
+          "orientation_rad": 0.8582339710145446
+        },
+        {
+          "x": 0.5213409320020591,
+          "y": -0.3645776413131092,
+          "orientation_rad": -1.398778889141036
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.6630645963561257,
+        "min_obstacle_clearance_to_line_m": 0.39503770143315553,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.44575408476055006,
+        "initial_distance_m": 0.730107159483097
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-002",
+      "category": "clear_line",
+      "seed": 1930002,
+      "agent": {
+        "x": -0.3995370466447832,
+        "y": -0.46649811528259444,
+        "orientation_rad": 0.360580248597858
+      },
+      "target": {
+        "x": 0.21456811807813714,
+        "y": -0.3718015736308242
+      },
+      "obstacles": [
+        {
+          "x": -0.07285147176090889,
+          "y": -0.2161895316719432,
+          "orientation_rad": 1.6355473106936635
+        },
+        {
+          "x": 0.1681867287272496,
+          "y": -0.02872524859835157,
+          "orientation_rad": -0.9174644305604174
+        },
+        {
+          "x": -0.48894940967906136,
+          "y": 0.09376824840623088,
+          "orientation_rad": -2.188606131681452
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.2075828478458765,
+        "min_obstacle_clearance_to_line_m": 0.19759738307243682,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.2781984263691758,
+        "initial_distance_m": 0.6213634913158083
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-003",
+      "category": "clear_line",
+      "seed": 1930003,
+      "agent": {
+        "x": -0.15165213618880263,
+        "y": 0.185844198267909,
+        "orientation_rad": -1.045155387998812
+      },
+      "target": {
+        "x": 0.13683531807004357,
+        "y": -0.4237492573127416
+      },
+      "obstacles": [
+        {
+          "x": 0.1401353067879909,
+          "y": 0.01649335170326449,
+          "orientation_rad": -2.928637407406361
+        },
+        {
+          "x": -0.5343434968212478,
+          "y": -0.28204917203246294,
+          "orientation_rad": -2.875642021234702
+        },
+        {
+          "x": 0.4978153508357349,
+          "y": 0.01056334476964238,
+          "orientation_rad": -2.523757481981024
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.08362496322123203,
+        "min_obstacle_clearance_to_line_m": 0.19130213406136554,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.22625074268725842,
+        "initial_distance_m": 0.674410255224154
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-004",
+      "category": "clear_line",
+      "seed": 1930004,
+      "agent": {
+        "x": -0.2169468432594132,
+        "y": -0.3604039257256033,
+        "orientation_rad": 1.2106297298548734
+      },
+      "target": {
+        "x": -0.029669928288461156,
+        "y": 0.3171452435093376
+      },
+      "obstacles": [
+        {
+          "x": -0.5239514450090756,
+          "y": -0.26583756574882755,
+          "orientation_rad": -0.44724048314839626
+        },
+        {
+          "x": 0.16591666476717526,
+          "y": -0.01344185997473557,
+          "orientation_rad": 1.515063162872206
+        },
+        {
+          "x": 0.4896143721496732,
+          "y": -0.47502709232029916,
+          "orientation_rad": -0.5095571442754361
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.09049609624103194,
+        "min_obstacle_clearance_to_line_m": 0.27659083198350415,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.33285475649066243,
+        "initial_distance_m": 0.7029548489142071
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-005",
+      "category": "clear_line",
+      "seed": 1930005,
+      "agent": {
+        "x": 0.17039238596392337,
+        "y": 0.36455087255113094,
+        "orientation_rad": -1.0480391055559455
+      },
+      "target": {
+        "x": 0.0975852075285174,
+        "y": -0.04757153225500699
+      },
+      "obstacles": [
+        {
+          "x": -0.548939325058965,
+          "y": -0.37500138892138457,
+          "orientation_rad": 0.10642913159246303
+        },
+        {
+          "x": -0.16901304956184793,
+          "y": -0.26216917839097176,
+          "orientation_rad": 1.9182772285056329
+        },
+        {
+          "x": -0.1447338316332199,
+          "y": 0.07069931951529684,
+          "orientation_rad": -1.6981570021949985
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.6976169513585952,
+        "min_obstacle_clearance_to_line_m": 0.25919948542033905,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.602428467744993,
+        "initial_distance_m": 0.41850419564792807
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-006",
+      "category": "clear_line",
+      "seed": 1930006,
+      "agent": {
+        "x": 0.19529954731991328,
+        "y": -0.1408545048248434,
+        "orientation_rad": 0.5919670702750861
+      },
+      "target": {
+        "x": 0.45935121344532004,
+        "y": 0.37601870180988606
+      },
+      "obstacles": [
+        {
+          "x": -0.04663521298911555,
+          "y": 0.4760224805096893,
+          "orientation_rad": 0.5219533426697289
+        },
+        {
+          "x": -0.5326372641194455,
+          "y": -0.4497394370133314,
+          "orientation_rad": -2.102930452234328
+        },
+        {
+          "x": 0.08195879314017018,
+          "y": -0.38323643635129934,
+          "orientation_rad": -2.4747221790727534
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.5065286486357055,
+        "min_obstacle_clearance_to_line_m": 0.26757265796140034,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.27398129819011396,
+        "initial_distance_m": 0.5804146742807861
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-007",
+      "category": "clear_line",
+      "seed": 1930007,
+      "agent": {
+        "x": -0.5946018531000086,
+        "y": -0.4894210490230805,
+        "orientation_rad": 1.4902142703553407
+      },
+      "target": {
+        "x": -0.48618607976174083,
+        "y": -0.10485995245940949
+      },
+      "obstacles": [
+        {
+          "x": 0.2214544093266353,
+          "y": -0.1119614097636299,
+          "orientation_rad": -0.8131112253542594
+        },
+        {
+          "x": 0.548137192413137,
+          "y": -0.3520454550167087,
+          "orientation_rad": -1.9298745311882106
+        },
+        {
+          "x": 0.39748860272274367,
+          "y": 0.22191373505141676,
+          "orientation_rad": -3.087740218871791
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.194206917416051,
+        "min_obstacle_clearance_to_line_m": 0.7076761211833276,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.26381392023825917,
+        "initial_distance_m": 0.39955126942457303
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-008",
+      "category": "clear_line",
+      "seed": 1930008,
+      "agent": {
+        "x": 0.3021808207287503,
+        "y": 0.08275131519714829,
+        "orientation_rad": -1.9313101864862694
+      },
+      "target": {
+        "x": -0.5557472411967429,
+        "y": -0.37122588903865317
+      },
+      "obstacles": [
+        {
+          "x": -0.08550624591829326,
+          "y": -0.4708175768672651,
+          "orientation_rad": -0.8282436856194049
+        },
+        {
+          "x": -0.34811066044493844,
+          "y": 0.4553493532350096,
+          "orientation_rad": 0.7313595511381363
+        },
+        {
+          "x": -0.4026903178182667,
+          "y": -0.07048755249702543,
+          "orientation_rad": 0.6325168841437625
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.7235835550945966,
+        "min_obstacle_clearance_to_line_m": 0.19423073353398995,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.1942527588032571,
+        "initial_distance_m": 0.970636832911768
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-009",
+      "category": "clear_line",
+      "seed": 1930009,
+      "agent": {
+        "x": 0.45826619500209576,
+        "y": -0.4118321008780582,
+        "orientation_rad": 1.7839998483114101
+      },
+      "target": {
+        "x": 0.4149321634954729,
+        "y": 0.0033874736249225323
+      },
+      "obstacles": [
+        {
+          "x": -0.18831176099662517,
+          "y": -0.22310922641816333,
+          "orientation_rad": -1.7378837405174965
+        },
+        {
+          "x": 0.07023172798678268,
+          "y": -0.22470321930666615,
+          "orientation_rad": -2.2368020623223446
+        },
+        {
+          "x": -0.5453309522748381,
+          "y": 0.13080419730981152,
+          "orientation_rad": 2.012981636989183
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.10921583689990921,
+        "min_obstacle_clearance_to_line_m": 0.3665143153311759,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.3350678365045271,
+        "initial_distance_m": 0.4174747098173174
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-010",
+      "category": "clear_line",
+      "seed": 1930010,
+      "agent": {
+        "x": -0.5472892751944617,
+        "y": -0.03738003897141684,
+        "orientation_rad": 1.3474444778887484
+      },
+      "target": {
+        "x": -0.24505316338587818,
+        "y": 0.4734245292953435
+      },
+      "obstacles": [
+        {
+          "x": 0.42221481194057076,
+          "y": -0.49927588041889515,
+          "orientation_rad": 1.1327159514272873
+        },
+        {
+          "x": -0.021408255801090625,
+          "y": -0.3311172544433644,
+          "orientation_rad": 0.08014393096705241
+        },
+        {
+          "x": -0.12658334080178874,
+          "y": 0.07657319600009538,
+          "orientation_rad": 1.4596949355404245
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.31093227758152464,
+        "min_obstacle_clearance_to_line_m": 0.30404573120112754,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.1765754707046565,
+        "initial_distance_m": 0.5935216712499738
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-011",
+      "category": "clear_line",
+      "seed": 1930011,
+      "agent": {
+        "x": -0.25136580576006073,
+        "y": 0.05253756145862576,
+        "orientation_rad": -2.031309604261273
+      },
+      "target": {
+        "x": -0.2733593612664678,
+        "y": -0.4438806737834955
+      },
+      "obstacles": [
+        {
+          "x": -0.5890140205978924,
+          "y": -0.09214521275960241,
+          "orientation_rad": -2.5488496473415982
+        },
+        {
+          "x": -0.05139632495646573,
+          "y": 0.22862672368782977,
+          "orientation_rad": 2.0844128688075028
+        },
+        {
+          "x": 0.507985775006374,
+          "y": 0.3194273400329428,
+          "orientation_rad": 2.903565621226792
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.41623774410021624,
+        "min_obstacle_clearance_to_line_m": 0.26644921900325075,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.20611932621650453,
+        "initial_distance_m": 0.4969052029962208
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-012",
+      "category": "clear_line",
+      "seed": 1930012,
+      "agent": {
+        "x": -0.24690963593854465,
+        "y": -0.3449884788112303,
+        "orientation_rad": 1.0781601857111847
+      },
+      "target": {
+        "x": -0.07695960547976088,
+        "y": 0.4211487588293502
+      },
+      "obstacles": [
+        {
+          "x": 0.43659692879728274,
+          "y": -0.2641980152078294,
+          "orientation_rad": -0.20044090703273376
+        },
+        {
+          "x": 0.5540495231292836,
+          "y": 0.4480191079700001,
+          "orientation_rad": 0.21726794139518413
+        },
+        {
+          "x": -0.5353547934869789,
+          "y": -0.3756442296631386,
+          "orientation_rad": 2.744148044547619
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.27434371906843813,
+        "min_obstacle_clearance_to_line_m": 0.290069619183801,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.2288512411706498,
+        "initial_distance_m": 0.7847606512513742
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-013",
+      "category": "clear_line",
+      "seed": 1930013,
+      "agent": {
+        "x": -0.14439023288559805,
+        "y": -0.039662627815231666,
+        "orientation_rad": -1.8903458832973827
+      },
+      "target": {
+        "x": -0.5444416503939034,
+        "y": -0.47591842681129803
+      },
+      "obstacles": [
+        {
+          "x": -0.05941671939409254,
+          "y": 0.30699562532308133,
+          "orientation_rad": -1.533085390995191
+        },
+        {
+          "x": 0.36103424188487054,
+          "y": -0.040050223242127814,
+          "orientation_rad": 1.8104961285805192
+        },
+        {
+          "x": -0.41190634685984,
+          "y": 0.35523688616961047,
+          "orientation_rad": 0.8127213171159222
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.42258485237044185,
+        "min_obstacle_clearance_to_line_m": 0.35692077897482766,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.174081573188702,
+        "initial_distance_m": 0.5919123742650602
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-014",
+      "category": "clear_line",
+      "seed": 1930014,
+      "agent": {
+        "x": -0.25802160108295885,
+        "y": 0.3467378068113903,
+        "orientation_rad": -2.916978915572641
+      },
+      "target": {
+        "x": -0.483827786935512,
+        "y": 0.02268798114980508
+      },
+      "obstacles": [
+        {
+          "x": -0.07564315798664079,
+          "y": -0.20985301514872268,
+          "orientation_rad": -0.4911742948760849
+        },
+        {
+          "x": 0.4651417977475504,
+          "y": -0.4052976701581805,
+          "orientation_rad": 0.7741919762081984
+        },
+        {
+          "x": 0.43224678215737156,
+          "y": 0.3232375796641642,
+          "orientation_rad": 0.053111984884704366
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.7375903318044208,
+        "min_obstacle_clearance_to_line_m": 0.4678432906759176,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.266172213064488,
+        "initial_distance_m": 0.3949642048092226
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-015",
+      "category": "clear_line",
+      "seed": 1930015,
+      "agent": {
+        "x": 0.10847259570169954,
+        "y": -0.2094748381162742,
+        "orientation_rad": 1.0388350704622091
+      },
+      "target": {
+        "x": 0.4220059630941232,
+        "y": 0.30026975104375064
+      },
+      "obstacles": [
+        {
+          "x": 0.5757249069852993,
+          "y": 0.03758620143593672,
+          "orientation_rad": 2.451115701239429
+        },
+        {
+          "x": 0.10981842728505531,
+          "y": 0.1477245456954389,
+          "orientation_rad": -0.7169051220757425
+        },
+        {
+          "x": -0.22630332824582666,
+          "y": 0.2069785664407533,
+          "orientation_rad": 0.908884954797216
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.019472275843208434,
+        "min_obstacle_clearance_to_line_m": 0.18599356026661804,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.3279940369058768,
+        "initial_distance_m": 0.5984502641375932
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-016",
+      "category": "clear_line",
+      "seed": 1930016,
+      "agent": {
+        "x": -0.3148051846124087,
+        "y": 0.28364985409538657,
+        "orientation_rad": 0.48696038315575807
+      },
+      "target": {
+        "x": 0.3384884959417923,
+        "y": 0.21971943102685088
+      },
+      "obstacles": [
+        {
+          "x": -0.046991294202621825,
+          "y": -0.32644677894795615,
+          "orientation_rad": -0.7307069337708931
+        },
+        {
+          "x": -0.5701656865878487,
+          "y": -0.3962820087135793,
+          "orientation_rad": 3.0661534381221784
+        },
+        {
+          "x": -0.33878276553120856,
+          "y": -0.11073338206803618,
+          "orientation_rad": 2.3396568419804806
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.5845084186307243,
+        "min_obstacle_clearance_to_line_m": 0.3948435814925126,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.4115115040582077,
+        "initial_distance_m": 0.656414299086923
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-017",
+      "category": "clear_line",
+      "seed": 1930017,
+      "agent": {
+        "x": 0.3238030697397962,
+        "y": -0.1984291215040841,
+        "orientation_rad": 2.3224328162101324
+      },
+      "target": {
+        "x": -0.06635200030592325,
+        "y": 0.17263847469882343
+      },
+      "obstacles": [
+        {
+          "x": 0.448909180255873,
+          "y": 0.19336671105445125,
+          "orientation_rad": 0.6462224623216892
+        },
+        {
+          "x": -0.26402739318952506,
+          "y": 0.4726467232729973,
+          "orientation_rad": 2.3949569645533426
+        },
+        {
+          "x": 0.5237940192937157,
+          "y": -0.4473426304401573,
+          "orientation_rad": -2.7950831318874783
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.058831178376327564,
+        "min_obstacle_clearance_to_line_m": 0.3193028575417811,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.4773615253011766,
+        "initial_distance_m": 0.5384348982320744
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-018",
+      "category": "clear_line",
+      "seed": 1930018,
+      "agent": {
+        "x": -0.1802691975129403,
+        "y": 0.15206905984644448,
+        "orientation_rad": -2.5707233349170107
+      },
+      "target": {
+        "x": -0.5253119387223022,
+        "y": -0.22601388308892179
+      },
+      "obstacles": [
+        {
+          "x": 0.023777604997111013,
+          "y": -0.2527541509140506,
+          "orientation_rad": -0.6006129538259635
+        },
+        {
+          "x": 0.13331026693019,
+          "y": -0.0028068782559410588,
+          "orientation_rad": -2.105209519376908
+        },
+        {
+          "x": 0.4648446843504509,
+          "y": -0.4594057041036965,
+          "orientation_rad": 0.6129522653501192
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.26018790382728163,
+        "min_obstacle_clearance_to_line_m": 0.3497408136370909,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.2246880612776978,
+        "initial_distance_m": 0.5118605327625272
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-019",
+      "category": "clear_line",
+      "seed": 1930019,
+      "agent": {
+        "x": 0.009287750400742256,
+        "y": -0.007941000347021054,
+        "orientation_rad": -0.4627589415434401
+      },
+      "target": {
+        "x": 0.5004365645847014,
+        "y": -0.04857442465117168
+      },
+      "obstacles": [
+        {
+          "x": -0.5868723591270881,
+          "y": 0.41080179672495243,
+          "orientation_rad": 2.4627342109136734
+        },
+        {
+          "x": -0.3021837945247816,
+          "y": 0.0836315861040462,
+          "orientation_rad": 0.6230343920531594
+        },
+        {
+          "x": -0.17226367215357768,
+          "y": 0.4013759597398189,
+          "orientation_rad": -2.3726761704399544
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.3802155309404909,
+        "min_obstacle_clearance_to_line_m": 0.32465375692825554,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.24956343541529857,
+        "initial_distance_m": 0.4928267777272156
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-020",
+      "category": "clear_line",
+      "seed": 1930020,
+      "agent": {
+        "x": -0.20492439511274646,
+        "y": -0.012099696528614978,
+        "orientation_rad": 1.8463684101997355
+      },
+      "target": {
+        "x": -0.18099153979456395,
+        "y": 0.39669215030643035
+      },
+      "obstacles": [
+        {
+          "x": -0.5839061110735809,
+          "y": -0.39047159287142597,
+          "orientation_rad": 0.9071764201019228
+        },
+        {
+          "x": 0.1473905266639507,
+          "y": 0.06932539144882455,
+          "orientation_rad": 0.7273824965436941
+        },
+        {
+          "x": 0.5172572890501125,
+          "y": 0.48369261062617097,
+          "orientation_rad": 1.4727027221610793
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.3340506657542952,
+        "min_obstacle_clearance_to_line_m": 0.34695376965388186,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.2533078496935697,
+        "initial_distance_m": 0.40949182605088497
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-021",
+      "category": "clear_line",
+      "seed": 1930021,
+      "agent": {
+        "x": 0.05936884973899159,
+        "y": -0.19797026114212557,
+        "orientation_rad": -2.4395978384762502
+      },
+      "target": {
+        "x": -0.511325789759899,
+        "y": -0.2194157675021683
+      },
+      "obstacles": [
+        {
+          "x": 0.26006980846360506,
+          "y": 0.21377002217025165,
+          "orientation_rad": -1.9453629929693679
+        },
+        {
+          "x": 0.569840089790996,
+          "y": 0.3314662988713536,
+          "orientation_rad": -1.2942062132077934
+        },
+        {
+          "x": -0.567177325850844,
+          "y": 0.053303661053603846,
+          "orientation_rad": -2.477410376763459
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.6644345875758337,
+        "min_obstacle_clearance_to_line_m": 0.27837974207097943,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.23867421024010105,
+        "initial_distance_m": 0.5710974359037232
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-022",
+      "category": "clear_line",
+      "seed": 1930022,
+      "agent": {
+        "x": 0.12342287875669344,
+        "y": -0.12854949589946396,
+        "orientation_rad": -1.6034410656355298
+      },
+      "target": {
+        "x": 0.03361033617795517,
+        "y": -0.4994642085349008
+      },
+      "obstacles": [
+        {
+          "x": -0.20704516466575318,
+          "y": 0.0026044328043314247,
+          "orientation_rad": -1.7451563918993622
+        },
+        {
+          "x": 0.0983622198145715,
+          "y": 0.41736736702663435,
+          "orientation_rad": 1.827731165100082
+        },
+        {
+          "x": 0.48999342093091414,
+          "y": 0.40509783713119507,
+          "orientation_rad": -1.845831108391367
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.20492080657821798,
+        "min_obstacle_clearance_to_line_m": 0.3555425160763482,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.1505357914650992,
+        "initial_distance_m": 0.38163335395885717
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-clear_line-023",
+      "category": "clear_line",
+      "seed": 1930023,
+      "agent": {
+        "x": 0.31358237841700276,
+        "y": -0.3286930954693237,
+        "orientation_rad": 2.056104057993342
+      },
+      "target": {
+        "x": -0.04461638553539493,
+        "y": -0.15965156199209574
+      },
+      "obstacles": [
+        {
+          "x": 0.39063896133099807,
+          "y": 0.3533049804600612,
+          "orientation_rad": 2.00425527617546
+        },
+        {
+          "x": -0.42629921667559656,
+          "y": 0.05969412913888761,
+          "orientation_rad": -2.5654582646984356
+        },
+        {
+          "x": 0.5484689756360556,
+          "y": -0.22142990604745505,
+          "orientation_rad": -1.60262874308284
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.6445554095581723,
+        "min_obstacle_clearance_to_line_m": 0.25821910339496035,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.4903484380079043,
+        "initial_distance_m": 0.39608256025399335
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-000",
+      "category": "blocked_line",
+      "seed": 1931000,
+      "agent": {
+        "x": 0.13010371446404068,
+        "y": 0.44976612634438773,
+        "orientation_rad": -1.8293395817235762
+      },
+      "target": {
+        "x": -0.17673457224941724,
+        "y": -0.21972190754001897
+      },
+      "obstacles": [
+        {
+          "x": -0.027450459978841917,
+          "y": 0.059341908556062195,
+          "orientation_rad": 0.31100774257447883
+        },
+        {
+          "x": -0.46750192878239616,
+          "y": 0.4581376411004918,
+          "orientation_rad": 1.798381304766119
+        },
+        {
+          "x": -0.5185453097145453,
+          "y": -0.23939002900313588,
+          "orientation_rad": 1.6146068700329357
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.1712061921743453,
+        "min_obstacle_clearance_to_line_m": 0.01943973503626729,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.43027809245998105,
+        "initial_distance_m": 0.7364536385324325
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-001",
+      "category": "blocked_line",
+      "seed": 1931001,
+      "agent": {
+        "x": 0.0566898413544652,
+        "y": -0.1304367068261958,
+        "orientation_rad": 2.927888667969304
+      },
+      "target": {
+        "x": -0.5288836116737538,
+        "y": -0.4857897864052856
+      },
+      "obstacles": [
+        {
+          "x": -0.19066392504871293,
+          "y": -0.24696710711668368,
+          "orientation_rad": -2.5151617755793265
+        },
+        {
+          "x": 0.3566607085192727,
+          "y": -0.297185207631658,
+          "orientation_rad": 2.7570844186716235
+        },
+        {
+          "x": -0.33126139293380163,
+          "y": 0.3902169859460717,
+          "orientation_rad": 0.9690872652727212
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.7591423239913697,
+        "min_obstacle_clearance_to_line_m": 0.028703536552869863,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.16421021359471444,
+        "initial_distance_m": 0.6849613712157312
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-002",
+      "category": "blocked_line",
+      "seed": 1931002,
+      "agent": {
+        "x": 0.5028187962694598,
+        "y": -0.022602211893778312,
+        "orientation_rad": -2.8491342040928185
+      },
+      "target": {
+        "x": -0.5563531488835182,
+        "y": -0.34725847404848476
+      },
+      "obstacles": [
+        {
+          "x": 0.06821212385525016,
+          "y": -0.11979406312159374,
+          "orientation_rad": 0.63407464236955
+        },
+        {
+          "x": 0.24546037604311188,
+          "y": 0.4772715436658531,
+          "orientation_rad": 2.3968221211537726
+        },
+        {
+          "x": -0.3621377555736609,
+          "y": -0.0662152791647046,
+          "orientation_rad": -0.41343388277193327
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.004968241834170328,
+        "min_obstacle_clearance_to_line_m": 0.0344416777258303,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.19364685111648183,
+        "initial_distance_m": 1.1078117610656644
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-003",
+      "category": "blocked_line",
+      "seed": 1931003,
+      "agent": {
+        "x": -0.340304987378095,
+        "y": -0.45354375942548186,
+        "orientation_rad": 0.8999485197925745
+      },
+      "target": {
+        "x": 0.08753762633321349,
+        "y": 0.4699465617802403
+      },
+      "obstacles": [
+        {
+          "x": -0.1046531298277791,
+          "y": 0.11500619010892082,
+          "orientation_rad": -0.9777242272262638
+        },
+        {
+          "x": -0.1605552552532793,
+          "y": 0.3989258208874765,
+          "orientation_rad": 1.8666577979896992
+        },
+        {
+          "x": 0.43536829902409424,
+          "y": -0.20805596889682143,
+          "orientation_rad": -0.3146477987897218
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.23699812801172615,
+        "min_obstacle_clearance_to_line_m": 0.025179894923498796,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.18005343821975972,
+        "initial_distance_m": 1.0177837076058802
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-004",
+      "category": "blocked_line",
+      "seed": 1931004,
+      "agent": {
+        "x": -0.18909716500902346,
+        "y": 0.4060352890014237,
+        "orientation_rad": -1.9478972089907987
+      },
+      "target": {
+        "x": -0.34224860838458,
+        "y": -0.15956901368171228
+      },
+      "obstacles": [
+        {
+          "x": -0.26251668595175737,
+          "y": 0.14629879113805314,
+          "orientation_rad": 2.512807089244439
+        },
+        {
+          "x": -0.5791770240287927,
+          "y": 0.058785984119894,
+          "orientation_rad": -1.2288532127532765
+        },
+        {
+          "x": 0.06395642500299892,
+          "y": 0.1895927194836583,
+          "orientation_rad": 1.3053668753454417
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.11266694900143225,
+        "min_obstacle_clearance_to_line_m": 0.0029820134159136828,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.40775139161542,
+        "initial_distance_m": 0.5859723473182782
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-005",
+      "category": "blocked_line",
+      "seed": 1931005,
+      "agent": {
+        "x": 0.5766473722743161,
+        "y": 0.2989666263210634,
+        "orientation_rad": -2.7921903421377747
+      },
+      "target": {
+        "x": -0.02112445191121748,
+        "y": -0.4167820851489059
+      },
+      "obstacles": [
+        {
+          "x": 0.36277743266057455,
+          "y": 0.04106186276500505,
+          "orientation_rad": 0.15537243471098972
+        },
+        {
+          "x": 0.17202538877976914,
+          "y": -0.14099669114334346,
+          "orientation_rad": 0.35227030478993715
+        },
+        {
+          "x": -0.30501374829322186,
+          "y": -0.47878865300148954,
+          "orientation_rad": -0.7761682965355257
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.5255728057192419,
+        "min_obstacle_clearance_to_line_m": 0.0011699974899891607,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.2332179148510941,
+        "initial_distance_m": 0.9325381342127633
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-006",
+      "category": "blocked_line",
+      "seed": 1931006,
+      "agent": {
+        "x": -0.16185018826185843,
+        "y": 0.03440068297989063,
+        "orientation_rad": 0.9090599890459048
+      },
+      "target": {
+        "x": 0.4668250925568226,
+        "y": 0.18177248530241918
+      },
+      "obstacles": [
+        {
+          "x": 0.09481654854873993,
+          "y": 0.100075477838914,
+          "orientation_rad": -2.6755555824343866
+        },
+        {
+          "x": -0.42026157845475187,
+          "y": -0.2771009214783312,
+          "orientation_rad": -2.2118178918804694
+        },
+        {
+          "x": -0.0018951521530121695,
+          "y": 0.44118086332726647,
+          "orientation_rad": -3.127165195354172
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.6788011484964938,
+        "min_obstacle_clearance_to_line_m": 0.0053625318155486445,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.2831749074431774,
+        "initial_distance_m": 0.6457174744671527
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-007",
+      "category": "blocked_line",
+      "seed": 1931007,
+      "agent": {
+        "x": -0.27210172697767365,
+        "y": 0.10602288318553954,
+        "orientation_rad": 0.5112653419504927
+      },
+      "target": {
+        "x": 0.49503712644576947,
+        "y": 0.2388507709048252
+      },
+      "obstacles": [
+        {
+          "x": 0.177094750954942,
+          "y": 0.2257598652998643,
+          "orientation_rad": 0.27381966869976093
+        },
+        {
+          "x": -0.5992213451776721,
+          "y": -0.31498202172434786,
+          "orientation_rad": -1.6816201255292111
+        },
+        {
+          "x": -0.030088494393909038,
+          "y": -0.05543378809712474,
+          "orientation_rad": 0.4186009332015348
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.339818055242947,
+        "min_obstacle_clearance_to_line_m": 0.041344723750277416,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.25496287355423053,
+        "initial_distance_m": 0.7785533174984242
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-008",
+      "category": "blocked_line",
+      "seed": 1931008,
+      "agent": {
+        "x": -0.4694160034322118,
+        "y": 0.10769633364234577,
+        "orientation_rad": 0.31700723000067166
+      },
+      "target": {
+        "x": 0.15919716978945508,
+        "y": -0.11967005845681955
+      },
+      "obstacles": [
+        {
+          "x": -0.07455708924250538,
+          "y": -0.020803138148690496,
+          "orientation_rad": -1.5366284045425176
+        },
+        {
+          "x": 0.5803177818350292,
+          "y": -0.4656862080790587,
+          "orientation_rad": 1.9307920233614535
+        },
+        {
+          "x": 0.5826210816211242,
+          "y": 0.22500221290508815,
+          "orientation_rad": -2.517698265246076
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.6640627420760392,
+        "min_obstacle_clearance_to_line_m": 0.013465387485584256,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.5303299415431805,
+        "initial_distance_m": 0.6684683970121585
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-009",
+      "category": "blocked_line",
+      "seed": 1931009,
+      "agent": {
+        "x": -0.5603551957363558,
+        "y": 0.4266303593285069,
+        "orientation_rad": -1.4212985829848963
+      },
+      "target": {
+        "x": -0.22125238093025718,
+        "y": -0.4732021523536216
+      },
+      "obstacles": [
+        {
+          "x": -0.4369846209291007,
+          "y": 0.04008216420484383,
+          "orientation_rad": 2.2018615711027953
+        },
+        {
+          "x": -0.19499119068089432,
+          "y": 0.29254653979714473,
+          "orientation_rad": 0.864754736735244
+        },
+        {
+          "x": 0.5514736925123934,
+          "y": 0.2787235820342886,
+          "orientation_rad": 1.5577423628392504
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.21089476467207557,
+        "min_obstacle_clearance_to_line_m": 0.020867894381293776,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.1767978476463784,
+        "initial_distance_m": 0.9616076476867201
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-010",
+      "category": "blocked_line",
+      "seed": 1931010,
+      "agent": {
+        "x": 0.0831602850419002,
+        "y": 0.12114251741948379,
+        "orientation_rad": 1.1114017850660565
+      },
+      "target": {
+        "x": 0.5522269568694144,
+        "y": 0.33204758701402504
+      },
+      "obstacles": [
+        {
+          "x": 0.34368883505042747,
+          "y": 0.1858799165904747,
+          "orientation_rad": 1.0446160080771376
+        },
+        {
+          "x": 0.5909519718950466,
+          "y": -0.4728139452609994,
+          "orientation_rad": 2.8484594707880566
+        },
+        {
+          "x": -0.5632081300613684,
+          "y": 0.38103729814178455,
+          "orientation_rad": 0.7970700243133209
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.6888580376590205,
+        "min_obstacle_clearance_to_line_m": 0.047794352620145905,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.19777304313058564,
+        "initial_distance_m": 0.5143000009722138
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-011",
+      "category": "blocked_line",
+      "seed": 1931011,
+      "agent": {
+        "x": -0.3212951715763651,
+        "y": 0.2211892414759461,
+        "orientation_rad": 0.4524925467201282
+      },
+      "target": {
+        "x": 0.47377270494231427,
+        "y": 0.34894136373744755
+      },
+      "obstacles": [
+        {
+          "x": -0.06734142602123874,
+          "y": 0.24538373029385227,
+          "orientation_rad": 0.893966825196892
+        },
+        {
+          "x": -0.21973097329695634,
+          "y": -0.4459098730185248,
+          "orientation_rad": -1.5774797483547613
+        },
+        {
+          "x": 0.3643380931300435,
+          "y": 0.009031038970108707,
+          "orientation_rad": -1.6139533557634713
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.293173573330869,
+        "min_obstacle_clearance_to_line_m": 0.016400626679071145,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.27622729505768573,
+        "initial_distance_m": 0.8052661255847284
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-012",
+      "category": "blocked_line",
+      "seed": 1931012,
+      "agent": {
+        "x": 0.39748888197732835,
+        "y": 0.49893193361790034,
+        "orientation_rad": 3.1324819172997467
+      },
+      "target": {
+        "x": -0.420287236185683,
+        "y": 0.22242475240073645
+      },
+      "obstacles": [
+        {
+          "x": 0.03773948680960183,
+          "y": 0.33991562961664157,
+          "orientation_rad": 2.7155321430805435
+        },
+        {
+          "x": -0.4283907944303402,
+          "y": -0.3423606792978474,
+          "orientation_rad": -2.174040075848347
+        },
+        {
+          "x": 0.33500828562237894,
+          "y": -0.12870247585182826,
+          "orientation_rad": -1.7355863552517108
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.3351638769988237,
+        "min_obstacle_clearance_to_line_m": 0.03540824675324257,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.329712763814317,
+        "initial_distance_m": 0.86325778345893
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-013",
+      "category": "blocked_line",
+      "seed": 1931013,
+      "agent": {
+        "x": -0.5300987610622195,
+        "y": 0.43129525045826866,
+        "orientation_rad": -0.18318243064448803
+      },
+      "target": {
+        "x": 0.18314334576138847,
+        "y": -0.34939695937296433
+      },
+      "obstacles": [
+        {
+          "x": -0.231075488222715,
+          "y": 0.17040930376965704,
+          "orientation_rad": -1.391018182840282
+        },
+        {
+          "x": -0.06900775486734323,
+          "y": -0.060160300945623524,
+          "orientation_rad": 2.6094427797823636
+        },
+        {
+          "x": -0.2885347239807233,
+          "y": -0.22183429081026917,
+          "orientation_rad": -1.10501045372594
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.6473344014794317,
+        "min_obstacle_clearance_to_line_m": 0.008930340409135824,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.3006030406270357,
+        "initial_distance_m": 1.057447223003282
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-014",
+      "category": "blocked_line",
+      "seed": 1931014,
+      "agent": {
+        "x": 0.4870230740137381,
+        "y": 0.3972338090051143,
+        "orientation_rad": -0.6959269684272327
+      },
+      "target": {
+        "x": 0.574840185139733,
+        "y": -0.32768507927606405
+      },
+      "obstacles": [
+        {
+          "x": 0.5674004545324095,
+          "y": 0.13303891923300704,
+          "orientation_rad": -0.1686277587577676
+        },
+        {
+          "x": 0.14087605500231293,
+          "y": -0.22068403226797706,
+          "orientation_rad": 1.0580408065524844
+        },
+        {
+          "x": 0.18388874015270784,
+          "y": 0.20392890753398119,
+          "orientation_rad": -1.4974080539819996
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.7543161732158532,
+        "min_obstacle_clearance_to_line_m": 0.04802157621992383,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.175159814860267,
+        "initial_distance_m": 0.7302186245182568
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-015",
+      "category": "blocked_line",
+      "seed": 1931015,
+      "agent": {
+        "x": -0.44709113677643536,
+        "y": 0.020347732780248817,
+        "orientation_rad": 0.06371505517223408
+      },
+      "target": {
+        "x": 0.13208664303160333,
+        "y": 0.3536336981974195
+      },
+      "obstacles": [
+        {
+          "x": -0.13100710551327555,
+          "y": 0.2290658258687684,
+          "orientation_rad": -2.672233520634138
+        },
+        {
+          "x": 0.592740713952577,
+          "y": -0.06727011755921475,
+          "orientation_rad": -1.5609266388739045
+        },
+        {
+          "x": -0.4166860671768535,
+          "y": -0.30386084484438003,
+          "orientation_rad": 0.09459392000932798
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.45845489698381536,
+        "min_obstacle_clearance_to_line_m": 0.02325336405395214,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.2963663018025805,
+        "initial_distance_m": 0.668226335433904
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-016",
+      "category": "blocked_line",
+      "seed": 1931016,
+      "agent": {
+        "x": 0.5699286686869766,
+        "y": 0.012238574737491237,
+        "orientation_rad": 2.2213738160186756
+      },
+      "target": {
+        "x": -0.4137569158061354,
+        "y": 0.22745935593738242
+      },
+      "obstacles": [
+        {
+          "x": -0.07729279977045209,
+          "y": 0.1430601446048815,
+          "orientation_rad": -0.2976413842784216
+        },
+        {
+          "x": -0.27170324247919614,
+          "y": -0.055133087679260506,
+          "orientation_rad": -0.43447529495689974
+        },
+        {
+          "x": -0.5891892051414843,
+          "y": -0.0459762051032252,
+          "orientation_rad": 1.7111088952040827
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.7048227590120488,
+        "min_obstacle_clearance_to_line_m": 0.010534952571976852,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.3362430841938646,
+        "initial_distance_m": 1.0069544745418468
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-017",
+      "category": "blocked_line",
+      "seed": 1931017,
+      "agent": {
+        "x": 0.3325653129824845,
+        "y": -0.2143087877833718,
+        "orientation_rad": 2.7693772940103365
+      },
+      "target": {
+        "x": -0.5842587583195848,
+        "y": -0.47803413143929285
+      },
+      "obstacles": [
+        {
+          "x": -0.20042613968779996,
+          "y": -0.41546464176163317,
+          "orientation_rad": 0.07541134261036886
+        },
+        {
+          "x": -0.4638493014238062,
+          "y": -0.2462978877652252,
+          "orientation_rad": -1.5249487740999286
+        },
+        {
+          "x": 0.13929787002130378,
+          "y": -0.020876870159764804,
+          "orientation_rad": 2.3482768504548837
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.6523046308897469,
+        "min_obstacle_clearance_to_line_m": 0.0459760381766918,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.16574124168041515,
+        "initial_distance_m": 0.9540007518892926
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-018",
+      "category": "blocked_line",
+      "seed": 1931018,
+      "agent": {
+        "x": -0.028757681602376683,
+        "y": 0.3095263361599847,
+        "orientation_rad": 0.6249718040394971
+      },
+      "target": {
+        "x": 0.4799449388937237,
+        "y": 0.2755254122311519
+      },
+      "obstacles": [
+        {
+          "x": 0.2222540338762257,
+          "y": 0.3225054761049712,
+          "orientation_rad": 0.7289450945509319
+        },
+        {
+          "x": -0.10320903630017819,
+          "y": -0.40563648064960156,
+          "orientation_rad": -2.2873137122644938
+        },
+        {
+          "x": 0.1331302202957536,
+          "y": -0.18891775667234167,
+          "orientation_rad": -0.8938997486710982
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.6917110463645902,
+        "min_obstacle_clearance_to_line_m": 0.029690143614784684,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.2700550611062763,
+        "initial_distance_m": 0.5098376397713431
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-019",
+      "category": "blocked_line",
+      "seed": 1931019,
+      "agent": {
+        "x": -0.5564874619631076,
+        "y": 0.3408953143518263,
+        "orientation_rad": -1.0559560467698543
+      },
+      "target": {
+        "x": 0.21294786591020487,
+        "y": -0.36755464970210916
+      },
+      "obstacles": [
+        {
+          "x": -0.05482922985658171,
+          "y": -0.09999668036864257,
+          "orientation_rad": -0.9828610214771389
+        },
+        {
+          "x": 0.4327027421341719,
+          "y": 0.03109868205445343,
+          "orientation_rad": 1.4252110896581858
+        },
+        {
+          "x": -0.33355434535410194,
+          "y": -0.03505072504942275,
+          "orientation_rad": -1.624284959542754
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.3117997738587722,
+        "min_obstacle_clearance_to_line_m": 0.01545242695390955,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.28244535029789086,
+        "initial_distance_m": 1.0459120782109432
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-020",
+      "category": "blocked_line",
+      "seed": 1931020,
+      "agent": {
+        "x": 0.30904741875038744,
+        "y": -0.35304063288411014,
+        "orientation_rad": 2.9942850488627473
+      },
+      "target": {
+        "x": -0.5115995350424319,
+        "y": -0.20398663051505062
+      },
+      "obstacles": [
+        {
+          "x": -0.047170168942677816,
+          "y": -0.2390745271505065,
+          "orientation_rad": -1.1933869720322239
+        },
+        {
+          "x": -0.07500250340831016,
+          "y": 0.32855464706536097,
+          "orientation_rad": -2.7621167758441554
+        },
+        {
+          "x": -0.5589254524352764,
+          "y": 0.0920112464153593,
+          "orientation_rad": 0.8926520997067326
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.03236360653095227,
+        "min_obstacle_clearance_to_line_m": 0.04847328540741392,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.23840046495756806,
+        "initial_distance_m": 0.8340734490389138
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-021",
+      "category": "blocked_line",
+      "seed": 1931021,
+      "agent": {
+        "x": -0.5368929522820625,
+        "y": -0.398063825059245,
+        "orientation_rad": 1.629681214658218
+      },
+      "target": {
+        "x": -0.5414204217942195,
+        "y": 0.4576224809706514
+      },
+      "obstacles": [
+        {
+          "x": -0.5138963630539357,
+          "y": 0.08083593316160842,
+          "orientation_rad": 0.32695301758676454
+        },
+        {
+          "x": 0.34811996432657377,
+          "y": 0.46358582691533223,
+          "orientation_rad": 0.6126693917876742
+        },
+        {
+          "x": -0.335063686354716,
+          "y": 0.3028064263901229,
+          "orientation_rad": -3.122439154388488
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.05359389835935625,
+        "min_obstacle_clearance_to_line_m": 0.025530109110922627,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.19237751902934863,
+        "initial_distance_m": 0.8556982834546725
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-022",
+      "category": "blocked_line",
+      "seed": 1931022,
+      "agent": {
+        "x": 0.5335903297263146,
+        "y": -0.050056880137889226,
+        "orientation_rad": -2.2810291773621634
+      },
+      "target": {
+        "x": -0.56333650824205,
+        "y": -0.2630190429746253
+      },
+      "obstacles": [
+        {
+          "x": -0.14777496274091004,
+          "y": -0.14416270888736285,
+          "orientation_rad": -1.8952570285037837
+        },
+        {
+          "x": -0.5826244230367651,
+          "y": 0.11775408901616269,
+          "orientation_rad": 1.9339630367091667
+        },
+        {
+          "x": 0.34211751586246086,
+          "y": -0.2856938527768772,
+          "orientation_rad": 1.4123440290730391
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.6688046237997702,
+        "min_obstacle_clearance_to_line_m": 0.03747763119861472,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.18666349175795005,
+        "initial_distance_m": 1.1174083276293296
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-blocked_line-023",
+      "category": "blocked_line",
+      "seed": 1931023,
+      "agent": {
+        "x": -0.459394121750607,
+        "y": 0.36016785749505986,
+        "orientation_rad": -1.0209840574850468
+      },
+      "target": {
+        "x": 0.5171374510945751,
+        "y": 0.12401655120559263
+      },
+      "obstacles": [
+        {
+          "x": 0.08138534531675723,
+          "y": 0.2308388548610876,
+          "orientation_rad": -0.3671174519388276
+        },
+        {
+          "x": -0.47888143212271456,
+          "y": -0.36644924056329176,
+          "orientation_rad": 2.7384482157944827
+        },
+        {
+          "x": -0.26724318445945333,
+          "y": -0.2133718981671886,
+          "orientation_rad": 2.4970698178115383
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.7837126797263003,
+        "min_obstacle_clearance_to_line_m": 0.0014053465686789382,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.2328625489054249,
+        "initial_distance_m": 1.004679726194227
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-000",
+      "category": "offset_target",
+      "seed": 1932000,
+      "agent": {
+        "x": -0.024064385851744308,
+        "y": 0.450714791031419,
+        "orientation_rad": -1.037661557602957
+      },
+      "target": {
+        "x": 0.506629729957422,
+        "y": 0.4757333991851287
+      },
+      "obstacles": [
+        {
+          "x": 0.48331948776982847,
+          "y": 0.21750122152974416,
+          "orientation_rad": 2.9198027221856693
+        },
+        {
+          "x": -0.22972865377628532,
+          "y": -0.4710360665368084,
+          "orientation_rad": -2.0696688955767404
+        },
+        {
+          "x": 0.4698030371537657,
+          "y": -0.1329566891462879,
+          "orientation_rad": -2.212064541465116
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.0847698590483899,
+        "min_obstacle_clearance_to_line_m": 0.25684799743157166,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.17426660081487133,
+        "initial_distance_m": 0.531283516880038
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-001",
+      "category": "offset_target",
+      "seed": 1932001,
+      "agent": {
+        "x": 0.41927292202889543,
+        "y": -0.16405067215824476,
+        "orientation_rad": 1.5468733227789402
+      },
+      "target": {
+        "x": -0.1493417467244056,
+        "y": -0.10672118401977237
+      },
+      "obstacles": [
+        {
+          "x": 0.09594312755711099,
+          "y": 0.49084113090043235,
+          "orientation_rad": 2.4600326978260787
+        },
+        {
+          "x": 0.4206448257204308,
+          "y": 0.22956239863617145,
+          "orientation_rad": -2.7779051149376865
+        },
+        {
+          "x": -0.27938921824141566,
+          "y": 0.37148085143882836,
+          "orientation_rad": -1.115947507771871
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.4942358039383312,
+        "min_obstacle_clearance_to_line_m": 0.39176522047586454,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.5432788159802276,
+        "initial_distance_m": 0.5714974293307412
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-002",
+      "category": "offset_target",
+      "seed": 1932002,
+      "agent": {
+        "x": 0.2217597437465234,
+        "y": -0.010513973189032244,
+        "orientation_rad": -0.7518058231567446
+      },
+      "target": {
+        "x": -0.3391684903258712,
+        "y": -0.3042625571305372
+      },
+      "obstacles": [
+        {
+          "x": 0.5629727752256314,
+          "y": -0.2149858915591305,
+          "orientation_rad": 1.1969400239368593
+        },
+        {
+          "x": 0.38911001501567455,
+          "y": -0.49387385932582006,
+          "orientation_rad": 2.1997586101207682
+        },
+        {
+          "x": 0.3539675210612745,
+          "y": 0.2535912482791195,
+          "orientation_rad": 1.0993128915800359
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.9073728185423078,
+        "min_obstacle_clearance_to_line_m": 0.29534803942001764,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.34573744286946284,
+        "initial_distance_m": 0.6331893195144834
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-003",
+      "category": "offset_target",
+      "seed": 1932003,
+      "agent": {
+        "x": -0.5392176989136178,
+        "y": -0.3184823694349538,
+        "orientation_rad": 2.1346211341603887
+      },
+      "target": {
+        "x": 0.14884488213497082,
+        "y": 0.10537603238537796
+      },
+      "obstacles": [
+        {
+          "x": 0.2478881322470189,
+          "y": -0.365651409369806,
+          "orientation_rad": -1.3875266971996258
+        },
+        {
+          "x": 0.5858536079935669,
+          "y": 0.1349619697590897,
+          "orientation_rad": -0.8658988236530205
+        },
+        {
+          "x": -0.3151030903228895,
+          "y": 0.12396071787344576,
+          "orientation_rad": -2.156674367853591
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.582507435571898,
+        "min_obstacle_clearance_to_line_m": 0.2591584949848716,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.5446239676146221,
+        "initial_distance_m": 0.8081374018277656
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-004",
+      "category": "offset_target",
+      "seed": 1932004,
+      "agent": {
+        "x": -0.5374979446007282,
+        "y": 0.3234596539846407,
+        "orientation_rad": -1.750935732290001
+      },
+      "target": {
+        "x": 0.2652556761643714,
+        "y": 0.067195920868798
+      },
+      "obstacles": [
+        {
+          "x": -0.49378678011218485,
+          "y": -0.3914513703303636,
+          "orientation_rad": 2.005776638322521
+        },
+        {
+          "x": 0.5055766077534803,
+          "y": 0.2983497278894367,
+          "orientation_rad": -0.4492465547040059
+        },
+        {
+          "x": 0.20547798003005413,
+          "y": 0.4784917231442124,
+          "orientation_rad": 0.23181439116909264
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.4419306344107476,
+        "min_obstacle_clearance_to_line_m": 0.3334459966171312,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.4847443238356286,
+        "initial_distance_m": 0.8426651034437971
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-005",
+      "category": "offset_target",
+      "seed": 1932005,
+      "agent": {
+        "x": 0.0678000874856064,
+        "y": -0.3963108133945802,
+        "orientation_rad": -0.6971717557687702
+      },
+      "target": {
+        "x": 0.35510469590154214,
+        "y": 0.05073306341724915
+      },
+      "obstacles": [
+        {
+          "x": -0.2106956723858902,
+          "y": -0.15926229925927382,
+          "orientation_rad": 0.3193446613304429
+        },
+        {
+          "x": -0.37442611365731604,
+          "y": 0.4235892470345448,
+          "orientation_rad": 2.288282745596545
+        },
+        {
+          "x": -0.5169112993888778,
+          "y": -0.480006707846388,
+          "orientation_rad": -1.7219886972345406
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.6967584100581279,
+        "min_obstacle_clearance_to_line_m": 0.36244418207754814,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.39489530409845786,
+        "initial_distance_m": 0.5314058390834487
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-006",
+      "category": "offset_target",
+      "seed": 1932006,
+      "agent": {
+        "x": -0.4846696431277984,
+        "y": 0.006072424186706171,
+        "orientation_rad": -1.2511355510961728
+      },
+      "target": {
+        "x": -0.042088147174130563,
+        "y": 0.3436998242889122
+      },
+      "obstacles": [
+        {
+          "x": 0.19010143528974877,
+          "y": 0.2470010435309581,
+          "orientation_rad": -0.407575497798061
+        },
+        {
+          "x": 0.5324633216030464,
+          "y": -0.2882298110186058,
+          "orientation_rad": 2.9679469576483264
+        },
+        {
+          "x": 0.528857813491208,
+          "y": 0.25745056098864616,
+          "orientation_rad": 3.0379038066929542
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.9028159276173373,
+        "min_obstacle_clearance_to_line_m": 0.2515206878267183,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.3063001757110878,
+        "initial_distance_m": 0.5566602571231053
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-007",
+      "category": "offset_target",
+      "seed": 1932007,
+      "agent": {
+        "x": 0.20692161057358638,
+        "y": 0.11723168595081201,
+        "orientation_rad": -0.9344720493041763
+      },
+      "target": {
+        "x": -0.02984611806998627,
+        "y": -0.20178430135032832
+      },
+      "obstacles": [
+        {
+          "x": 0.455780864670262,
+          "y": 0.47626264054679157,
+          "orientation_rad": -1.9123599383114218
+        },
+        {
+          "x": -0.41727030486699135,
+          "y": -0.2203498857459666,
+          "orientation_rad": -0.2816664769054382
+        },
+        {
+          "x": 0.4727690956127878,
+          "y": 0.01795332865806487,
+          "orientation_rad": -2.893603609350834
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.2748026675462731,
+        "min_obstacle_clearance_to_line_m": 0.2837799808450462,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.4482156986496717,
+        "initial_distance_m": 0.3972784382278477
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-008",
+      "category": "offset_target",
+      "seed": 1932008,
+      "agent": {
+        "x": 0.26237663069461825,
+        "y": -0.05176240177533864,
+        "orientation_rad": 0.32069597915143255
+      },
+      "target": {
+        "x": -0.1449955410710314,
+        "y": 0.37730482841961877
+      },
+      "obstacles": [
+        {
+          "x": 0.03197907205577022,
+          "y": -0.4173360168294379,
+          "orientation_rad": 1.685985576483878
+        },
+        {
+          "x": 0.5851987462731844,
+          "y": 0.0255138487145411,
+          "orientation_rad": 0.5528244634667767
+        },
+        {
+          "x": -0.18750253828373903,
+          "y": -0.044643227277578856,
+          "orientation_rad": -1.2231443974379723
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.00956693101738,
+        "min_obstacle_clearance_to_line_m": 0.321352099593153,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.27269517158038126,
+        "initial_distance_m": 0.5916508889169647
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-009",
+      "category": "offset_target",
+      "seed": 1932009,
+      "agent": {
+        "x": -0.26917335773146434,
+        "y": 0.3555948478277172,
+        "orientation_rad": -2.3132932380550857
+      },
+      "target": {
+        "x": 0.4740831344120907,
+        "y": -0.1182791005835161
+      },
+      "obstacles": [
+        {
+          "x": -0.28718969552198,
+          "y": -0.44154018873903256,
+          "orientation_rad": 2.2284926196689865
+        },
+        {
+          "x": 0.36011917813795924,
+          "y": 0.17047194798374865,
+          "orientation_rad": -1.5313493148077475
+        },
+        {
+          "x": -0.36068346902862325,
+          "y": -0.10078654881420912,
+          "orientation_rad": 1.937274928541405
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.745709758180966,
+        "min_obstacle_clearance_to_line_m": 0.18220905218044448,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.2759168655879093,
+        "initial_distance_m": 0.8814685088512207
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-010",
+      "category": "offset_target",
+      "seed": 1932010,
+      "agent": {
+        "x": -0.009474060312979926,
+        "y": 0.14115375627081717,
+        "orientation_rad": 0.7005150005456122
+      },
+      "target": {
+        "x": -0.4797862372550362,
+        "y": 0.44273298712992304
+      },
+      "obstacles": [
+        {
+          "x": 0.391032391783653,
+          "y": -0.20342554940540214,
+          "orientation_rad": -2.365081785403025
+        },
+        {
+          "x": 0.05770570109587714,
+          "y": 0.4022411798289416,
+          "orientation_rad": 0.24112836449202657
+        },
+        {
+          "x": -0.07918881818952705,
+          "y": -0.13469073581726687,
+          "orientation_rad": 0.8613106643487489
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.8708909243614777,
+        "min_obstacle_clearance_to_line_m": 0.25604635703023787,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.20726701287007698,
+        "initial_distance_m": 0.558698108342552
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-011",
+      "category": "offset_target",
+      "seed": 1932011,
+      "agent": {
+        "x": 0.4456847550613411,
+        "y": -0.29825329064514994,
+        "orientation_rad": -3.0428810805944138
+      },
+      "target": {
+        "x": 0.2801124990719085,
+        "y": 0.4880550773319471
+      },
+      "obstacles": [
+        {
+          "x": -0.16142391848494714,
+          "y": -0.21882832761172055,
+          "orientation_rad": -0.2824046090500083
+        },
+        {
+          "x": -0.4239290438415013,
+          "y": 0.2709132556882984,
+          "orientation_rad": 2.5244056266470674
+        },
+        {
+          "x": -0.17188434953281267,
+          "y": 0.4348628242820346,
+          "orientation_rad": -2.9479110348505975
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.4619706923382394,
+        "min_obstacle_clearance_to_line_m": 0.4551159928338326,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.16194492266805294,
+        "initial_distance_m": 0.8035515051969202
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-012",
+      "category": "offset_target",
+      "seed": 1932012,
+      "agent": {
+        "x": 0.09151658655803974,
+        "y": 0.44541726593400743,
+        "orientation_rad": 3.0972077655447094
+      },
+      "target": {
+        "x": -0.47091340647694957,
+        "y": -0.462571051058955
+      },
+      "obstacles": [
+        {
+          "x": 0.23724014797922988,
+          "y": 0.09508127139883471,
+          "orientation_rad": 0.8606491218460741
+        },
+        {
+          "x": -0.4927112317900617,
+          "y": 0.2365481814204946,
+          "orientation_rad": -1.5320486719998505
+        },
+        {
+          "x": -0.3371543291472157,
+          "y": 0.4502027822133542,
+          "orientation_rad": -2.7472911753106586
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.060601470302965,
+        "min_obstacle_clearance_to_line_m": 0.3083648361479202,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.187428948941045,
+        "initial_distance_m": 1.0680684813536305
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-013",
+      "category": "offset_target",
+      "seed": 1932013,
+      "agent": {
+        "x": 0.4946804592356012,
+        "y": 0.48424378703219273,
+        "orientation_rad": 2.0354832785184787
+      },
+      "target": {
+        "x": 0.08839071845209212,
+        "y": 0.23401922867657998
+      },
+      "obstacles": [
+        {
+          "x": 0.5780404472316031,
+          "y": -0.06995555446572221,
+          "orientation_rad": -2.6367238199590006
+        },
+        {
+          "x": -0.2885202670153239,
+          "y": 0.3512526558150115,
+          "orientation_rad": 0.4762855874013936
+        },
+        {
+          "x": 0.25883977935007807,
+          "y": -0.2993977149135013,
+          "orientation_rad": -0.361100299942855
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.6581215086548646,
+        "min_obstacle_clearance_to_line_m": 0.39472213949136503,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.41598077132342004,
+        "initial_distance_m": 0.47716211403483455
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-014",
+      "category": "offset_target",
+      "seed": 1932014,
+      "agent": {
+        "x": -0.5700154241956717,
+        "y": -0.4679254335437538,
+        "orientation_rad": 1.1455476862443392
+      },
+      "target": {
+        "x": 0.47348046829789403,
+        "y": -0.3849757917003319
+      },
+      "obstacles": [
+        {
+          "x": 0.5114348003748445,
+          "y": 0.4216790508783119,
+          "orientation_rad": -0.7632467132575447
+        },
+        {
+          "x": 0.18069263693445337,
+          "y": -0.047525403501732955,
+          "orientation_rad": -0.10971984978129345
+        },
+        {
+          "x": -0.5678077664141933,
+          "y": 0.16710717356075744,
+          "orientation_rad": 0.6206084520153112
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.0662224271567342,
+        "min_obstacle_clearance_to_line_m": 0.35959036262327704,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.2650242082996681,
+        "initial_distance_m": 1.0467876196883947
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-015",
+      "category": "offset_target",
+      "seed": 1932015,
+      "agent": {
+        "x": -0.38722105033764087,
+        "y": 0.480116624095571,
+        "orientation_rad": -1.8905430346834111
+      },
+      "target": {
+        "x": 0.557729077172563,
+        "y": -0.45813563867155893
+      },
+      "obstacles": [
+        {
+          "x": 0.005275065516666677,
+          "y": -0.27264024817844557,
+          "orientation_rad": 0.08576368871652029
+        },
+        {
+          "x": 0.46921803002235196,
+          "y": 0.2860465355546422,
+          "orientation_rad": -2.8825599501824013
+        },
+        {
+          "x": -0.194890015070525,
+          "y": -0.12253582906212734,
+          "orientation_rad": -2.592994604649358
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.1087014919317153,
+        "min_obstacle_clearance_to_line_m": 0.25762141545101575,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.1918643613284411,
+        "initial_distance_m": 1.331633602786138
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-016",
+      "category": "offset_target",
+      "seed": 1932016,
+      "agent": {
+        "x": 0.13635427703087788,
+        "y": -0.35237352995581805,
+        "orientation_rad": -0.5650511538664089
+      },
+      "target": {
+        "x": 0.5386723596614639,
+        "y": -0.03942307924271382
+      },
+      "obstacles": [
+        {
+          "x": 0.07073321475518624,
+          "y": 0.13002522208522804,
+          "orientation_rad": -0.17042961967952186
+        },
+        {
+          "x": -0.276311456452764,
+          "y": 0.4701467575141899,
+          "orientation_rad": 0.10961293291396679
+        },
+        {
+          "x": -0.3055755575543107,
+          "y": -0.07746887720261564,
+          "orientation_rad": 0.007924628582956839
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.2261506725592368,
+        "min_obstacle_clearance_to_line_m": 0.4210561891590948,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.21132764033853613,
+        "initial_distance_m": 0.5097036631348514
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-017",
+      "category": "offset_target",
+      "seed": 1932017,
+      "agent": {
+        "x": 0.25238165844975446,
+        "y": -0.07288175084816406,
+        "orientation_rad": -1.3687110320465699
+      },
+      "target": {
+        "x": -0.3719072744846249,
+        "y": -0.11396739533547129
+      },
+      "obstacles": [
+        {
+          "x": 0.0081885196426017,
+          "y": 0.10025757453692385,
+          "orientation_rad": 0.4786676897304285
+        },
+        {
+          "x": 0.31547223038889993,
+          "y": 0.17359120598562094,
+          "orientation_rad": 2.0223721331225457
+        },
+        {
+          "x": 0.5747651459132225,
+          "y": -0.04706886867781357,
+          "orientation_rad": 1.2081109973093476
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.7071644845158127,
+        "min_obstacle_clearance_to_line_m": 0.1888017133710023,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.3780927255153751,
+        "initial_distance_m": 0.6256394344726709
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-018",
+      "category": "offset_target",
+      "seed": 1932018,
+      "agent": {
+        "x": 0.11190919071967209,
+        "y": -0.35224383884891663,
+        "orientation_rad": -2.6370057743448676
+      },
+      "target": {
+        "x": -0.36030714673426933,
+        "y": 0.11669531580482528
+      },
+      "obstacles": [
+        {
+          "x": 0.3553665200508861,
+          "y": -0.4437083170184648,
+          "orientation_rad": 2.9319590061317804
+        },
+        {
+          "x": -0.3821062243682103,
+          "y": -0.15642750938063088,
+          "orientation_rad": -2.2900846638213226
+        },
+        {
+          "x": -0.1477923818215519,
+          "y": -0.4204016373661821,
+          "orientation_rad": -0.6012510591598792
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.2865029723759902,
+        "min_obstacle_clearance_to_line_m": 0.20915882009253756,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.38969285326573067,
+        "initial_distance_m": 0.6655014651567499
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-019",
+      "category": "offset_target",
+      "seed": 1932019,
+      "agent": {
+        "x": -0.09006978454332815,
+        "y": -0.05850548478834228,
+        "orientation_rad": 0.9709048398187257
+      },
+      "target": {
+        "x": 0.21292056111950242,
+        "y": -0.24301347729859446
+      },
+      "obstacles": [
+        {
+          "x": 0.5489655740478109,
+          "y": -0.037312818512920454,
+          "orientation_rad": -1.412372334992627
+        },
+        {
+          "x": 0.0032018307316667993,
+          "y": 0.40195175549279394,
+          "orientation_rad": -1.216565061245507
+        },
+        {
+          "x": 0.4339671720351349,
+          "y": 0.2779783857973481,
+          "orientation_rad": -0.7789505667548342
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.5178841130165137,
+        "min_obstacle_clearance_to_line_m": 0.3940038219850758,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.40698652270140556,
+        "initial_distance_m": 0.3547482894462563
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-020",
+      "category": "offset_target",
+      "seed": 1932020,
+      "agent": {
+        "x": 0.20431341725385554,
+        "y": -0.042551028605111396,
+        "orientation_rad": 2.1098911179771127
+      },
+      "target": {
+        "x": -0.04945061014995222,
+        "y": -0.43315835413604376
+      },
+      "obstacles": [
+        {
+          "x": 0.37291979540179265,
+          "y": 0.15876510482238204,
+          "orientation_rad": -1.0808061991453575
+        },
+        {
+          "x": -0.07379176077382898,
+          "y": 0.42982057704149434,
+          "orientation_rad": -0.14605586207553278
+        },
+        {
+          "x": -0.2798443028862026,
+          "y": -0.152662053679001,
+          "orientation_rad": 1.905060394714523
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.026357964039287,
+        "min_obstacle_clearance_to_line_m": 0.26259530904104417,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.21684164586395627,
+        "initial_distance_m": 0.46580067020414245
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-021",
+      "category": "offset_target",
+      "seed": 1932021,
+      "agent": {
+        "x": 0.02930314056783645,
+        "y": 0.05164222206029867,
+        "orientation_rad": -1.7099682957199394
+      },
+      "target": {
+        "x": -0.3705054320742722,
+        "y": -0.03592299456158199
+      },
+      "obstacles": [
+        {
+          "x": 0.2409932275810226,
+          "y": -0.18973345540872766,
+          "orientation_rad": -0.8911643606888933
+        },
+        {
+          "x": 0.47760882538831184,
+          "y": 0.2866785025040599,
+          "orientation_rad": 2.2931168188784063
+        },
+        {
+          "x": -0.03125724142954245,
+          "y": -0.2053293819410742,
+          "orientation_rad": -0.6037001623798925
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.216011047926007,
+        "min_obstacle_clearance_to_line_m": 0.23806483317093743,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.3794945679257278,
+        "initial_distance_m": 0.4092854284239266
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-022",
+      "category": "offset_target",
+      "seed": 1932022,
+      "agent": {
+        "x": 0.4288001834408607,
+        "y": 0.1633176242585609,
+        "orientation_rad": 2.061952124401931
+      },
+      "target": {
+        "x": -0.36503158573645234,
+        "y": 0.012199659793582174
+      },
+      "obstacles": [
+        {
+          "x": 0.5214826273721239,
+          "y": -0.1431397650152635,
+          "orientation_rad": 0.05271374378822946
+        },
+        {
+          "x": 0.5980153027957621,
+          "y": 0.42655406290710296,
+          "orientation_rad": -2.263115829718941
+        },
+        {
+          "x": 0.343916325622207,
+          "y": -0.49105295946322314,
+          "orientation_rad": 1.7878549865677895
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.2677549531919985,
+        "min_obstacle_clearance_to_line_m": 0.31293318656010455,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.38496841426354766,
+        "initial_distance_m": 0.8080875676182757
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-offset_target-023",
+      "category": "offset_target",
+      "seed": 1932023,
+      "agent": {
+        "x": -0.4308204462870082,
+        "y": 0.3234634773582209,
+        "orientation_rad": 0.698704212294412
+      },
+      "target": {
+        "x": -0.13494300868576498,
+        "y": -0.45743896155314856
+      },
+      "obstacles": [
+        {
+          "x": -0.5556826111756558,
+          "y": -0.2554495985939501,
+          "orientation_rad": 3.0177537063979436
+        },
+        {
+          "x": 0.24331366572870006,
+          "y": 0.3929195541051299,
+          "orientation_rad": 2.8151268318525053
+        },
+        {
+          "x": 0.36920440493518125,
+          "y": -0.41407987952598924,
+          "orientation_rad": 1.1469370467872606
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.9073223572715012,
+        "min_obstacle_clearance_to_line_m": 0.32187783796552655,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.19256103844685146,
+        "initial_distance_m": 0.8350760906523444
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-000",
+      "category": "reverse_heading",
+      "seed": 1933000,
+      "agent": {
+        "x": -0.5637975070150183,
+        "y": -0.48948119612663754,
+        "orientation_rad": -1.999752906975248
+      },
+      "target": {
+        "x": -0.26664463946287476,
+        "y": -0.17220915379017265
+      },
+      "obstacles": [
+        {
+          "x": 0.4762344193368514,
+          "y": -0.4286925085845321,
+          "orientation_rad": 1.387393407544928
+        },
+        {
+          "x": 0.1786297755316265,
+          "y": -0.28764931180980036,
+          "orientation_rad": -0.11560108378187328
+        },
+        {
+          "x": -0.08897094249464277,
+          "y": 0.35953341699675534,
+          "orientation_rad": -2.1522860888041366
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.817884099870463,
+        "min_obstacle_clearance_to_line_m": 0.4599953638160845,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.47779084620982737,
+        "initial_distance_m": 0.43469687776980104
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-001",
+      "category": "reverse_heading",
+      "seed": 1933001,
+      "agent": {
+        "x": 0.35994240691511536,
+        "y": 0.483498792724381,
+        "orientation_rad": 1.799104502862824
+      },
+      "target": {
+        "x": 0.287346093909874,
+        "y": -0.21180221205871852
+      },
+      "obstacles": [
+        {
+          "x": -0.49811885512487586,
+          "y": -0.4443168888390491,
+          "orientation_rad": -1.1571158119277607
+        },
+        {
+          "x": -0.13342939365277706,
+          "y": 0.45805133984639224,
+          "orientation_rad": 2.608625896472036
+        },
+        {
+          "x": 0.01646318598280061,
+          "y": -0.40521497072450174,
+          "orientation_rad": 1.3920300713904874
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.8092515141060255,
+        "min_obstacle_clearance_to_line_m": 0.3328453770472647,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.4381977879412815,
+        "initial_distance_m": 0.6990806190378495
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-002",
+      "category": "reverse_heading",
+      "seed": 1933002,
+      "agent": {
+        "x": -0.5179022844609892,
+        "y": -0.29332706848880463,
+        "orientation_rad": -2.5461717338981753
+      },
+      "target": {
+        "x": 0.5438893687228278,
+        "y": -0.10779712751229698
+      },
+      "obstacles": [
+        {
+          "x": 0.5357012108814397,
+          "y": 0.26157808232034707,
+          "orientation_rad": -1.8947696361492392
+        },
+        {
+          "x": -0.03931290831012457,
+          "y": 0.2759387961894638,
+          "orientation_rad": 0.03909551287009183
+        },
+        {
+          "x": -0.23794855312977353,
+          "y": 0.06839303161061883,
+          "orientation_rad": 2.507179117093121
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.719158231157054,
+        "min_obstacle_clearance_to_line_m": 0.3081344211028238,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.20611063127717222,
+        "initial_distance_m": 1.0778788771330337
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-003",
+      "category": "reverse_heading",
+      "seed": 1933003,
+      "agent": {
+        "x": 0.2957184117795403,
+        "y": -0.12045900746229776,
+        "orientation_rad": 0.21855397492137918
+      },
+      "target": {
+        "x": -0.30097926609168085,
+        "y": -0.4938867054138488
+      },
+      "obstacles": [
+        {
+          "x": -0.03539518321955226,
+          "y": 0.2881481919989899,
+          "orientation_rad": 0.7586657515408257
+        },
+        {
+          "x": 0.5066572968400139,
+          "y": -0.2947230452933065,
+          "orientation_rad": -0.5798284589242821
+        },
+        {
+          "x": -0.29419306326598277,
+          "y": 0.436353295185697,
+          "orientation_rad": -1.8379715225817834
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.800955028920108,
+        "min_obstacle_clearance_to_line_m": 0.27361134499819806,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.1561132945861512,
+        "initial_distance_m": 0.7039150263876333
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-004",
+      "category": "reverse_heading",
+      "seed": 1933004,
+      "agent": {
+        "x": 0.3765261584085353,
+        "y": -0.398254909273991,
+        "orientation_rad": -1.0427119133586804
+      },
+      "target": {
+        "x": 0.07703320524329793,
+        "y": 0.3545353196242861
+      },
+      "obstacles": [
+        {
+          "x": -0.2701744701487509,
+          "y": 0.03383355598795201,
+          "orientation_rad": 1.3933392151179396
+        },
+        {
+          "x": 0.026819045924518115,
+          "y": -0.4480175303491868,
+          "orientation_rad": 0.8704095323067493
+        },
+        {
+          "x": -0.3268051013202643,
+          "y": 0.38998623642375996,
+          "orientation_rad": -2.2046850404496734
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.9921544752296523,
+        "min_obstacle_clearance_to_line_m": 0.3433313287754631,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.29546468037571394,
+        "initial_distance_m": 0.8101784727579199
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-005",
+      "category": "reverse_heading",
+      "seed": 1933005,
+      "agent": {
+        "x": -0.05806910133512411,
+        "y": 0.11428028178795258,
+        "orientation_rad": -0.44873181073137625
+      },
+      "target": {
+        "x": -0.4973447028007656,
+        "y": 0.43931323434150826
+      },
+      "obstacles": [
+        {
+          "x": 0.33273587660486814,
+          "y": 0.13224274550641923,
+          "orientation_rad": 0.8234408097396457
+        },
+        {
+          "x": 0.2594477952284222,
+          "y": -0.10709855755544684,
+          "orientation_rad": 0.8268854738891438
+        },
+        {
+          "x": 0.5211284322369939,
+          "y": -0.4025457769386881,
+          "orientation_rad": -0.7928133129418184
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.9532997257068856,
+        "min_obstacle_clearance_to_line_m": 0.38707308110016697,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.21068676565849176,
+        "initial_distance_m": 0.5464517126779667
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-006",
+      "category": "reverse_heading",
+      "seed": 1933006,
+      "agent": {
+        "x": 0.20946022975255607,
+        "y": -0.3711493767847587,
+        "orientation_rad": -0.20609407017895576
+      },
+      "target": {
+        "x": -0.5953554186880522,
+        "y": -0.482861106695327
+      },
+      "obstacles": [
+        {
+          "x": 0.292295858282974,
+          "y": 0.12388162397774494,
+          "orientation_rad": -2.3227594287331312
+        },
+        {
+          "x": -0.2244287316959021,
+          "y": 0.08424226111357647,
+          "orientation_rad": 2.5625077034059913
+        },
+        {
+          "x": 0.47479410624279705,
+          "y": 0.37578405358916334,
+          "orientation_rad": -0.9746401156353746
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.7975757228274136,
+        "min_obstacle_clearance_to_line_m": 0.5019137705522286,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.1546445813119478,
+        "initial_distance_m": 0.8125316846588129
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-007",
+      "category": "reverse_heading",
+      "seed": 1933007,
+      "agent": {
+        "x": -0.16733855111608414,
+        "y": -0.26309613907122065,
+        "orientation_rad": -1.0464178485924664
+      },
+      "target": {
+        "x": -0.5645776770763657,
+        "y": 0.1376433475923472
+      },
+      "obstacles": [
+        {
+          "x": 0.3548665656187602,
+          "y": 0.048452776472559855,
+          "orientation_rad": -0.08263123462480859
+        },
+        {
+          "x": 0.4846580303152789,
+          "y": -0.4544321528457044,
+          "orientation_rad": 2.422646805635731
+        },
+        {
+          "x": 0.41549765246243997,
+          "y": 0.2990344847958021,
+          "orientation_rad": 0.4184139050850675
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.8849594747462297,
+        "min_obstacle_clearance_to_line_m": 0.6080796910936576,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.18542232292363425,
+        "initial_distance_m": 0.5642615168209404
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-008",
+      "category": "reverse_heading",
+      "seed": 1933008,
+      "agent": {
+        "x": 0.19678042064978873,
+        "y": 0.26749603032240865,
+        "orientation_rad": -0.17650432625911883
+      },
+      "target": {
+        "x": -0.33579872025181184,
+        "y": 0.2663573682422028
+      },
+      "obstacles": [
+        {
+          "x": 0.04399206559335478,
+          "y": 0.006383919537947147,
+          "orientation_rad": -0.4252536769009354
+        },
+        {
+          "x": 0.5832558467056975,
+          "y": 0.28870309391832993,
+          "orientation_rad": 0.49016915304981845
+        },
+        {
+          "x": 0.3547066591075009,
+          "y": -0.33942618214884945,
+          "orientation_rad": -2.364502422072144
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.9629503157981523,
+        "min_obstacle_clearance_to_line_m": 0.2607848509844993,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.3836426317577972,
+        "initial_distance_m": 0.5325803581383938
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-009",
+      "category": "reverse_heading",
+      "seed": 1933009,
+      "agent": {
+        "x": -0.13483544594888397,
+        "y": 0.4127912431461843,
+        "orientation_rad": 1.8995133226732355
+      },
+      "target": {
+        "x": 0.349560118991606,
+        "y": -0.23909122000392136
+      },
+      "obstacles": [
+        {
+          "x": -0.07752270511904391,
+          "y": -0.33619473081603934,
+          "orientation_rad": -3.1105788263413343
+        },
+        {
+          "x": -0.4180823641244352,
+          "y": -0.22105109935470302,
+          "orientation_rad": 0.2538589928379493
+        },
+        {
+          "x": 0.4368888700282073,
+          "y": 0.07319695134917759,
+          "orientation_rad": 3.1034678336627612
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.8312572654998025,
+        "min_obstacle_clearance_to_line_m": 0.2563550346822608,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.400439881008394,
+        "initial_distance_m": 0.8121513461767242
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-010",
+      "category": "reverse_heading",
+      "seed": 1933010,
+      "agent": {
+        "x": 0.25494494580273774,
+        "y": 0.13294340212288658,
+        "orientation_rad": 1.4148310644820707
+      },
+      "target": {
+        "x": 0.07108223716500839,
+        "y": -0.29416997559414493
+      },
+      "obstacles": [
+        {
+          "x": 0.34240146568689556,
+          "y": 0.4421237120189252,
+          "orientation_rad": 2.2135549832400265
+        },
+        {
+          "x": -0.4792837809925141,
+          "y": -0.04305968093780965,
+          "orientation_rad": 2.5752676241273402
+        },
+        {
+          "x": -0.27802950924197145,
+          "y": 0.40212197723942,
+          "orientation_rad": -0.9948983112192971
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.8910569209063324,
+        "min_obstacle_clearance_to_line_m": 0.32131154180585947,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.3558300244058551,
+        "initial_distance_m": 0.4650068096839596
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-011",
+      "category": "reverse_heading",
+      "seed": 1933011,
+      "agent": {
+        "x": -0.058949036604071026,
+        "y": 0.14341910661449886,
+        "orientation_rad": 1.8571969348424053
+      },
+      "target": {
+        "x": 0.4011737080469243,
+        "y": -0.38292754849253297
+      },
+      "obstacles": [
+        {
+          "x": 0.5558550547725666,
+          "y": -0.0014082345998946977,
+          "orientation_rad": -0.6163348054974551
+        },
+        {
+          "x": 0.4852147121584597,
+          "y": 0.4955733923966096,
+          "orientation_rad": -0.5964051674384385
+        },
+        {
+          "x": -0.35977580997858716,
+          "y": 0.2458619741842013,
+          "orientation_rad": 2.530218435883536
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.709626770984423,
+        "min_obstacle_clearance_to_line_m": 0.3177912659196695,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.26707245150746706,
+        "initial_distance_m": 0.6991092486067723
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-012",
+      "category": "reverse_heading",
+      "seed": 1933012,
+      "agent": {
+        "x": 0.4573067229407116,
+        "y": -0.06625368234340423,
+        "orientation_rad": -1.14771968798648
+      },
+      "target": {
+        "x": 0.2141944749597473,
+        "y": 0.2089963163467935
+      },
+      "obstacles": [
+        {
+          "x": 0.12099917155527173,
+          "y": -0.10842079467569099,
+          "orientation_rad": -0.5858788510857202
+        },
+        {
+          "x": 0.09683817292159924,
+          "y": 0.4504533259411292,
+          "orientation_rad": 1.8631418578015442
+        },
+        {
+          "x": 0.011220008487883182,
+          "y": -0.4911378545230739,
+          "orientation_rad": 1.7989174580266454
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.841190507325894,
+        "min_obstacle_clearance_to_line_m": 0.26846599246516895,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.4410036836532065,
+        "initial_distance_m": 0.3672412380129875
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-013",
+      "category": "reverse_heading",
+      "seed": 1933013,
+      "agent": {
+        "x": 0.3271340024200635,
+        "y": 0.1777366160983248,
+        "orientation_rad": 2.3084324893542076
+      },
+      "target": {
+        "x": 0.4379577575607355,
+        "y": -0.3020848131033208
+      },
+      "obstacles": [
+        {
+          "x": 0.33058379832643225,
+          "y": 0.4602188128396316,
+          "orientation_rad": 2.489457551860956
+        },
+        {
+          "x": -0.37983011420927343,
+          "y": -0.43149528237517687,
+          "orientation_rad": -2.6821561764007473
+        },
+        {
+          "x": -0.3103382515260649,
+          "y": 0.28142368411472807,
+          "orientation_rad": 3.019173135875291
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.630944760823334,
+        "min_obstacle_clearance_to_line_m": 0.2825032611627518,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.3120422424392645,
+        "initial_distance_m": 0.49245355986589173
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-014",
+      "category": "reverse_heading",
+      "seed": 1933014,
+      "agent": {
+        "x": 0.1514537025157583,
+        "y": 0.03080463515019538,
+        "orientation_rad": -1.1994812239007169
+      },
+      "target": {
+        "x": -0.0645603873224514,
+        "y": 0.39372579173720734
+      },
+      "obstacles": [
+        {
+          "x": 0.195299407058933,
+          "y": 0.49716245468148257,
+          "orientation_rad": -0.05973028400681368
+        },
+        {
+          "x": -0.35928853940213074,
+          "y": 0.0017003024490334084,
+          "orientation_rad": 3.0447280485072747
+        },
+        {
+          "x": -0.22714024398771832,
+          "y": -0.4318120383350945,
+          "orientation_rad": -1.1147444811577074
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.9760181899589138,
+        "min_obstacle_clearance_to_line_m": 0.27620278822318234,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.2562742082627927,
+        "initial_distance_m": 0.42234328798630694
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-015",
+      "category": "reverse_heading",
+      "seed": 1933015,
+      "agent": {
+        "x": 0.3642180885622218,
+        "y": 0.17855885978402686,
+        "orientation_rad": 0.6258269354053496
+      },
+      "target": {
+        "x": -0.04537420795227476,
+        "y": -0.34207607637531523
+      },
+      "obstacles": [
+        {
+          "x": -0.597204864096651,
+          "y": -0.44834396447908764,
+          "orientation_rad": 2.8010081519626198
+        },
+        {
+          "x": -0.433486120143185,
+          "y": 0.41398366284338506,
+          "orientation_rad": -0.6839993816488583
+        },
+        {
+          "x": -0.27461612623135934,
+          "y": -0.21114234896943673,
+          "orientation_rad": 1.8549556969608814
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.8632121029342237,
+        "min_obstacle_clearance_to_line_m": 0.2639990493707721,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.3079239236246848,
+        "initial_distance_m": 0.6624398735837551
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-016",
+      "category": "reverse_heading",
+      "seed": 1933016,
+      "agent": {
+        "x": 0.43579333941263376,
+        "y": 0.27251351041637706,
+        "orientation_rad": 1.7643494274307727
+      },
+      "target": {
+        "x": 0.3835775685561794,
+        "y": -0.25511480282305043
+      },
+      "obstacles": [
+        {
+          "x": -0.525213573792442,
+          "y": -0.23830513299918132,
+          "orientation_rad": 1.6796611298322786
+        },
+        {
+          "x": 0.16251814187771163,
+          "y": -0.4204103605174817,
+          "orientation_rad": -0.11907559506164267
+        },
+        {
+          "x": 0.09164926844021104,
+          "y": 0.023118945076700315,
+          "orientation_rad": -2.1140223390785344
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.8493975691084885,
+        "min_obstacle_clearance_to_line_m": 0.2760251646443236,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.3664224314438206,
+        "initial_distance_m": 0.53020573710402
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-017",
+      "category": "reverse_heading",
+      "seed": 1933017,
+      "agent": {
+        "x": -0.37798592152217453,
+        "y": -0.4538134163773815,
+        "orientation_rad": -1.5618055684641448
+      },
+      "target": {
+        "x": -0.2681399004682199,
+        "y": 0.12578133452833196
+      },
+      "obstacles": [
+        {
+          "x": 0.5979975988302367,
+          "y": 0.20085739099971034,
+          "orientation_rad": -0.27000695384914897
+        },
+        {
+          "x": 0.1949455874375986,
+          "y": 0.3688343861742708,
+          "orientation_rad": -0.9271786692761239
+        },
+        {
+          "x": 0.3146012080501731,
+          "y": -0.41764266018991825,
+          "orientation_rad": 1.3130340277924022
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.9453012268718943,
+        "min_obstacle_clearance_to_line_m": 0.5229942208317157,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.4818600995317801,
+        "initial_distance_m": 0.5899120473586227
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-018",
+      "category": "reverse_heading",
+      "seed": 1933018,
+      "agent": {
+        "x": -0.4977383832370436,
+        "y": 0.41608293097587,
+        "orientation_rad": 2.6527113999297445
+      },
+      "target": {
+        "x": -0.10585334679381447,
+        "y": -0.07622166839215894
+      },
+      "obstacles": [
+        {
+          "x": 0.47465260993337266,
+          "y": 0.28861251821838885,
+          "orientation_rad": 2.389687384395372
+        },
+        {
+          "x": 0.2956315506751872,
+          "y": -0.04758406422163386,
+          "orientation_rad": 2.5165007851594323
+        },
+        {
+          "x": -0.5797827605298252,
+          "y": 0.1003379844551272,
+          "orientation_rad": 2.217771838643092
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.731987884184336,
+        "min_obstacle_clearance_to_line_m": 0.2608347179831128,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.5737783316078411,
+        "initial_distance_m": 0.6292358066313666
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-019",
+      "category": "reverse_heading",
+      "seed": 1933019,
+      "agent": {
+        "x": 0.33291596513361854,
+        "y": -0.1040515631471709,
+        "orientation_rad": -0.8420733967343783
+      },
+      "target": {
+        "x": 0.1613692404193675,
+        "y": 0.2762028922385633
+      },
+      "obstacles": [
+        {
+          "x": -0.5818424763921382,
+          "y": -0.04140980167217412,
+          "orientation_rad": 0.9996655503926712
+        },
+        {
+          "x": 0.4549681692076363,
+          "y": 0.37912263655362377,
+          "orientation_rad": -2.3752746026345912
+        },
+        {
+          "x": -0.3066855353222221,
+          "y": -0.4412339416387967,
+          "orientation_rad": -0.7161497882384666
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.8366684943602207,
+        "min_obstacle_clearance_to_line_m": 0.3099485071354945,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.3737971077614367,
+        "initial_distance_m": 0.4171591178446042
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-020",
+      "category": "reverse_heading",
+      "seed": 1933020,
+      "agent": {
+        "x": -0.02922787658033099,
+        "y": -0.3502524388282515,
+        "orientation_rad": -0.39889375317510023
+      },
+      "target": {
+        "x": -0.32626717384693504,
+        "y": -0.07866787040592771
+      },
+      "obstacles": [
+        {
+          "x": 0.07842543722071404,
+          "y": 0.3428160121955557,
+          "orientation_rad": -1.7765095469223438
+        },
+        {
+          "x": -0.3206450932773705,
+          "y": -0.4036795540953535,
+          "orientation_rad": 3.03547770516344
+        },
+        {
+          "x": 0.3715757382080169,
+          "y": 0.043544074670440636,
+          "orientation_rad": -2.959059039058019
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.799823871721267,
+        "min_obstacle_clearance_to_line_m": 0.236072010642709,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.42373282615306496,
+        "initial_distance_m": 0.4024804615453747
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-021",
+      "category": "reverse_heading",
+      "seed": 1933021,
+      "agent": {
+        "x": -0.49596033071817697,
+        "y": 0.3569495546067011,
+        "orientation_rad": -2.9529132457823186
+      },
+      "target": {
+        "x": -0.1645877893696867,
+        "y": 0.2425822428010722
+      },
+      "obstacles": [
+        {
+          "x": 0.42804638990700716,
+          "y": -0.38595350003692575,
+          "orientation_rad": -0.8675136179175964
+        },
+        {
+          "x": -0.05189379276867667,
+          "y": -0.2999395555585699,
+          "orientation_rad": 1.688499578943433
+        },
+        {
+          "x": -0.5246226891921482,
+          "y": -0.1680981255079621,
+          "orientation_rad": 2.3408731341415328
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.6205816217215148,
+        "min_obstacle_clearance_to_line_m": 0.5056703259766688,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.4074177571989278,
+        "initial_distance_m": 0.35055333855121507
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-022",
+      "category": "reverse_heading",
+      "seed": 1933022,
+      "agent": {
+        "x": -0.5489755282225856,
+        "y": -0.24425953481347362,
+        "orientation_rad": -2.455095750012246
+      },
+      "target": {
+        "x": 0.37815030150453566,
+        "y": -0.009653052926831052
+      },
+      "obstacles": [
+        {
+          "x": -0.11996574509288338,
+          "y": 0.15267319381107358,
+          "orientation_rad": 2.3454989903955665
+        },
+        {
+          "x": 0.2601412113804624,
+          "y": -0.4412458579989371,
+          "orientation_rad": 3.1140816847242174
+        },
+        {
+          "x": -0.5337087761664714,
+          "y": 0.2522676444914205,
+          "orientation_rad": 2.6411356151495626
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.702940188492995,
+        "min_obstacle_clearance_to_line_m": 0.2795613752214065,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.37184969849546434,
+        "initial_distance_m": 0.9563485272067033
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-reverse_heading-023",
+      "category": "reverse_heading",
+      "seed": 1933023,
+      "agent": {
+        "x": -0.4678037699134902,
+        "y": -0.2343882412153484,
+        "orientation_rad": -1.6591969264758608
+      },
+      "target": {
+        "x": -0.1628489813242196,
+        "y": 0.2684313126672876
+      },
+      "obstacles": [
+        {
+          "x": -0.046586090440826955,
+          "y": 0.49280852797514385,
+          "orientation_rad": 1.7191329639242063
+        },
+        {
+          "x": -0.16569034900496576,
+          "y": -0.1193594644697521,
+          "orientation_rad": 1.825580031405977
+        },
+        {
+          "x": -0.23392139301694226,
+          "y": -0.4810685069678775,
+          "orientation_rad": -2.4250574537738903
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.6848157074066314,
+        "min_obstacle_clearance_to_line_m": 0.19866715761767395,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.38156868733271243,
+        "initial_distance_m": 0.5880688113225014
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-000",
+      "category": "ball_near_wall",
+      "seed": 1934000,
+      "agent": {
+        "x": -0.07154833123105164,
+        "y": 0.02122490968206503,
+        "orientation_rad": -2.742410477890133
+      },
+      "target": {
+        "x": 0.1262848064012826,
+        "y": -0.5616185228284797
+      },
+      "obstacles": [
+        {
+          "x": -0.409513461829899,
+          "y": 0.30927172132297354,
+          "orientation_rad": 0.0752326629636384
+        },
+        {
+          "x": 0.36001170672829386,
+          "y": -0.4616544829204893,
+          "orientation_rad": 0.7603849640510316
+        },
+        {
+          "x": 0.3817020217347522,
+          "y": 0.4662894279132165,
+          "orientation_rad": 1.0741621780443449
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.4988394661300082,
+        "min_obstacle_clearance_to_line_m": 0.2534549643083092,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.08838147717152034,
+        "initial_distance_m": 0.6155033851784473
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-001",
+      "category": "ball_near_wall",
+      "seed": 1934001,
+      "agent": {
+        "x": 0.21668398949466616,
+        "y": -0.22392833449684146,
+        "orientation_rad": -2.078027554421988
+      },
+      "target": {
+        "x": -0.1395489497837914,
+        "y": 0.567303706084945
+      },
+      "obstacles": [
+        {
+          "x": 0.25315786132120066,
+          "y": 0.18948952839903555,
+          "orientation_rad": -2.295743143568199
+        },
+        {
+          "x": 0.03767027841125237,
+          "y": -0.42835622825970343,
+          "orientation_rad": -0.5281440764046752
+        },
+        {
+          "x": -0.011216268963330722,
+          "y": 0.325241799260658,
+          "orientation_rad": 2.9898853741759543
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.2113198864839707,
+        "min_obstacle_clearance_to_line_m": 0.017644380495714877,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.08269629391505506,
+        "initial_distance_m": 0.8677269438424665
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-002",
+      "category": "ball_near_wall",
+      "seed": 1934002,
+      "agent": {
+        "x": 0.42154663694256056,
+        "y": 0.48800332891144194,
+        "orientation_rad": -0.6514670408370735
+      },
+      "target": {
+        "x": -0.3389534842518873,
+        "y": 0.5205430149962293
+      },
+      "obstacles": [
+        {
+          "x": 0.1984612323414483,
+          "y": -0.22286938912776133,
+          "orientation_rad": -1.316106612527029
+        },
+        {
+          "x": 0.1033211018049176,
+          "y": 0.27560735794369573,
+          "orientation_rad": 2.866174856932684
+        },
+        {
+          "x": -0.5362620410281485,
+          "y": -0.44125934202381856,
+          "orientation_rad": 0.5919576987377968
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.5328867506670214,
+        "min_obstacle_clearance_to_line_m": 0.22580535535344698,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.12945698500377067,
+        "initial_distance_m": 0.7611959442267585
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-003",
+      "category": "ball_near_wall",
+      "seed": 1934003,
+      "agent": {
+        "x": 0.524046867272531,
+        "y": -0.2451413361919369,
+        "orientation_rad": 1.8898482896841289
+      },
+      "target": {
+        "x": -0.5070896464109427,
+        "y": 0.5328221743930346
+      },
+      "obstacles": [
+        {
+          "x": 0.18414658102239045,
+          "y": -0.12875468035812265,
+          "orientation_rad": 1.1085690951351683
+        },
+        {
+          "x": -0.24890745074595982,
+          "y": -0.42210274461422126,
+          "orientation_rad": 2.5399346884278646
+        },
+        {
+          "x": -0.22841440388962264,
+          "y": -0.12976224629508504,
+          "orientation_rad": -2.662838702382487
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.6053873857548275,
+        "min_obstacle_clearance_to_line_m": 0.1118063934891193,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.11717782560696544,
+        "initial_distance_m": 1.2916925848099468
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-004",
+      "category": "ball_near_wall",
+      "seed": 1934004,
+      "agent": {
+        "x": -0.5641015475315121,
+        "y": -0.43116714412789636,
+        "orientation_rad": -2.0537325520133547
+      },
+      "target": {
+        "x": 0.18869907393604612,
+        "y": 0.5311462869129688
+      },
+      "obstacles": [
+        {
+          "x": 0.3081327566582672,
+          "y": 0.24813168282981457,
+          "orientation_rad": -0.6477045309980731
+        },
+        {
+          "x": -0.00888864947608714,
+          "y": -0.4945726278409378,
+          "orientation_rad": 1.8376845154777408
+        },
+        {
+          "x": -0.2664567070516197,
+          "y": -0.12062028264511737,
+          "orientation_rad": -1.71833896937841
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.9606852589091783,
+        "min_obstacle_clearance_to_line_m": 0.04309089116002948,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.11885371308703119,
+        "initial_distance_m": 1.2217839069342762
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-005",
+      "category": "ball_near_wall",
+      "seed": 1934005,
+      "agent": {
+        "x": 0.014470040456148525,
+        "y": -0.4798273194900471,
+        "orientation_rad": 2.6426708727453523
+      },
+      "target": {
+        "x": -0.38001013340630063,
+        "y": 0.5570089241115399
+      },
+      "obstacles": [
+        {
+          "x": 0.18203828850703263,
+          "y": 0.27536190312687714,
+          "orientation_rad": -0.5061006291604677
+        },
+        {
+          "x": -0.5976517575548667,
+          "y": 0.0435156642947816,
+          "orientation_rad": -3.0633175658009733
+        },
+        {
+          "x": 0.3879262902472852,
+          "y": -0.0650312453452363,
+          "orientation_rad": -1.8251209193857802
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.7083210427607831,
+        "min_obstacle_clearance_to_line_m": 0.3860134034263734,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.09299107588846012,
+        "initial_distance_m": 1.109343951899679
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-006",
+      "category": "ball_near_wall",
+      "seed": 1934006,
+      "agent": {
+        "x": 0.5271949880051993,
+        "y": -0.10045627835967097,
+        "orientation_rad": 0.18709858243014565
+      },
+      "target": {
+        "x": 0.005269666888360058,
+        "y": -0.536313293495759
+      },
+      "obstacles": [
+        {
+          "x": -0.5712182136142071,
+          "y": -0.1777520922624496,
+          "orientation_rad": -1.5077056161948972
+        },
+        {
+          "x": -0.5392985260957113,
+          "y": -0.48124427700865047,
+          "orientation_rad": 2.0654355284943318
+        },
+        {
+          "x": 0.30062845489862033,
+          "y": 0.18192353274756778,
+          "orientation_rad": -1.3686575591625152
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.632914426114341,
+        "min_obstacle_clearance_to_line_m": 0.3620369479002031,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.11368670650424106,
+        "initial_distance_m": 0.679983366315865
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-007",
+      "category": "ball_near_wall",
+      "seed": 1934007,
+      "agent": {
+        "x": 0.3060254827542145,
+        "y": -0.4097356252465675,
+        "orientation_rad": 0.8115379314550695
+      },
+      "target": {
+        "x": -0.6337323927301134,
+        "y": 0.2917509685437773
+      },
+      "obstacles": [
+        {
+          "x": -0.48582343499044955,
+          "y": -0.3543570716561867,
+          "orientation_rad": -2.1640657302968727
+        },
+        {
+          "x": 0.0402716172921842,
+          "y": -0.1154948490215627,
+          "orientation_rad": -1.8872977876715293
+        },
+        {
+          "x": 0.49919917438216055,
+          "y": 0.13067514017289927,
+          "orientation_rad": 0.42596686495697966
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.6888265302261862,
+        "min_obstacle_clearance_to_line_m": 0.07682460483722847,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.11626760726988661,
+        "initial_distance_m": 1.172701285836422
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-008",
+      "category": "ball_near_wall",
+      "seed": 1934008,
+      "agent": {
+        "x": -0.4297683002404504,
+        "y": -0.3333813703679823,
+        "orientation_rad": 2.1804881301369745
+      },
+      "target": {
+        "x": 0.3580196717227354,
+        "y": 0.5591221393200461
+      },
+      "obstacles": [
+        {
+          "x": 0.48856782548465894,
+          "y": 0.1104198529120477,
+          "orientation_rad": 0.8610022296185447
+        },
+        {
+          "x": 0.1773884885533048,
+          "y": -0.1347938681498808,
+          "orientation_rad": 0.4742425559274128
+        },
+        {
+          "x": -0.2611227886047751,
+          "y": 0.10259245083990742,
+          "orientation_rad": 0.4847534781052816
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.3328505931788404,
+        "min_obstacle_clearance_to_line_m": 0.16207160288240954,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.09087786067995396,
+        "initial_distance_m": 1.1904505044626248
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-009",
+      "category": "ball_near_wall",
+      "seed": 1934009,
+      "agent": {
+        "x": -0.23331803108051308,
+        "y": -0.49991268561080704,
+        "orientation_rad": -0.018369033644625166
+      },
+      "target": {
+        "x": -0.6601379945060918,
+        "y": -0.2833045229717631
+      },
+      "obstacles": [
+        {
+          "x": 0.19200774510627738,
+          "y": -0.36179842340304613,
+          "orientation_rad": -2.9750741878285973
+        },
+        {
+          "x": 0.2355476445771325,
+          "y": 0.23271105596140784,
+          "orientation_rad": -2.5166057120506915
+        },
+        {
+          "x": -0.17365293740935656,
+          "y": 0.49199868098487565,
+          "orientation_rad": -1.4514623430247016
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.6903376268293857,
+        "min_obstacle_clearance_to_line_m": 0.44718851205513976,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.08986200549390821,
+        "initial_distance_m": 0.47863804414241334
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-010",
+      "category": "ball_near_wall",
+      "seed": 1934010,
+      "agent": {
+        "x": 0.4455868569138016,
+        "y": -0.48564952341319756,
+        "orientation_rad": -2.547145714679665
+      },
+      "target": {
+        "x": 0.6519331124052314,
+        "y": 0.4640392653072279
+      },
+      "obstacles": [
+        {
+          "x": 0.22546736850126015,
+          "y": 0.2851056186040122,
+          "orientation_rad": 0.6117420494050303
+        },
+        {
+          "x": -0.19745698782996857,
+          "y": -0.13740007152148093,
+          "orientation_rad": 0.3560070922553815
+        },
+        {
+          "x": -0.1474023714512197,
+          "y": -0.4484408426688501,
+          "orientation_rad": 1.666299410819259
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.3791955290048175,
+        "min_obstacle_clearance_to_line_m": 0.37875021128737785,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.09806688759476856,
+        "initial_distance_m": 0.9718475047951728
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-011",
+      "category": "ball_near_wall",
+      "seed": 1934011,
+      "agent": {
+        "x": -0.48407469152074234,
+        "y": 0.3365807792033696,
+        "orientation_rad": 0.7254041829784468
+      },
+      "target": {
+        "x": 0.6382565944334415,
+        "y": 0.286500038527738
+      },
+      "obstacles": [
+        {
+          "x": 0.49316495215608047,
+          "y": -0.014237593097659151,
+          "orientation_rad": 3.075067186992481
+        },
+        {
+          "x": -0.3154324605274748,
+          "y": 0.01888674245315336,
+          "orientation_rad": -2.1553321777748464
+        },
+        {
+          "x": -0.08018066990608697,
+          "y": -0.21348637155571704,
+          "orientation_rad": 1.9951370851555428
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.7699966681810446,
+        "min_obstacle_clearance_to_line_m": 0.3069065271935566,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.11174340556655848,
+        "initial_distance_m": 1.1234480833657565
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-012",
+      "category": "ball_near_wall",
+      "seed": 1934012,
+      "agent": {
+        "x": -0.5594725147514136,
+        "y": -0.29108964944370697,
+        "orientation_rad": 2.1851869878309547
+      },
+      "target": {
+        "x": 0.07262462543618153,
+        "y": -0.5384155005702285
+      },
+      "obstacles": [
+        {
+          "x": 0.2674202547709229,
+          "y": -0.23353019953147414,
+          "orientation_rad": 2.9633859454052676
+        },
+        {
+          "x": -0.20009623302849655,
+          "y": 0.29231817002869065,
+          "orientation_rad": 1.134521371927991
+        },
+        {
+          "x": -0.18486599316776153,
+          "y": -0.3116639581173961,
+          "orientation_rad": 2.002587042084291
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.5581520609792268,
+        "min_obstacle_clearance_to_line_m": 0.11733862523271531,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.11158449942977156,
+        "initial_distance_m": 0.6787612770840677
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-013",
+      "category": "ball_near_wall",
+      "seed": 1934013,
+      "agent": {
+        "x": 0.1372816567941506,
+        "y": -0.22289129089940674,
+        "orientation_rad": -0.9618644046668039
+      },
+      "target": {
+        "x": 0.37263585372139685,
+        "y": -0.5584527336384941
+      },
+      "obstacles": [
+        {
+          "x": -0.5837711133492648,
+          "y": -0.4981840049656462,
+          "orientation_rad": -1.6370146639571848
+        },
+        {
+          "x": 0.5439763559908067,
+          "y": 0.4227641470824315,
+          "orientation_rad": -0.4654119362043643
+        },
+        {
+          "x": -0.43736275000111924,
+          "y": 0.4678136121534696,
+          "orientation_rad": -2.879224189102363
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.002715845643487147,
+        "min_obstacle_clearance_to_line_m": 0.7630671811512916,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.0915472663615059,
+        "initial_distance_m": 0.4098695888504133
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-014",
+      "category": "ball_near_wall",
+      "seed": 1934014,
+      "agent": {
+        "x": -0.5047756414322435,
+        "y": -0.1658279621872255,
+        "orientation_rad": 2.9957803595777994
+      },
+      "target": {
+        "x": -0.6629948522380329,
+        "y": 0.427817776194657
+      },
+      "obstacles": [
+        {
+          "x": 0.32809791847934566,
+          "y": -0.42320145973413537,
+          "orientation_rad": 0.8844039331689579
+        },
+        {
+          "x": 0.45353114022880703,
+          "y": 0.06908590629442368,
+          "orientation_rad": 2.54774330367201
+        },
+        {
+          "x": 0.059152212003105054,
+          "y": 0.16660514597573994,
+          "orientation_rad": -0.1177816003386507
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.164517398088358,
+        "min_obstacle_clearance_to_line_m": 0.6305185049861168,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.0870051477619671,
+        "initial_distance_m": 0.6143684410571374
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-015",
+      "category": "ball_near_wall",
+      "seed": 1934015,
+      "agent": {
+        "x": 0.18219520872133743,
+        "y": 0.4266520562442152,
+        "orientation_rad": 2.1427261294012014
+      },
+      "target": {
+        "x": -0.3159092265428525,
+        "y": -0.54081643215133
+      },
+      "obstacles": [
+        {
+          "x": 0.34132964893628204,
+          "y": 0.12270290553641405,
+          "orientation_rad": 2.195122978632871
+        },
+        {
+          "x": 0.5735213515534169,
+          "y": 0.4811904722116658,
+          "orientation_rad": -0.035218823294912216
+        },
+        {
+          "x": 0.12000584804559589,
+          "y": -0.20761936170820094,
+          "orientation_rad": 2.3850142457504324
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.0942032582941645,
+        "min_obstacle_clearance_to_line_m": 0.23504444092008706,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.10918356784867,
+        "initial_distance_m": 1.0881651090106772
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-016",
+      "category": "ball_near_wall",
+      "seed": 1934016,
+      "agent": {
+        "x": -0.22960860030915392,
+        "y": -0.143381379645516,
+        "orientation_rad": 1.9654099895676787
+      },
+      "target": {
+        "x": 0.14892117756809076,
+        "y": -0.5495342325733517
+      },
+      "obstacles": [
+        {
+          "x": 0.28326655109420296,
+          "y": -0.1693275595878182,
+          "orientation_rad": 2.625885767292897
+        },
+        {
+          "x": 0.4326229836620171,
+          "y": 0.480845649161569,
+          "orientation_rad": 1.8544753082738294
+        },
+        {
+          "x": 0.5674083211655626,
+          "y": -0.04807384043653351,
+          "orientation_rad": -0.2989438432906497
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.7859964850234826,
+        "min_obstacle_clearance_to_line_m": 0.3575017699504694,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.10046576742664837,
+        "initial_distance_m": 0.5551981021952581
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-017",
+      "category": "ball_near_wall",
+      "seed": 1934017,
+      "agent": {
+        "x": 0.5142581489331491,
+        "y": 0.4676582791148024,
+        "orientation_rad": 2.2690971882022914
+      },
+      "target": {
+        "x": -0.6635165355314286,
+        "y": 0.45721178406210994
+      },
+      "obstacles": [
+        {
+          "x": 0.24900988817925607,
+          "y": 0.008685332838268445,
+          "orientation_rad": -2.976109665308088
+        },
+        {
+          "x": -0.028649032550679965,
+          "y": 0.08064803889119321,
+          "orientation_rad": 0.881240249411662
+        },
+        {
+          "x": -0.31433969625933683,
+          "y": 0.33517314606897564,
+          "orientation_rad": 2.235241188365551
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.8813649217076976,
+        "min_obstacle_clearance_to_line_m": 0.12513080592082793,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.08648346446857136,
+        "initial_distance_m": 1.1778210121340686
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-018",
+      "category": "ball_near_wall",
+      "seed": 1934018,
+      "agent": {
+        "x": 0.3266755251576793,
+        "y": -0.24355386101523513,
+        "orientation_rad": 0.08236550108492091
+      },
+      "target": {
+        "x": -0.6441428023395595,
+        "y": 0.3448716799866277
+      },
+      "obstacles": [
+        {
+          "x": 0.09399309160578506,
+          "y": 0.14484469964332702,
+          "orientation_rad": -0.1907329133823472
+        },
+        {
+          "x": -0.09978996341457402,
+          "y": -0.04074185702798572,
+          "orientation_rad": 0.554745907124166
+        },
+        {
+          "x": -0.5141572183599922,
+          "y": -0.4220509474634534,
+          "orientation_rad": 1.4803572660542725
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.514324970111555,
+        "min_obstacle_clearance_to_line_m": 0.04761138748750191,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.10585719766044055,
+        "initial_distance_m": 1.1352236970341445
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-019",
+      "category": "ball_near_wall",
+      "seed": 1934019,
+      "agent": {
+        "x": 0.11563379221681291,
+        "y": -0.004091665135450784,
+        "orientation_rad": 1.1998177294968633
+      },
+      "target": {
+        "x": 0.6242514526614157,
+        "y": -0.40564144857520734
+      },
+      "obstacles": [
+        {
+          "x": 0.1557675648184338,
+          "y": 0.2608331007518443,
+          "orientation_rad": 0.5444527360597706
+        },
+        {
+          "x": -0.3082656009947749,
+          "y": 0.28257977390155575,
+          "orientation_rad": 0.9527633561693385
+        },
+        {
+          "x": 0.5911176911878334,
+          "y": 0.3713229778196334,
+          "orientation_rad": 0.9205492998219214
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.8681186851981382,
+        "min_obstacle_clearance_to_line_m": 0.2679474785917507,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.12574854733858432,
+        "initial_distance_m": 0.6480232658606144
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-020",
+      "category": "ball_near_wall",
+      "seed": 1934020,
+      "agent": {
+        "x": 0.3864700865566193,
+        "y": -0.19157740103540932,
+        "orientation_rad": -2.193906146214538
+      },
+      "target": {
+        "x": -0.4748666443625763,
+        "y": -0.5372135034963326
+      },
+      "obstacles": [
+        {
+          "x": -0.21712927865349851,
+          "y": -0.45836943118818974,
+          "orientation_rad": -1.4635802519483756
+        },
+        {
+          "x": 0.5397738707207566,
+          "y": 0.41513043903372826,
+          "orientation_rad": -1.7030823849330798
+        },
+        {
+          "x": 0.07721913980490203,
+          "y": 0.16483346994976955,
+          "orientation_rad": -2.88424944553934
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.5660782701440095,
+        "min_obstacle_clearance_to_line_m": 0.022812300690385177,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.11278649650366745,
+        "initial_distance_m": 0.9280976669267866
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-021",
+      "category": "ball_near_wall",
+      "seed": 1934021,
+      "agent": {
+        "x": 0.019249791828288454,
+        "y": 0.005412342503790857,
+        "orientation_rad": -0.14237325354781882
+      },
+      "target": {
+        "x": -0.6245731104434358,
+        "y": -0.32907072049204883
+      },
+      "obstacles": [
+        {
+          "x": -0.5273788716922791,
+          "y": 0.05585355135783765,
+          "orientation_rad": -0.35832327164500066
+        },
+        {
+          "x": -0.32277865613314327,
+          "y": -0.11373424233525731,
+          "orientation_rad": -1.9478407441575722
+        },
+        {
+          "x": 0.4527787032152143,
+          "y": -0.4974301791660771,
+          "orientation_rad": -2.1434541568192955
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 2.5200728926959957,
+        "min_obstacle_clearance_to_line_m": 0.05195329076704383,
+        "line_blocked": true,
+        "ball_wall_gap_m": 0.12542688955656423,
+        "initial_distance_m": 0.7255252228011546
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-022",
+      "category": "ball_near_wall",
+      "seed": 1934022,
+      "agent": {
+        "x": 0.2459306457800774,
+        "y": 0.16046792614646588,
+        "orientation_rad": -0.7280766602729716
+      },
+      "target": {
+        "x": -0.6415250180076214,
+        "y": -0.32692073007589545
+      },
+      "obstacles": [
+        {
+          "x": 0.597177336317322,
+          "y": -0.35427525784084246,
+          "orientation_rad": 2.7008638861028293
+        },
+        {
+          "x": 0.07895582632289444,
+          "y": -0.38076895734354943,
+          "orientation_rad": -1.9491106167504277
+        },
+        {
+          "x": 0.12157644611531992,
+          "y": -0.057004006698749166,
+          "orientation_rad": 0.10659214032302033
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 1.9112889198207994,
+        "min_obstacle_clearance_to_line_m": 0.1307554305909202,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.1084749819923786,
+        "initial_distance_m": 1.0124846948982016
+      },
+      "split": "train"
+    },
+    {
+      "scenario_id": "s19b-dagger-ball_near_wall-023",
+      "category": "ball_near_wall",
+      "seed": 1934023,
+      "agent": {
+        "x": 0.5429884345044781,
+        "y": 0.15965494559121074,
+        "orientation_rad": -1.3469745950200365
+      },
+      "target": {
+        "x": 0.1728480100351686,
+        "y": -0.5532050657848476
+      },
+      "obstacles": [
+        {
+          "x": -0.3491870946865114,
+          "y": -0.10329636709474432,
+          "orientation_rad": 1.0086560192532064
+        },
+        {
+          "x": 0.20432653019359404,
+          "y": -0.0038482823164364133,
+          "orientation_rad": 2.0096642142126155
+        },
+        {
+          "x": 0.3096038916927979,
+          "y": 0.2927466651892833,
+          "orientation_rad": -1.9164718379348133
+        }
+      ],
+      "features": {
+        "initial_heading_error_rad": 0.7027370676978422,
+        "min_obstacle_clearance_to_line_m": 0.22521580397414775,
+        "line_blocked": false,
+        "ball_wall_gap_m": 0.0967949342151524,
+        "initial_distance_m": 0.8032268232855491
+      },
+      "split": "train"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "checkpoint": "/mnt/c/Users/Projeto/Desktop/PROJETOS FACUL/IA/academic_ai/logs/stage24c_ddpg_pilot/runs/pilot_ddpg_uvf_seed0/checkpoints/final.pt",
+  "completed_episodes": 200,
+  "pid": 557,
+  "run_id": "stage24c_pilot_ddpg_uvf_seed0",
+  "schema_version": 1,
+  "seed": 0,
+  "status": "completed",
+  "stop_file": "/mnt/c/Users/Projeto/Desktop/PROJETOS FACUL/IA/academic_ai/logs/stage24c_ddpg_pilot/runs/pilot_ddpg_uvf_seed0/STOP_REQUESTED",
+  "target_episodes": 200,
+  "updated_utc": "2026-11-18T16:54:04.034265+00:00",
+  "variant": "ddpg_with_uvf_reward"
+}

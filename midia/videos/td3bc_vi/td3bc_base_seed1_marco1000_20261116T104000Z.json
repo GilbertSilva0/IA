@@ -1,0 +1,38 @@
+{
+  "run_key": "td3bc_base_seed1",
+  "requested_milestone": 1000,
+  "started_utc": "2026-11-16T10:40:00.521141+00:00",
+  "finished_utc": "2026-11-16T10:40:22.465538+00:00",
+  "duration_s": 20,
+  "fps": 10,
+  "width": 1280,
+  "height": 720,
+  "sampled_frames": 201,
+  "decode_errors": 0,
+  "before": {
+    "completed_episodes": 1003,
+    "training_steps": 40585,
+    "successes": 929,
+    "wall_collisions": 43,
+    "obstacle_collisions": 22
+  },
+  "after": {
+    "completed_episodes": 1008,
+    "training_steps": 40815,
+    "successes": 932,
+    "wall_collisions": 44,
+    "obstacle_collisions": 23
+  },
+  "mp4": "td3bc_base_seed1_marco1000_20261116T104000Z.mp4",
+  "raw_telemetry": "td3bc_base_seed1_marco1000_20261116T104000Z.jsonl",
+  "first_simulator_step": 26707552,
+  "last_simulator_step": 26726368,
+  "full_video_decode_verified": true,
+  "receiver_only": true,
+  "command_socket_opened": false,
+  "representation": "2D rendering of real received UDP telemetry; not a screen capture",
+  "phase": "live campaign; may include training, deterministic evaluation, and resets",
+  "selection_rule": "scheduled milestone, continuous 20 s; no outcome selection",
+  "mp4_sha256": "1f81b396ff768c9cc92123630da66240fcef1b77b0f28c643dac74229aa8852d",
+  "telemetry_sha256": "9aec8985695e4e68eb16d537b149694898c725dd54704da31ef1fd74c418f7b2"
+}

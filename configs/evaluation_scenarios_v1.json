@@ -1,0 +1,946 @@
+{
+  "schema_version": 2,
+  "generator": "generate_evaluation_scenarios.py",
+  "generated_utc": "2026-11-03T22:30:52.784194+00:00",
+  "field": {
+    "length_m": 1.5,
+    "width_m": 1.3
+  },
+  "notes": [
+    "Seeds reproduce scenario geometry only; FIRASim/ODE timing is not deterministic.",
+    "All scenarios retain three yellow obstacle robots.",
+    "clear keeps obstacles away from the nominal corridor; three_obstacles places three partial blockers on one side of it."
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "clear-00",
+      "category": "clear",
+      "seed": 43000,
+      "agent": {
+        "x": -0.55,
+        "y": -0.15491698763954967,
+        "orientation_rad": -1.8379117744402362
+      },
+      "target": {
+        "x": 0.55,
+        "y": 0.11931516436524342
+      },
+      "obstacles": [
+        {
+          "x": -0.25,
+          "y": 0.46,
+          "orientation_rad": 1.957094584765061
+        },
+        {
+          "x": 0.1,
+          "y": -0.46,
+          "orientation_rad": 1.8108179624652179
+        },
+        {
+          "x": 0.4,
+          "y": 0.46,
+          "orientation_rad": -1.1755745875607868
+        }
+      ]
+    },
+    {
+      "scenario_id": "clear-01",
+      "category": "clear",
+      "seed": 43001,
+      "agent": {
+        "x": -0.55,
+        "y": 0.1591720042380586,
+        "orientation_rad": -1.960334621787122
+      },
+      "target": {
+        "x": 0.55,
+        "y": 0.009299750955518299
+      },
+      "obstacles": [
+        {
+          "x": -0.25,
+          "y": -0.46,
+          "orientation_rad": -2.2087834789623604
+        },
+        {
+          "x": 0.1,
+          "y": 0.46,
+          "orientation_rad": -1.2400365245183012
+        },
+        {
+          "x": 0.4,
+          "y": -0.46,
+          "orientation_rad": -0.5420513003228566
+        }
+      ]
+    },
+    {
+      "scenario_id": "clear-02",
+      "category": "clear",
+      "seed": 43002,
+      "agent": {
+        "x": -0.55,
+        "y": 0.09030405278702403,
+        "orientation_rad": 2.704043741743969
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.1392540585796702
+      },
+      "obstacles": [
+        {
+          "x": -0.25,
+          "y": 0.46,
+          "orientation_rad": 1.56059795896972
+        },
+        {
+          "x": 0.1,
+          "y": -0.46,
+          "orientation_rad": -2.031655002818491
+        },
+        {
+          "x": 0.4,
+          "y": 0.46,
+          "orientation_rad": 2.011619311838956
+        }
+      ]
+    },
+    {
+      "scenario_id": "clear-03",
+      "category": "clear",
+      "seed": 43003,
+      "agent": {
+        "x": -0.55,
+        "y": -0.03791083165768119,
+        "orientation_rad": -1.568115992411638
+      },
+      "target": {
+        "x": 0.55,
+        "y": 0.011328950637317037
+      },
+      "obstacles": [
+        {
+          "x": -0.25,
+          "y": -0.46,
+          "orientation_rad": -1.7762076771405053
+        },
+        {
+          "x": 0.1,
+          "y": 0.46,
+          "orientation_rad": 0.7195270008471302
+        },
+        {
+          "x": 0.4,
+          "y": -0.46,
+          "orientation_rad": 0.7827758048015352
+        }
+      ]
+    },
+    {
+      "scenario_id": "clear-04",
+      "category": "clear",
+      "seed": 43004,
+      "agent": {
+        "x": -0.55,
+        "y": -0.15412826381603312,
+        "orientation_rad": 1.2820171569591325
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.005414657543862944
+      },
+      "obstacles": [
+        {
+          "x": -0.25,
+          "y": 0.46,
+          "orientation_rad": 0.03453921215135658
+        },
+        {
+          "x": 0.1,
+          "y": -0.46,
+          "orientation_rad": 2.8693413565584045
+        },
+        {
+          "x": 0.4,
+          "y": 0.46,
+          "orientation_rad": 1.512208366575389
+        }
+      ]
+    },
+    {
+      "scenario_id": "clear-05",
+      "category": "clear",
+      "seed": 43005,
+      "agent": {
+        "x": -0.55,
+        "y": -0.11474146670936919,
+        "orientation_rad": -2.3191293307215615
+      },
+      "target": {
+        "x": 0.55,
+        "y": 0.15378106746254394
+      },
+      "obstacles": [
+        {
+          "x": -0.25,
+          "y": -0.46,
+          "orientation_rad": -1.36438412260772
+        },
+        {
+          "x": 0.1,
+          "y": 0.46,
+          "orientation_rad": 0.15471079651432795
+        },
+        {
+          "x": 0.4,
+          "y": -0.46,
+          "orientation_rad": 0.11077781591444236
+        }
+      ]
+    },
+    {
+      "scenario_id": "clear-06",
+      "category": "clear",
+      "seed": 43006,
+      "agent": {
+        "x": -0.55,
+        "y": -0.036188569278686744,
+        "orientation_rad": -1.3882767782277343
+      },
+      "target": {
+        "x": 0.55,
+        "y": 0.11844834458371928
+      },
+      "obstacles": [
+        {
+          "x": -0.25,
+          "y": 0.46,
+          "orientation_rad": -1.9424814644897195
+        },
+        {
+          "x": 0.1,
+          "y": -0.46,
+          "orientation_rad": -3.019124859460575
+        },
+        {
+          "x": 0.4,
+          "y": 0.46,
+          "orientation_rad": -0.2871009895392982
+        }
+      ]
+    },
+    {
+      "scenario_id": "clear-07",
+      "category": "clear",
+      "seed": 43007,
+      "agent": {
+        "x": -0.55,
+        "y": 0.10293451018202032,
+        "orientation_rad": 2.8608597859281835
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.047486355756465926
+      },
+      "obstacles": [
+        {
+          "x": -0.25,
+          "y": -0.46,
+          "orientation_rad": -0.38141408857845693
+        },
+        {
+          "x": 0.1,
+          "y": 0.46,
+          "orientation_rad": 1.2990868601212835
+        },
+        {
+          "x": 0.4,
+          "y": -0.46,
+          "orientation_rad": -1.6880242001196881
+        }
+      ]
+    },
+    {
+      "scenario_id": "clear-08",
+      "category": "clear",
+      "seed": 43008,
+      "agent": {
+        "x": -0.55,
+        "y": 0.1998978901557818,
+        "orientation_rad": -0.7495089664569585
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.1337549314136508
+      },
+      "obstacles": [
+        {
+          "x": -0.25,
+          "y": 0.46,
+          "orientation_rad": -2.6404148000897965
+        },
+        {
+          "x": 0.1,
+          "y": -0.46,
+          "orientation_rad": 3.103393232201898
+        },
+        {
+          "x": 0.4,
+          "y": 0.46,
+          "orientation_rad": -0.31189238376533446
+        }
+      ]
+    },
+    {
+      "scenario_id": "clear-09",
+      "category": "clear",
+      "seed": 43009,
+      "agent": {
+        "x": -0.55,
+        "y": -0.02277244800393524,
+        "orientation_rad": 3.0875224836027577
+      },
+      "target": {
+        "x": 0.55,
+        "y": 0.10144547948217725
+      },
+      "obstacles": [
+        {
+          "x": -0.25,
+          "y": -0.46,
+          "orientation_rad": -2.595357076715607
+        },
+        {
+          "x": 0.1,
+          "y": 0.46,
+          "orientation_rad": 1.7380053846870869
+        },
+        {
+          "x": 0.4,
+          "y": -0.46,
+          "orientation_rad": -1.0116067934232724
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-00",
+      "category": "three_obstacles",
+      "seed": 43010,
+      "agent": {
+        "x": -0.55,
+        "y": -0.0844044977018183,
+        "orientation_rad": -1.0422066766516163
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.03460046826234739
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": 0.027820127706051828,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": 0.04140304482590754,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": 0.054985961945763245,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-01",
+      "category": "three_obstacles",
+      "seed": 43011,
+      "agent": {
+        "x": -0.55,
+        "y": -0.07914892391118965,
+        "orientation_rad": 1.3836187429746127
+      },
+      "target": {
+        "x": 0.55,
+        "y": 0.014270082829994646
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": -0.15621880407471714,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": -0.13074089314530324,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": -0.10526298221588935,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-02",
+      "category": "three_obstacles",
+      "seed": 43012,
+      "agent": {
+        "x": -0.55,
+        "y": 0.021958995846415752,
+        "orientation_rad": 0.08286631511046272
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.12600821807292145
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": 0.08563977061166936,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": 0.045285075906395564,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": 0.0049303812011217835,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-03",
+      "category": "three_obstacles",
+      "seed": 43013,
+      "agent": {
+        "x": -0.55,
+        "y": 0.03578433992220259,
+        "orientation_rad": -1.3891574054274445
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.08665750046820007
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": -0.0942695663554417,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": -0.12766279555282425,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": -0.1610560247502068,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-04",
+      "category": "three_obstacles",
+      "seed": 43014,
+      "agent": {
+        "x": -0.55,
+        "y": -0.09740383690700619,
+        "orientation_rad": 1.0932965494196276
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.18738060367196102
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": -0.01948904329476782,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": -0.044028161503391866,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": -0.0685672797120159,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-05",
+      "category": "three_obstacles",
+      "seed": 43015,
+      "agent": {
+        "x": -0.55,
+        "y": -0.08140943229596709,
+        "orientation_rad": -0.4870833237530361
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.011629771529301391
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": -0.1642816973805128,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": -0.14525088080778578,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": -0.12622006423505877,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-06",
+      "category": "three_obstacles",
+      "seed": 43016,
+      "agent": {
+        "x": -0.55,
+        "y": -0.048407519634258545,
+        "orientation_rad": -2.836092635835933
+      },
+      "target": {
+        "x": 0.55,
+        "y": 0.10562680129398233
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": 0.08940090459358241,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": 0.131410264846739,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": 0.1734196250998956,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-07",
+      "category": "three_obstacles",
+      "seed": 43017,
+      "agent": {
+        "x": -0.55,
+        "y": 0.08066993220515312,
+        "orientation_rad": -3.068040725482184
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.1692968540785302
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": -0.08068555170084188,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": -0.14885831159639187,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": -0.21703107149194187,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-08",
+      "category": "three_obstacles",
+      "seed": 43018,
+      "agent": {
+        "x": -0.55,
+        "y": 0.17003806791311488,
+        "orientation_rad": 0.6269146467799165
+      },
+      "target": {
+        "x": 0.55,
+        "y": 0.1931194135689468
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": 0.27570348911954634,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": 0.28199840157113687,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": 0.2882933140227274,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-09",
+      "category": "three_obstacles",
+      "seed": 43019,
+      "agent": {
+        "x": -0.55,
+        "y": 0.18484566142481573,
+        "orientation_rad": 1.7182542627752913
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.12298149391550886
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": 0.009288086932190603,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": -0.07466477361517065,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": -0.15861763416253188,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-10",
+      "category": "three_obstacles",
+      "seed": 43020,
+      "agent": {
+        "x": -0.55,
+        "y": 0.13653840130830258,
+        "orientation_rad": -2.017802394452711
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.08500292384180863
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": 0.18216007604418438,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": 0.12173971463960859,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": 0.06131935323503282,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-11",
+      "category": "three_obstacles",
+      "seed": 43021,
+      "agent": {
+        "x": -0.55,
+        "y": 0.1286179006236539,
+        "orientation_rad": 2.2562377102679063
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.07568716609625437
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": -0.021529706662141768,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": -0.07724927031302584,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": -0.1329688339639099,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-12",
+      "category": "three_obstacles",
+      "seed": 43022,
+      "agent": {
+        "x": -0.55,
+        "y": 0.16271580417866893,
+        "orientation_rad": -2.2959614692368593
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.1491587837855625
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": 0.18616476895108486,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": 0.10110806314265813,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": 0.01605135733423138,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-13",
+      "category": "three_obstacles",
+      "seed": 43023,
+      "agent": {
+        "x": -0.55,
+        "y": -0.09665495651657974,
+        "orientation_rad": -1.1059176593871478
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.15166793295433212
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": -0.21015814164220986,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": -0.22516168067068779,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": -0.2401652196991657,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-14",
+      "category": "three_obstacles",
+      "seed": 43024,
+      "agent": {
+        "x": -0.55,
+        "y": 0.10269179925949667,
+        "orientation_rad": 2.3157166705215975
+      },
+      "target": {
+        "x": 0.55,
+        "y": 0.11438107530270436
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": 0.20556098519737492,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": 0.2087489695727952,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": 0.2119369539482155,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-15",
+      "category": "three_obstacles",
+      "seed": 43025,
+      "agent": {
+        "x": -0.55,
+        "y": -0.037057857662967486,
+        "orientation_rad": -1.1761945584299978
+      },
+      "target": {
+        "x": 0.55,
+        "y": 0.06806032101997916
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": -0.11125612289533512,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": -0.08258752870907696,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": -0.053918934522818776,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-16",
+      "category": "three_obstacles",
+      "seed": 43026,
+      "agent": {
+        "x": -0.55,
+        "y": -0.12197231176945392,
+        "orientation_rad": 1.3980346053021462
+      },
+      "target": {
+        "x": 0.55,
+        "y": 0.018888409217512614
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": 0.012602592472801516,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": 0.0510191527419742,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": 0.08943571301114689,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-17",
+      "category": "three_obstacles",
+      "seed": 43027,
+      "agent": {
+        "x": -0.55,
+        "y": 0.17015818563698504,
+        "orientation_rad": 2.9845159302268023
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.02832512728726372
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": 0.021439554282851242,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": -0.032692258332852955,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": -0.08682407094855715,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-18",
+      "category": "three_obstacles",
+      "seed": 43028,
+      "agent": {
+        "x": -0.55,
+        "y": -0.047569455987905046,
+        "orientation_rad": -2.6454759176124085
+      },
+      "target": {
+        "x": 0.55,
+        "y": 0.07358373420422942
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": 0.08216814524107342,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": 0.11520992438438282,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": 0.14825170352769224,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "obstructed-19",
+      "category": "three_obstacles",
+      "seed": 43029,
+      "agent": {
+        "x": -0.55,
+        "y": -0.0792320681026534,
+        "orientation_rad": -2.2564828144617133
+      },
+      "target": {
+        "x": 0.55,
+        "y": -0.09590242828351095
+      },
+      "obstacles": [
+        {
+          "x": -0.28,
+          "y": -0.18332388378340936,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.02,
+          "y": -0.18787034565091595,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.32,
+          "y": -0.19241680751842255,
+          "orientation_rad": 0.0
+        }
+      ]
+    }
+  ]
+}

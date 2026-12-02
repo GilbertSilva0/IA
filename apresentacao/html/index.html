@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Univector Field e Aprendizado por Reforço na Navegação de Robôs VSSS</title>
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="preload" href="media/imagens/quadro_telemetria_firasim.png" as="image">
+</head>
+<body>
+<div id="palco">
+
+<!-- ================================================================ 1 -->
+<section class="slide" id="s1">
+  <div class="abertura">
+    <div>
+      <p class="parte" data-entrada>Engenharia de Computação · FHO</p>
+      <h1 data-entrada style="--atraso:1">Univector Field e Aprendizado por Reforço na Navegação de Robôs VSSS</h1>
+      <p class="sub" data-entrada style="--atraso:2">Uma investigação com DDPG e TD3+BC</p>
+      <div class="autores" data-entrada style="--atraso:3">
+        <span class="nome">Gilberto da Silva Junior</span>
+        <span class="nome">Vinicius Bueno Pereira</span>
+        <span class="inst">Engenharia de Computação · Fundação Hermínio Ometto (FHO) · Araras, Brasil</span>
+        <span class="inst" id="professor" hidden></span>
+      </div>
+    </div>
+    <figure class="coluna-visual" style="margin:0;--atraso:2" data-entrada>
+      <svg id="campo-abertura" role="img" aria-label="Campo do FIRASim com a trajetória gravada do UVF clássico"></svg>
+      <figcaption class="legenda"><span class="selo dado">dado gravado</span>Trajetória registrada do UVF clássico no FIRASim, cenário com a linha direta bloqueada. Campo em escala: 1,50 × 1,30 m.</figcaption>
+    </figure>
+  </div>
+  <aside class="notas" data-quem="Integrante 1">
+    <p>Abertura. Apresentar o título, os dois integrantes e a instituição.</p>
+    <p>"Nosso trabalho pergunta se um método clássico de navegação, o Univector Field, pode ajudar um robô a aprender a navegar com aprendizado por reforço."</p>
+    <p>A linha que aparece no campo é uma trajetória real, gravada numa avaliação do UVF no FIRASim.</p>
+  </aside>
+</section>
+
+<!-- ================================================================ 2 -->
+<section class="slide" id="s2">
+  <div class="duas">
+    <div>
+      <p class="parte" data-entrada>Contexto</p>
+      <h2 data-entrada style="--atraso:1">O que é a modalidade VSSS?</h2>
+      <ul class="pontos">
+        <li data-entrada style="--atraso:2">Futebol de robôs autônomos<small>3 contra 3, robôs de até 7,5 cm, campo de 1,50 × 1,30 m</small></li>
+        <li data-entrada style="--atraso:3">Navegação em campo com obstáculos<small>uma câmera vê o campo; um computador comanda as duas rodas</small></li>
+        <li data-entrada style="--atraso:4">Decisões rápidas para alcançar a bola<small>neste trabalho, um novo comando a cada 0,1 s</small></li>
+      </ul>
+    </div>
+    <figure class="coluna-visual" style="margin:0;--atraso:2" data-entrada>
+      <div class="recorte">
+        <img src="media/imagens/quadro_telemetria_firasim.png" alt="Quadro real da telemetria do FIRASim">
+        <div class="marcador acima" style="left:350px;top:351px"><div class="anel"></div><span class="nome">robô controlado</span></div>
+        <div class="marcador abaixo" style="left:582px;top:552px"><div class="anel" style="width:46px;height:46px"></div><span class="nome" style="top:58px">bola</span></div>
+        <div class="marcador abaixo" style="left:331px;top:120px"><div class="anel"></div><span class="nome">adversários (parados)</span></div>
+        <div class="marcador" style="left:528px;top:146px"><div class="anel"></div></div>
+        <div class="marcador" style="left:343px;top:578px"><div class="anel"></div></div>
+      </div>
+      <figcaption class="legenda"><span class="selo dado">dado gravado</span>Quadro real da telemetria do FIRASim, desenhado em 2D a partir dos pacotes UDP (campanha TD3+BC, 16/11/2026).</figcaption>
+    </figure>
+  </div>
+  <aside class="notas" data-quem="Integrante 1">
+    <p>VSSS é futebol de robôs autônomos: três contra três, robôs de até 7,5 cm, campo de 1,50 por 1,30 m.</p>
+    <p>Uma câmera vê o campo de cima e um computador decide a velocidade das duas rodas de cada robô.</p>
+    <p>A imagem é um quadro real do FIRASim: o robô azul é o nosso, os amarelos são adversários parados e a bola é laranja.</p>
+  </aside>
+</section>
+
+<!-- ================================================================ 3 -->
+<section class="slide" id="s3">
+  <div class="duas">
+    <div>
+      <p class="parte" data-entrada>Problema</p>
+      <h2 data-entrada style="--atraso:1">O problema de navegação</h2>
+      <p class="lead" data-entrada style="--atraso:2">Levar o robô até a bola <strong>sem colidir</strong> com paredes ou adversários.</p>
+      <p class="pergunta" data-entrada style="--atraso:4">O conhecimento geométrico do UVF pode ajudar um agente DDPG a aprender <em>mais rapidamente</em>?</p>
+    </div>
+    <figure class="coluna-visual" style="margin:0;--atraso:1" data-entrada>
+      <svg id="campo-problema" role="img" aria-label="Cenário com trajeto direto bloqueado e rota de desvio"></svg>
+      <figcaption class="legenda"><b style="color:#d9574f">tracejado</b>: trajeto direto, bloqueado por um adversário · <b style="color:#5ea7f2">linha</b>: rota de desvio, trajetória gravada do UVF clássico (contato em 38 decisões). Cenário real de avaliação <b>blocked_line-001</b>.</figcaption>
+    </figure>
+  </div>
+  <aside class="notas" data-quem="Integrante 1">
+    <p>A tarefa: levar o robô até a bola sem bater em paredes ou adversários.</p>
+    <p>Neste cenário real, a linha reta passa por um adversário. A rota azul é o que o UVF clássico fez de verdade: contornou e encostou na bola em 38 decisões.</p>
+    <p>Nossa pergunta: esse conhecimento geométrico ajuda um agente DDPG a aprender mais rápido?</p>
+    <p>Transição: "Antes do aprendizado, vamos ver como o UVF funciona."</p>
+  </aside>
+</section>
+
+<!-- ================================================================ 4 -->
+<section class="slide" id="s4">
+  <div class="duas">
+    <div>
+      <p class="parte" data-entrada>Método clássico</p>
+      <h2 data-entrada style="--atraso:1">Univector Field (UVF)</h2>
+      <ul class="pontos">
+        <li data-entrada style="--atraso:2">Calcula uma direção desejada em cada ponto do campo</li>
+        <li data-entrada style="--atraso:3">Combina a espiral até a bola com o desvio do obstáculo mais próximo<small>um peso gaussiano decide quem predomina perto do obstáculo</small></li>
+        <li data-entrada style="--atraso:4">Funciona sem aprendizado: o robô só segue a seta</li>
+      </ul>
+      <div class="equacao" data-entrada style="--atraso:5">
+        <div class="rotulo-eq">Espiral hiperbólica (Lim et al., 2008), para ρ &gt; dₑ</div>
+        <math display="block"><msub><mi>φ</mi><mi>h</mi></msub><mo>=</mo><mi>θ</mi><mo>±</mo><mfrac><mi>π</mi><mn>2</mn></mfrac><mrow><mo>(</mo><mn>2</mn><mo>−</mo><mfrac><mrow><msub><mi>d</mi><mi>e</mi></msub><mo>+</mo><msub><mi>K</mi><mi>r</mi></msub></mrow><mrow><mi>ρ</mi><mo>+</mo><msub><mi>K</mi><mi>r</mi></msub></mrow></mfrac><mo>)</mo></mrow></math>
+      </div>
+    </div>
+    <figure class="coluna-visual" style="margin:0;--atraso:1" data-entrada>
+      <svg id="campo-uvf" role="img" aria-label="Campo vetorial UVF calculado pela implementação"></svg>
+      <figcaption class="legenda"><span class="selo">calculado</span>Setas: campo calculado por <b>src/vsss_ai/uvf.py</b> com os parâmetros dos experimentos (dₑ = 7,555 cm, Kᵣ = 6,914 cm). Linha: trajetória gravada do UVF clássico.</figcaption>
+    </figure>
+  </div>
+  <aside class="notas" data-quem="Integrante 1">
+    <p>O UVF dá, para cada ponto do campo, uma seta de tamanho 1: a direção a seguir.</p>
+    <p>Ele junta duas coisas: uma espiral que leva à bola e chega pelo lado certo, e um desvio do obstáculo mais próximo. Um peso gaussiano faz a troca: perto do obstáculo, vale o desvio.</p>
+    <p>A equação é a espiral de Lim et al. O UVF clássico não aprende: só segue a seta, e chegou à bola em 19 dos 20 cenários.</p>
+    <p>Transição: "Agora o Vinicius explica a parte de aprendizado."</p>
+  </aside>
+</section>
+
+<!-- ================================================================ 5 -->
+<section class="slide" id="s5">
+  <div class="duas">
+    <div>
+      <p class="parte" data-entrada>Aprendizado</p>
+      <h2 data-entrada style="--atraso:1">Aprendizado por reforço e DDPG</h2>
+      <ul class="pontos">
+        <li data-entrada style="--atraso:2">Actor escolhe o movimento: o rumo ψ*</li>
+        <li data-entrada style="--atraso:3">Critic aprende a estimar a qualidade das ações</li>
+        <li data-entrada style="--atraso:4">Replay buffer guarda 100.000 experiências; o treino sorteia lotes de 128</li>
+        <li data-entrada style="--atraso:5">Redes-alvo mudam devagar (τ = 0,005) e estabilizam as atualizações</li>
+      </ul>
+      <div class="alternador" role="group" aria-label="Modo" data-entrada style="--atraso:6">
+        <button type="button" data-modo="treino" aria-pressed="true">Treinamento</button>
+        <button type="button" data-modo="avaliacao" aria-pressed="false">Avaliação</button>
+      </div>
+      <p class="estado-modo" id="estado-modo" aria-live="polite"></p>
+    </div>
+    <figure class="coluna-visual" style="margin:0;--atraso:1" data-entrada>
+      <svg class="diagrama" viewBox="0 0 1000 640" role="img" aria-label="Fluxo do DDPG">
+        <defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4f78a4"/></marker></defs>
+        <path class="fluxo vivo" d="M890 60 C 890 -10, 120 -10, 120 60"/>
+        <text class="rot" x="505" y="-8" text-anchor="middle">novo estado s′</text>
+        <path class="fluxo vivo" d="M220 108 L280 108"/>
+        <path class="fluxo vivo" d="M490 108 L550 108"/>
+        <text class="rot" x="520" y="92" text-anchor="middle">ψ*</text>
+        <text class="rot so-treino" x="452" y="190" text-anchor="start">+ ruído (só no treino)</text>
+        <path class="fluxo vivo" d="M760 108 L800 108"/>
+        <path class="fluxo vivo so-treino" d="M890 156 L890 380"/>
+        <text class="rot so-treino" x="905" y="276">(s, a, r, s′)</text>
+        <path class="fluxo vivo so-treino" d="M760 428 L662 428"/>
+        <text class="rot so-treino" x="711" y="414" text-anchor="middle">lote</text>
+        <path class="fluxo vivo so-treino" d="M500 380 L410 158"/>
+        <text class="rot so-treino" x="380" y="280" text-anchor="end">atualiza o Actor</text>
+        <path class="fluxo vivo so-treino" d="M545 540 L545 478"/>
+        <text class="rot so-treino" x="560" y="514">alvo de Bellman</text>
+        <g class="no"><rect x="20" y="60" width="200" height="96"/><text x="120" y="102">Estado s</text><text class="sub" x="120" y="132">16 valores</text></g>
+        <g class="no actor"><rect x="280" y="60" width="210" height="96"/><text x="385" y="102">Actor μ(s)</text><text class="sub" x="385" y="132">16→256→256→1</text></g>
+        <g class="no"><rect x="550" y="60" width="210" height="96"/><text x="655" y="102">Controlador</text><text class="sub" x="655" y="132">rumo → rodas</text></g>
+        <g class="no"><rect x="800" y="60" width="180" height="96"/><text x="890" y="102">FIRASim</text><text class="sub" x="890" y="132">0,1 s por passo</text></g>
+        <g class="no so-treino"><rect x="760" y="380" width="220" height="96"/><text x="870" y="422">Replay buffer</text><text class="sub" x="870" y="452">100.000 · lote 128</text></g>
+        <g class="no critic so-treino"><rect x="430" y="380" width="230" height="96"/><text x="545" y="422">Critic Q(s, a)</text><text class="sub" x="545" y="452">17→256→256→1</text></g>
+        <g class="no so-treino"><rect x="430" y="540" width="230" height="84"/><text x="545" y="578">Redes-alvo</text><text class="sub" x="545" y="606">τ = 0,005</text></g>
+      </svg>
+      <figcaption class="legenda"><span class="selo">diagrama</span>Componentes de <b>src/vsss_ai/ddpg/</b>: networks.py, agent.py, replay_buffer.py.</figcaption>
+    </figure>
+  </div>
+  <aside class="notas" data-quem="Vinicius">
+    <p>No aprendizado por reforço, o agente recebe o estado, escolhe uma ação e recebe uma recompensa. Aqui o estado tem 16 números e a ação é um ângulo.</p>
+    <p>O DDPG tem duas redes: o Actor escolhe o rumo e o Critic dá uma nota para a ação. O Critic aprende com o alvo de Bellman; o Actor aprende a escolher ações que o Critic avalia melhor.</p>
+    <p>O replay buffer guarda até 100.000 experiências, e o treino sorteia lotes de 128. As redes-alvo acompanham as principais devagar, com τ = 0,005.</p>
+    <p>Clicar em "Avaliação": sem ruído e sem atualizar pesos. Todos os resultados foram medidos assim.</p>
+  </aside>
+</section>
+
+<!-- ================================================================ 6 -->
+<section class="slide" id="s6">
+  <p class="parte" data-entrada>Integração</p>
+  <h2 data-entrada style="--atraso:1">Como integramos UVF e DDPG</h2>
+  <div class="recompensas">
+    <div class="recompensa base" data-entrada style="--atraso:2">
+      <h3>DDPG base</h3>
+      <math display="block" class="formula"><mi>r</mi><mo>=</mo><msub><mi>d</mi><mtext>anterior</mtext></msub><mo>−</mo><msub><mi>d</mi><mtext>atual</mtext></msub><mo>−</mo><mn>0,01</mn></math>
+      <p>Premia o quanto o robô se aproximou da bola.</p>
+      <svg class="mini" viewBox="0 0 340 130" aria-hidden="true">
+        <rect x="18" y="84" width="34" height="34" fill="#e9f2ff" opacity=".35" rx="3"/>
+        <rect x="88" y="66" width="34" height="34" fill="#e9f2ff" rx="3"/>
+        <circle cx="300" cy="40" r="13" fill="#f4a24a"/>
+        <line x1="35" y1="101" x2="300" y2="40" stroke="#6f8299" stroke-width="2" stroke-dasharray="6 6"/>
+        <line x1="105" y1="83" x2="300" y2="40" stroke="#e76624" stroke-width="3"/>
+        <text x="150" y="112" fill="#a7b6c9" font-family="Cascadia Mono, Consolas" font-size="15">d anterior</text>
+        <text x="205" y="86" fill="#f3f6fa" font-family="Cascadia Mono, Consolas" font-size="15">d atual</text>
+      </svg>
+      <p class="exemplo">0,30 m/s rumo à bola → +0,02 por passo</p>
+    </div>
+    <div class="recompensa uvf" data-entrada style="--atraso:3">
+      <h3>DDPG + UVF</h3>
+      <math display="block" class="formula"><mi>r</mi><mo>=</mo><mfrac><mrow><mover><mi mathvariant="bold">F</mi><mo>^</mo></mover><mo>·</mo><mi mathvariant="bold">v</mi></mrow><mn>0,5</mn></mfrac><mo>−</mo><mn>0,01</mn></math>
+      <p>Premia o movimento alinhado à seta do UVF: F̂·v = |v| cos α.</p>
+      <svg class="mini" viewBox="0 0 340 130" aria-hidden="true">
+        <line x1="40" y1="110" x2="290" y2="30" stroke="#00a888" stroke-width="4"/>
+        <path d="M290 30 l-18 0 M290 30 l-12 12" stroke="#00a888" stroke-width="4" fill="none"/>
+        <line x1="40" y1="110" x2="260" y2="96" stroke="#f3f6fa" stroke-width="3"/>
+        <path d="M260 96 l-14 -8 M260 96 l-12 9" stroke="#f3f6fa" stroke-width="3" fill="none"/>
+        <path d="M120 105 A 80 80 0 0 0 116 86" stroke="#a7b6c9" stroke-width="2" fill="none"/>
+        <text x="128" y="98" fill="#a7b6c9" font-family="Cascadia Mono, Consolas" font-size="16">α</text>
+        <text x="245" y="26" fill="#7ee6d9" font-family="Cascadia Mono, Consolas" font-size="16">F̂ (UVF)</text>
+        <text x="268" y="104" fill="#f3f6fa" font-family="Cascadia Mono, Consolas" font-size="16">v</text>
+      </svg>
+      <p class="exemplo">0,30 m/s alinhado ao UVF → +0,59 por passo</p>
+    </div>
+  </div>
+  <div class="terminais" data-entrada style="--atraso:4">
+    <span>Terminais:</span><span>contato<b>+10</b></span><span>colisão<b>−10</b></span><span>parede ou fora<b>−10</b></span><span>tempo esgotado<b>0</b></span>
+    <span>Sucesso = <span class="destaque">contato físico</span> chassi–bola (de frente: 5,9 cm entre os centros)</span>
+  </div>
+  <p class="faixa" data-entrada style="--atraso:5">Os dois braços usam o UVF na observação e no controlador. O experimento compara o efeito da <span class="destaque">recompensa</span>.</p>
+  <aside class="notas" data-quem="Vinicius">
+    <p>A única diferença entre os dois agentes é a recompensa. O base ganha pelo quanto se aproximou da bola, menos 0,01 por passo.</p>
+    <p>O UVF ganha pelo quanto a velocidade está alinhada à seta do campo: o produto escalar dividido por 0,5 m/s, menos 0,01. Para o mesmo movimento, isso vale +0,59 contra +0,02.</p>
+    <p>Nos dois: +10 no contato, −10 em colisão ou parede, e nada no tempo esgotado. Sucesso é contato físico entre o chassi e a bola.</p>
+    <p>Importante: os dois recebem a direção do UVF na observação e a redução de velocidade perto de obstáculos. Medimos só o efeito da recompensa.</p>
+  </aside>
+</section>
+
+<!-- ================================================================ 7 -->
+<section class="slide" id="s7">
+  <div class="duas texto-largo">
+    <div>
+      <p class="parte" data-entrada>Implementação</p>
+      <h2 data-entrada style="--atraso:1">Nossa implementação</h2>
+      <div class="fluxo-modulos">
+        <div class="modulo" data-entrada style="--atraso:2"><code>third_party/FIRASim</code><span>simulador original, sem alterações</span></div>
+        <div class="modulo" data-entrada style="--atraso:2"><code>firasim_client.py</code><span>visão e comandos por UDP / Protobuf</span></div>
+        <div class="modulo" data-entrada style="--atraso:3"><code>env.py</code><span>ambiente: estado de 16 valores, contato, término</span></div>
+        <div class="modulo" data-entrada style="--atraso:3"><code>uvf.py</code><span>Univector Field</span></div>
+        <div class="modulo" data-entrada style="--atraso:4"><code>controller.py</code><span>rumo → velocidade das duas rodas</span></div>
+        <div class="modulo" data-entrada style="--atraso:4"><code>ddpg/networks.py · agent.py</code><span>Actor, Critic e redes-alvo</span></div>
+        <div class="modulo" data-entrada style="--atraso:5"><code>ddpg/replay_buffer.py</code><span>memória de experiências</span></div>
+        <div class="modulo" data-entrada style="--atraso:5"><code>rewards.py</code><span>recompensas base e UVF</span></div>
+        <div class="modulo" data-entrada style="--atraso:6"><code>ddpg/train.py · evaluate.py</code><span>treino e avaliação</span></div>
+      </div>
+    </div>
+    <figure class="coluna-visual" style="margin:0;--atraso:3" data-entrada>
+      <pre class="codigo"><span class="ln">38</span> <span class="kw">def</span> <span class="nm">uvf_reward</span>(uvf_direction, robot_velocity, config):
+<span class="ln">  </span> <span class="cm">    # ... validações (linhas 51–60)</span>
+<span class="ln">61</span>     direction_norm = math.hypot(*uvf_direction)
+<span class="ln">64</span>     unit_x = uvf_direction[0] / direction_norm
+<span class="ln">65</span>     unit_y = uvf_direction[1] / direction_norm
+<span class="ln">66</span>     dot = (
+<span class="ln">67</span>         unit_x * robot_velocity[0]
+<span class="ln">68</span>         + unit_y * robot_velocity[1]
+<span class="ln">69</span>     )
+<span class="ln">70</span>     result = config.uvf_beta * (
+<span class="ln">71</span>         dot / config.vmax_mps - config.uvf_relative_step_penalty
+<span class="ln">72</span>     )
+<span class="ln">75</span>     <span class="kw">return</span> result</pre>
+      <figcaption class="legenda"><span class="selo">código real</span><b>src/vsss_ai/rewards.py</b>, linhas 38–75 (trecho). Nos experimentos: uvf_beta = 1, vmax = 0,5 m/s, penalidade = 0,01.</figcaption>
+    </figure>
+  </div>
+  <aside class="notas" data-quem="Vinicius">
+    <p>O projeto é em Python. O FIRASim roda sem alterações; o firasim_client conversa com ele por UDP.</p>
+    <p>O env.py monta o estado de 16 valores, detecta o contato e decide o término. O uvf.py calcula o campo, o controller.py transforma o rumo em rodas, e a pasta ddpg tem o Actor, o Critic e o replay buffer.</p>
+    <p>À direita, a função real da recompensa UVF: normaliza a seta, faz o produto escalar com a velocidade e divide por vmax.</p>
+  </aside>
+</section>
+
+<!-- ================================================================ 8 -->
+<section class="slide" id="s8">
+  <p class="parte" data-entrada>Protocolo</p>
+  <h2 data-entrada style="--atraso:1">Metodologia experimental</h2>
+  <div class="metodos">
+    <div class="metodo classico" data-entrada style="--atraso:2"><h3>UVF clássico</h3><p>Segue o campo, sem aprender. É a referência.</p><div class="num">—<small>sem treino</small></div></div>
+    <div class="metodo base" data-entrada style="--atraso:3"><h3>DDPG base</h3><p>Recompensa de progresso até a bola.</p><div class="num">107<small>episódios executados</small></div></div>
+    <div class="metodo uvf" data-entrada style="--atraso:4"><h3>DDPG + UVF</h3><p>Recompensa de alinhamento com o UVF.</p><div class="num">200<small>episódios executados</small></div></div>
+  </div>
+  <div class="protocolo" data-entrada style="--atraso:5">
+    <div><b>20 cenários</b>avaliação determinística, a cada 20 episódios</div>
+    <div><b>0–100</b>episódios da comparação direta</div>
+    <div><b>1 seed</b>por variante, mesmos pesos iniciais</div>
+    <div><b>2.000</b>episódios: horizonte planejado, não executado</div>
+  </div>
+  <aside class="notas" data-quem="Vinicius">
+    <p>Comparamos três abordagens nos mesmos 20 cenários: o UVF clássico, o DDPG base e o DDPG com recompensa UVF.</p>
+    <p>Os dois DDPG começaram com os mesmos pesos e viram os mesmos cenários de treino, com uma seed cada.</p>
+    <p>O base parou no episódio 107, por tempo de execução; o UVF completou o piloto de 200. Os 2.000 episódios eram o horizonte planejado e não foram executados. A comparação direta vai do episódio 0 ao 100.</p>
+    <p>Transição: "Agora os resultados."</p>
+  </aside>
+</section>
+
+<!-- ================================================================ 9 -->
+<section class="slide" id="s9">
+  <div class="duas">
+    <div>
+      <p class="parte" data-entrada>Resultados</p>
+      <h2 data-entrada style="--atraso:1">Resultados do DDPG</h2>
+      <div class="leituras" data-entrada style="--atraso:2">
+        <div class="leitura base"><div class="valor">10%</div><div class="rotulo">DDPG base<br>episódio 60</div></div>
+        <div class="leitura uvf"><div class="valor">80%</div><div class="rotulo">DDPG + UVF<br>episódio 60</div></div>
+        <div class="leitura classico"><div class="valor">95%</div><div class="rotulo">UVF clássico<br>mesmos cenários</div></div>
+      </div>
+      <p class="mensagem" data-entrada style="--atraso:3">O UVF favoreceu o aprendizado inicial do DDPG nesta execução.</p>
+      <p class="ressalva" data-entrada style="--atraso:4">Uma seed por variante. O teste de McNemar (p ≤ 0,004 nos episódios 40–100) compara estas duas políticas nos mesmos cenários; não vale para outras seeds.</p>
+    </div>
+    <figure class="coluna-visual" style="margin:0">
+      <svg id="grafico-comuns" role="img" aria-label="Contato na avaliação, episódios 0 a 100"></svg>
+      <figcaption class="legenda"><span class="selo dado">dado gravado</span>Contato nas avaliações determinísticas (20 cenários); barras: intervalo de Wilson de 95%. Fonte: <b>resultados/ddpg/</b> (Fig. 3 do artigo).</figcaption>
+    </figure>
+  </div>
+  <aside class="notas" data-quem="Integrante 1">
+    <p>Este é o gráfico principal. Até o episódio 20, os dois agentes estão iguais. Depois, o DDPG com UVF dispara: 65% no episódio 40 e 80% no 60. O base fica entre 0 e 10%.</p>
+    <p>O UVF clássico, a linha azul, chega a 95%.</p>
+    <p>A mensagem: nesta execução, a recompensa UVF ajudou o aprendizado inicial. É uma seed por variante, então não generalizamos para outras inicializações.</p>
+  </aside>
+</section>
+
+<!-- ================================================================ 10 -->
+<section class="slide" id="s10">
+  <div class="duas">
+    <div>
+      <p class="parte" data-entrada>Resultados</p>
+      <h2 data-entrada style="--atraso:1">O desafio da estabilidade</h2>
+      <div class="leituras" data-entrada style="--atraso:2">
+        <div class="leitura uvf"><div class="valor">80%</div><div class="rotulo">episódio 60<br>(pico)</div></div>
+        <div class="leitura uvf"><div class="valor">25%</div><div class="rotulo">episódio 200<br>(último executado)</div></div>
+      </div>
+      <p class="mensagem" data-entrada style="--atraso:3">Aprender inicialmente não significa manter o desempenho.</p>
+      <p class="ressalva" data-entrada style="--atraso:4">No mesmo período, o Q estimado subiu até 22,4 e o erro do Critic passou de 0,60 para 1,89. É uma coincidência no tempo, não uma causa demonstrada.</p>
+    </div>
+    <figure class="coluna-visual" style="margin:0">
+      <svg id="grafico-evolucao" role="img" aria-label="DDPG mais UVF até o episódio 200"></svg>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:10px">
+        <svg id="mini-q" role="img" aria-label="Q médio estimado"></svg>
+        <svg id="mini-perda" role="img" aria-label="Erro do Critic"></svg>
+      </div>
+      <figcaption class="legenda"><span class="selo dado">dado gravado</span>DDPG + UVF, uma seed, 20 cenários por avaliação (Figs. 5 e 7 do artigo). Fonte: <b>resultados/ddpg/uvf_seed0/</b>.</figcaption>
+    </figure>
+  </div>
+  <aside class="notas" data-quem="Integrante 1">
+    <p>Continuando o treino do DDPG com UVF até o episódio 200: depois do pico de 80% no episódio 60, o desempenho cai e termina em 25%.</p>
+    <p>Dos 16 cenários resolvidos no pico, 12 foram perdidos, em todas as categorias.</p>
+    <p>Embaixo, o Q estimado sobe sem parar e o erro do Critic aumenta. Isso acontece junto com a queda, mas não provamos que causa a queda.</p>
+    <p>Transição: "Para investigar a estabilidade, fizemos um estudo complementar. O Vinicius apresenta."</p>
+  </aside>
+</section>
+
+<!-- ================================================================ 11 -->
+<section class="slide" id="s11">
+  <div class="duas">
+    <div>
+      <p class="parte" data-entrada>Complementar</p>
+      <h2 data-entrada style="--atraso:1">Investigação complementar: TD3+BC</h2>
+      <p class="lead" data-entrada style="--atraso:2;font-size:30px">Uma política que <strong>já imita o UVF</strong> se mantém boa durante o treino?</p>
+      <svg class="arquitetura diagrama" viewBox="0 0 620 300" data-entrada style="--atraso:3" role="img" aria-label="Arquitetura TD3+BC">
+        <g class="no actor"><rect x="10" y="20" width="250" height="76"/><text x="135" y="54">Actor inicial BC16</text><text class="sub" x="135" y="80">imitação do UVF</text></g>
+        <g class="no critic"><rect x="360" y="10" width="250" height="60"/><text x="485" y="48">Critic 1</text></g>
+        <g class="no critic"><rect x="360" y="84" width="250" height="60"/><text x="485" y="122">Critic 2</text></g>
+        <g class="no"><rect x="360" y="196" width="250" height="76"/><text x="485" y="230">Termo BC</text><text class="sub" x="485" y="256">puxa para o UVF</text></g>
+        <path class="fluxo" d="M260 58 L355 40"/><path class="fluxo" d="M260 58 L355 114"/>
+        <path class="fluxo" d="M260 70 L355 234"/>
+        <text class="rot" x="485" y="176" text-anchor="middle">alvo: menor dos 2</text>
+      </svg>
+      <div class="fatos" data-entrada style="--atraso:4">
+        <div class="fato"><b>6</b><span>execuções</span></div>
+        <div class="fato"><b>2.000</b><span>episódios cada</span></div>
+        <div class="fato"><b>12.000</b><span>episódios reais</span></div>
+      </div>
+      <p class="ressalva" data-entrada style="--atraso:5">Estudo de preservação, rodado no computador do Vi. Não substitui o DDPG: algoritmo, início e recompensa são outros.</p>
+    </div>
+    <figure class="coluna-visual" style="margin:0">
+      <svg id="grafico-td3" role="img" aria-label="TD3+BC, contato nas avaliações das seis execuções"></svg>
+      <figcaption class="legenda"><span class="selo dado">dado gravado</span>Contato nas 21 avaliações determinísticas de cada execução (20 cenários). Eixo a partir de 50%. Fonte: <b>resultados/td3bc_vi/</b> (Fig. 8 do artigo).</figcaption>
+    </figure>
+  </div>
+  <aside class="notas" data-quem="Vinicius">
+    <p>Num teste anterior, o DDPG partindo de um Actor que imita o UVF perdia essa habilidade. Por isso investigamos o TD3+BC.</p>
+    <p>Ele usa dois Critics e pega o menor valor no alvo. Começa do BC16, um Actor treinado por imitação do UVF, e durante o treino um termo puxa o Actor para as ações do UVF.</p>
+    <p>Foram 6 execuções de 2.000 episódios, 12.000 no total, no meu computador. Cinco preservaram a política; a uvf com semente 1, tracejada, degradou de 100% para 80%. Não houve melhoria em relação ao início.</p>
+    <p>É uma pergunta de preservação, não substitui o DDPG.</p>
+  </aside>
+</section>
+
+<!-- ================================================================ 12 -->
+<section class="slide" id="s12">
+  <p class="parte" data-entrada>Fechamento</p>
+  <h2 data-entrada style="--atraso:1">Conclusões</h2>
+  <ol class="conclusoes">
+    <li data-entrada style="--atraso:2"><span>A recompensa UVF favoreceu o aprendizado inicial do DDPG na seed avaliada.<small>80% contra 10% de contato no episódio 60.</small></span></li>
+    <li data-entrada style="--atraso:3"><span>O desempenho do DDPG + UVF degradou ao longo dos 200 episódios.<small>De 80% no episódio 60 para 25% no 200. Nenhum DDPG superou o UVF clássico (95%).</small></span></li>
+    <li data-entrada style="--atraso:4"><span>O TD3+BC preservou boa parte da política inicial na maioria das execuções, sem melhoria consistente.<small>5 de 6 execuções preservadas pelo critério pré-registrado.</small></span></li>
+  </ol>
+  <p class="limitacoes" data-entrada style="--atraso:5">Limitações: uma seed por variante no DDPG; 107 e 200 episódios, abaixo dos 2.000 planejados; avaliação só nos cenários de desenvolvimento, sem conjunto reservado.</p>
+  <aside class="notas" data-quem="Integrante 1">
+    <p>Três conclusões. Primeira: a recompensa UVF acelerou o aprendizado inicial nesta seed.</p>
+    <p>Segunda: esse ganho não se manteve, e nenhum DDPG superou o UVF clássico.</p>
+    <p>Terceira: o TD3+BC manteve a política inicial na maioria das execuções, mas não a melhorou.</p>
+    <p>Limitações, sem esconder: uma seed, poucos episódios e sem conjunto reservado. Confirmar exige mais seeds e o treino completo.</p>
+    <p>Transição: "Para terminar, uma demonstração no FIRASim."</p>
+  </aside>
+</section>
+
+<!-- ================================================================ 13 -->
+<section class="slide" id="s13">
+  <div class="demo">
+    <div>
+      <p class="parte" data-entrada>Demonstração</p>
+      <h2 data-entrada style="--atraso:1">Demonstração prática</h2>
+      <div style="margin-top:34px;--atraso:2" data-entrada>
+        <div class="passo"><div class="titulo-passo">Menu · opção 1 abre o FIRASim<button class="copiar" type="button" data-comando="CENARIOS=5:1 bash apresentacao/demo_firasim.sh">Copiar</button></div><code>apresentacao\ABRIR_DEMO_FIRASIM_CURTA.bat</code></div>
+        <div class="passo"><div class="titulo-passo"><span class="bolinha" style="background:#338ced"></span>UVF clássico · opção 2<button class="copiar" type="button" data-comando="CENARIOS=5:1 bash apresentacao/demo_firasim.sh uvf">Copiar</button></div><code>CENARIOS=5:1 bash apresentacao/demo_firasim.sh uvf</code></div>
+        <div class="passo"><div class="titulo-passo"><span class="bolinha" style="background:#e76624"></span>DDPG base, ep. 20 · opção 3<button class="copiar" type="button" data-comando="CENARIOS=5:1 bash apresentacao/demo_firasim.sh base">Copiar</button></div><code>CENARIOS=5:1 bash apresentacao/demo_firasim.sh base</code></div>
+        <div class="passo"><div class="titulo-passo"><span class="bolinha" style="background:#00a888"></span>DDPG + UVF, ep. 60 · opção 4<button class="copiar" type="button" data-comando="CENARIOS=5:1 bash apresentacao/demo_firasim.sh uvf60">Copiar</button></div><code>CENARIOS=5:1 bash apresentacao/demo_firasim.sh uvf60</code></div>
+      </div>
+      <p class="instrucao" data-entrada style="--atraso:3">Sem treino: avaliação determinística no cenário 5, a linha bloqueada dos slides 1, 3 e 4. Ida: <kbd>Esc</kbd> sai da tela cheia e <kbd>Alt</kbd>+<kbd>Tab</kbd> leva ao terminal. Volta: <kbd>Alt</kbd>+<kbd>Tab</kbd> e <kbd>F</kbd>.</p>
+    </div>
+    <div class="coluna-visual" style="justify-content:flex-start;padding-top:6px">
+      <div class="replay-topo">
+        <span class="selo dado">plano B: dado gravado</span>
+        <select id="sel-execucao" aria-label="Execução">
+          <option value="uvf_classico">UVF clássico</option>
+          <option value="base20">DDPG base, ep. 20</option>
+          <option value="base100">DDPG base, ep. 100</option>
+          <option value="uvf60" selected>DDPG + UVF, ep. 60</option>
+          <option value="uvf200">DDPG + UVF, ep. 200</option>
+        </select>
+        <select id="sel-cenario" aria-label="Cenário"></select>
+        <select id="sel-velocidade" aria-label="Velocidade"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select>
+        <button class="acao" id="btn-tocar" type="button">Reproduzir</button>
+        <button class="acao" id="btn-reiniciar" type="button">Reiniciar</button>
+        <button class="acao" id="btn-videos" type="button">Vídeos do TD3+BC</button>
+      </div>
+      <svg id="campo-replay" role="img" aria-label="Reprodução de trajetória gravada" style="max-width:720px;margin-top:12px"></svg>
+      <div class="replay-estado" id="replay-estado"></div>
+      <p class="legenda" id="replay-resumo"></p>
+      <p class="legenda">Reprodução em 2D das posições gravadas nas avaliações (não é vídeo). Nas execuções DDPG, os adversários aparecem na posição inicial do cenário.</p>
+    </div>
+  </div>
+  <aside class="notas" data-quem="Os dois">
+    <p>Antes da apresentação: duplo clique em ABRIR_DEMO_FIRASIM_CURTA.bat e opção 1 (FIRASim aberto atrás do navegador). Aqui: opção 2 (UVF clássico), 3 (DDPG base, ep. 20) e 4 (DDPG + UVF, ep. 60), no cenário 5.</p>
+    <p>Tempos do ensaio de 02/12: UVF 12 s; DDPG base 70 s; DDPG + UVF 76 s. Nos DDPG, o episódio em si dura de 3 a 16 s; o resto é preparação. Versão com os cenários 5 e 6: ABRIR_DEMO_FIRASIM.bat (base: mais de 2 min).</p>
+    <p>O FIRASim em tempo real não é determinístico: o episódio pode diferir do gravado. Os resultados do trabalho são os gravados.</p>
+    <p>Plano B: o reprodutor ao lado mostra as trajetórias gravadas; os vídeos são do TD3+BC, identificados como tal.</p>
+  </aside>
+</section>
+
+<!-- ================================================================ camadas e controles -->
+<div class="camada" id="camada-notas" role="dialog" aria-label="Notas do apresentador">
+  <button class="acao fechar" type="button" data-fechar>Fechar (Esc)</button>
+  <div class="quem"></div>
+  <div class="texto-notas"></div>
+</div>
+<div class="camada" id="camada-videos" role="dialog" aria-label="Vídeos reais do TD3+BC">
+  <button class="acao fechar" type="button" data-fechar>Fechar (Esc)</button>
+  <h3>Vídeos reais da campanha TD3+BC</h3>
+  <p class="aviso-video">Telemetria real do FIRASim desenhada em 2D durante o treino do TD3+BC, no computador do Vi. <b>Não são vídeos do DDPG</b>: não há gravação em vídeo do DDPG.</p>
+  <div class="videos">
+    <figure><video controls muted preload="metadata" poster="media/videos/td3bc_uvf_seed1_marco0000_20261116T121719Z_preview.png"><source src="media/videos/td3bc_uvf_seed1_marco0000_20261116T121719Z.mp4" type="video/mp4"></video>
+      <figcaption>TD3+BC uvf, semente 1 · episódios 9–13 · 20 s · início da execução que depois degradou</figcaption></figure>
+    <figure><video controls muted preload="metadata" poster="media/videos/td3bc_uvf_seed1_marco1900_20261116T151328Z_preview.png"><source src="media/videos/td3bc_uvf_seed1_marco1900_20261116T151328Z.mp4" type="video/mp4"></video>
+      <figcaption>TD3+BC uvf, semente 1 · episódios 1903–1908 · 20 s · treino com exploração</figcaption></figure>
+    <figure><video controls muted preload="metadata" poster="media/videos/td3bc_base_seed0_marco1900_20261116T053723Z_preview.png"><source src="media/videos/td3bc_base_seed0_marco1900_20261116T053723Z.mp4" type="video/mp4"></video>
+      <figcaption>TD3+BC base, semente 0 · episódios 1905–1911 · 20 s · treino com exploração</figcaption></figure>
+  </div>
+</div>
+<div class="ajuda">← → navegar · F tela cheia · N notas · Esc fechar</div>
+<nav id="navegacao" aria-label="Navegação">
+  <button type="button" id="btn-anterior" aria-label="Slide anterior">←</button>
+  <button type="button" id="btn-proximo" aria-label="Próximo slide">→</button>
+  <button type="button" id="btn-tela-cheia" aria-label="Tela cheia">⛶</button>
+  <button type="button" id="btn-notas" aria-label="Notas do apresentador">N</button>
+</nav>
+<div id="contador"></div>
+<div id="progresso"></div>
+</div>
+<pre id="teste"></pre>
+
+<script src="dados/dados_apresentacao.js"></script>
+<script src="js/config.js"></script>
+<script src="js/visual.js"></script>
+<script src="js/apresentacao.js"></script>
+<script src="js/autoteste.js"></script>
+</body>
+</html>

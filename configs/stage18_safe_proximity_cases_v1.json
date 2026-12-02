@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "suite_id": "stage18_safe_proximity_cases_v1",
+  "purpose": "Falsos positivos: proximidade lateral segura de obstáculos.",
+  "reserved_final_scenarios_used": false,
+  "scenarios": [
+    {
+      "case_id": "safe-pass-chassis-1mm",
+      "group": "safe_proximity",
+      "seed": 81100,
+      "mode": "absolute_heading",
+      "heading_rad": 0.0,
+      "relative_offset_rad": null,
+      "max_steps": 30,
+      "expected_physical_event": "none_near_pass",
+      "note": "passagem lateral com folga nominal de chassi 1.0 mm (rodas não colidem com robôs no FIRASim)",
+      "agent": {
+        "x": -0.25,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.45,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.05,
+          "y": 0.076,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.45,
+          "y": 0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.4,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "safe-pass-chassis-2mm",
+      "group": "safe_proximity",
+      "seed": 81101,
+      "mode": "absolute_heading",
+      "heading_rad": 0.0,
+      "relative_offset_rad": null,
+      "max_steps": 30,
+      "expected_physical_event": "none_near_pass",
+      "note": "passagem lateral com folga nominal de chassi 2.0 mm (rodas não colidem com robôs no FIRASim)",
+      "agent": {
+        "x": -0.25,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.45,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.05,
+          "y": 0.077,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.45,
+          "y": 0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.4,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "safe-pass-chassis-5mm",
+      "group": "safe_proximity",
+      "seed": 81102,
+      "mode": "absolute_heading",
+      "heading_rad": 0.0,
+      "relative_offset_rad": null,
+      "max_steps": 30,
+      "expected_physical_event": "none_near_pass",
+      "note": "passagem lateral com folga nominal de chassi 5.0 mm (rodas não colidem com robôs no FIRASim)",
+      "agent": {
+        "x": -0.25,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.45,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.05,
+          "y": 0.08,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.45,
+          "y": 0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.4,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "safe-pass-chassis-1mm-south",
+      "group": "safe_proximity",
+      "seed": 81103,
+      "mode": "absolute_heading",
+      "heading_rad": 0.0,
+      "relative_offset_rad": null,
+      "max_steps": 30,
+      "expected_physical_event": "none_near_pass",
+      "note": "passagem lateral com folga nominal de chassi 1.0 mm (rodas não colidem com robôs no FIRASim)",
+      "agent": {
+        "x": -0.25,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.45,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.05,
+          "y": -0.076,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.45,
+          "y": 0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.4,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        }
+      ]
+    }
+  ]
+}

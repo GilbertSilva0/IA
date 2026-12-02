@@ -1,0 +1,755 @@
+{
+ "note": "one seed per arm; all comparisons are within-seed and descriptive",
+ "base": {
+  "status": "stopped_safely",
+  "episodes": 107,
+  "environment_steps": 28085,
+  "updates": 27830,
+  "training": {
+   "contact": 11,
+   "obstacle": 24,
+   "wall": 41,
+   "timeout": 31
+  },
+  "best_checkpoint": {
+   "episode": 20,
+   "contact": 2,
+   "ci95": [
+    0.02786648096169142,
+    0.3010336471864123
+   ]
+  },
+  "final_checkpoint": {
+   "episode": 100,
+   "contact": 0,
+   "ci95": [
+    0.0,
+    0.16112516018512965
+   ]
+  },
+  "q": {
+   "last20": 5.147098168034344,
+   "max": 6.156852169831594,
+   "bound": 11.98494
+  },
+  "critic_loss": {
+   "first20": 1.0012485285905497,
+   "last20": 0.2832760296695524
+  },
+  "anomalies": 0,
+  "guard": []
+ },
+ "uvf": {
+  "status": "completed",
+  "episodes": 200,
+  "environment_steps": 35531,
+  "updates": 35276,
+  "training": {
+   "contact": 93,
+   "obstacle": 32,
+   "wall": 43,
+   "timeout": 32
+  },
+  "best_checkpoint": {
+   "episode": 60,
+   "contact": 16,
+   "ci95": [
+    0.583982565906683,
+    0.9193423379822393
+   ]
+  },
+  "final_checkpoint": {
+   "episode": 200,
+   "contact": 5,
+   "ci95": [
+    0.11186170069997625,
+    0.46870087939258864
+   ]
+  },
+  "q": {
+   "last20": 21.765716489183948,
+   "max": 22.39961199124654,
+   "bound": 109.0
+  },
+  "critic_loss": {
+   "first20": 0.6033896467281881,
+   "last20": 1.8892000774444522
+  },
+  "anomalies": 0,
+  "guard": []
+ },
+ "common_0_100": [
+  {
+   "after_episode": 0,
+   "base_contact": 0,
+   "uvf_contact": 0,
+   "mcnemar_n": 20,
+   "mcnemar_only_first": 0,
+   "mcnemar_only_second": 0,
+   "mcnemar_p_exact": 1.0
+  },
+  {
+   "after_episode": 20,
+   "base_contact": 2,
+   "uvf_contact": 2,
+   "mcnemar_n": 20,
+   "mcnemar_only_first": 2,
+   "mcnemar_only_second": 2,
+   "mcnemar_p_exact": 1.0
+  },
+  {
+   "after_episode": 40,
+   "base_contact": 0,
+   "uvf_contact": 13,
+   "mcnemar_n": 20,
+   "mcnemar_only_first": 13,
+   "mcnemar_only_second": 0,
+   "mcnemar_p_exact": 0.000244140625
+  },
+  {
+   "after_episode": 60,
+   "base_contact": 2,
+   "uvf_contact": 16,
+   "mcnemar_n": 20,
+   "mcnemar_only_first": 15,
+   "mcnemar_only_second": 1,
+   "mcnemar_p_exact": 0.000518798828125
+  },
+  {
+   "after_episode": 80,
+   "base_contact": 1,
+   "uvf_contact": 12,
+   "mcnemar_n": 20,
+   "mcnemar_only_first": 11,
+   "mcnemar_only_second": 0,
+   "mcnemar_p_exact": 0.0009765625
+  },
+  {
+   "after_episode": 100,
+   "base_contact": 0,
+   "uvf_contact": 9,
+   "mcnemar_n": 20,
+   "mcnemar_only_first": 9,
+   "mcnemar_only_second": 0,
+   "mcnemar_p_exact": 0.00390625
+  }
+ ],
+ "training_contact_first_100": {
+  "base": 10,
+  "uvf": 43,
+  "base_ci": [
+   0.0552291368050726,
+   0.17436566221012445
+  ],
+  "uvf_ci": [
+   0.33733298455633143,
+   0.5278461052713281
+  ]
+ },
+ "vs_uvf_classic": {
+  "classic_contact": 19,
+  "classic_steps_mean": 31.526315789473685,
+  "comparisons": [
+   {
+    "arm": "base",
+    "checkpoint": "melhor",
+    "episode": 20,
+    "contact": 2,
+    "mcnemar_n": 20,
+    "mcnemar_only_first": 18,
+    "mcnemar_only_second": 1,
+    "mcnemar_p_exact": 7.62939453125e-05
+   },
+   {
+    "arm": "base",
+    "checkpoint": "final",
+    "episode": 100,
+    "contact": 0,
+    "mcnemar_n": 20,
+    "mcnemar_only_first": 19,
+    "mcnemar_only_second": 0,
+    "mcnemar_p_exact": 3.814697265625e-06
+   },
+   {
+    "arm": "uvf",
+    "checkpoint": "melhor",
+    "episode": 60,
+    "contact": 16,
+    "mcnemar_n": 20,
+    "mcnemar_only_first": 4,
+    "mcnemar_only_second": 1,
+    "mcnemar_p_exact": 0.375
+   },
+   {
+    "arm": "uvf",
+    "checkpoint": "final",
+    "episode": 200,
+    "contact": 5,
+    "mcnemar_n": 20,
+    "mcnemar_only_first": 14,
+    "mcnemar_only_second": 0,
+    "mcnemar_p_exact": 0.0001220703125
+   }
+  ]
+ },
+ "uvf_degradation": {
+  "scenarios_ever_solved": 20,
+  "solved_at_peak": 16,
+  "solved_at_final": 5,
+  "solved_peak_lost_final": 12,
+  "solved_final_not_at_peak": 1,
+  "always_solved_after_first_success": 1,
+  "mean_contact_after_peak": 0.4,
+  "by_category": {
+   "ball_near_wall": {
+    "0": 0,
+    "20": 0,
+    "40": 4,
+    "60": 4,
+    "80": 3,
+    "100": 2,
+    "120": 2,
+    "140": 2,
+    "160": 2,
+    "180": 2,
+    "200": 1
+   },
+   "blocked_line": {
+    "0": 0,
+    "20": 0,
+    "40": 2,
+    "60": 2,
+    "80": 2,
+    "100": 1,
+    "120": 2,
+    "140": 2,
+    "160": 1,
+    "180": 2,
+    "200": 1
+   },
+   "clear_line": {
+    "0": 0,
+    "20": 0,
+    "40": 1,
+    "60": 4,
+    "80": 3,
+    "100": 3,
+    "120": 3,
+    "140": 3,
+    "160": 3,
+    "180": 0,
+    "200": 1
+   },
+   "offset_target": {
+    "0": 0,
+    "20": 1,
+    "40": 3,
+    "60": 4,
+    "80": 2,
+    "100": 1,
+    "120": 1,
+    "140": 1,
+    "160": 1,
+    "180": 1,
+    "200": 1
+   },
+   "reverse_heading": {
+    "0": 0,
+    "20": 1,
+    "40": 3,
+    "60": 2,
+    "80": 2,
+    "100": 2,
+    "120": 0,
+    "140": 1,
+    "160": 1,
+    "180": 0,
+    "200": 1
+   }
+  },
+  "mcnemar_peak_vs_final": {
+   "n": 20,
+   "only_first": 12,
+   "only_second": 1,
+   "p_exact": 0.00341796875
+  },
+  "training_contact_per_block": [
+   {
+    "first": 0,
+    "last": 19,
+    "contact": 2
+   },
+   {
+    "first": 20,
+    "last": 39,
+    "contact": 6
+   },
+   {
+    "first": 40,
+    "last": 59,
+    "contact": 10
+   },
+   {
+    "first": 60,
+    "last": 79,
+    "contact": 16
+   },
+   {
+    "first": 80,
+    "last": 99,
+    "contact": 9
+   },
+   {
+    "first": 100,
+    "last": 119,
+    "contact": 12
+   },
+   {
+    "first": 120,
+    "last": 139,
+    "contact": 7
+   },
+   {
+    "first": 140,
+    "last": 159,
+    "contact": 10
+   },
+   {
+    "first": 160,
+    "last": 179,
+    "contact": 12
+   },
+   {
+    "first": 180,
+    "last": 199,
+    "contact": 9
+   }
+  ]
+ },
+ "selection_effect": {
+  "evaluations_considered": 10,
+  "pooled_rate_ep20_200": 0.435,
+  "best": {
+   "episode": 60,
+   "contact": 16,
+   "ci95": [
+    0.583982565906683,
+    0.9193423379822393
+   ]
+  },
+  "final": {
+   "episode": 200,
+   "contact": 5,
+   "ci95": [
+    0.11186170069997625,
+    0.46870087939258864
+   ]
+  },
+  "p_at_least_16_single_if_stationary": 0.000979020505241869,
+  "p_max_at_least_16_of_m_if_stationary": 0.009747185812709502,
+  "interpretation": "the 16/20 peak is unlikely under a stationary-policy binomial model (illustrative, assumes independence), i.e. the series is non-stationary (learning then degradation); but the selected checkpoint is chosen and evaluated on the SAME 20 development scenarios, so 16/20 is an optimistic estimate with no held-out confirmation"
+ },
+ "projection": {
+  "rule": "FORECAST_FEASIBLE_WITH_LIMITATIONS only if, in every backtest origin, the best model has MAE <= 10 p.p. and 90% coverage >= 50%; otherwise EXPLORATORY_SCENARIOS_ONLY",
+  "classification": "EXPLORATORY_SCENARIOS_ONLY",
+  "summary": [
+   {
+    "series": "Etapa 21 base_seed0 BC16 (treino)",
+    "target": "contato no treino",
+    "origin": 40,
+    "best_mae_pp": 15.833333333333325,
+    "worst_mae_pp": 42.508026169221424,
+    "best_coverage": 0.3333333333333333
+   },
+   {
+    "series": "Etapa 21 base_seed0 BC16 (treino)",
+    "target": "contato no treino",
+    "origin": 60,
+    "best_mae_pp": 19.99999999999999,
+    "worst_mae_pp": 21.94501985248445,
+    "best_coverage": 1.0
+   },
+   {
+    "series": "Etapa 21 base_seed1 BC16 (treino)",
+    "target": "contato no treino",
+    "origin": 40,
+    "best_mae_pp": 15.453943689798802,
+    "worst_mae_pp": 29.999999999999993,
+    "best_coverage": 0.5
+   },
+   {
+    "series": "Etapa 21 base_seed1 BC16 (treino)",
+    "target": "contato no treino",
+    "origin": 60,
+    "best_mae_pp": 3.4625213374565376,
+    "worst_mae_pp": 21.666666666666668,
+    "best_coverage": 1.0
+   },
+   {
+    "series": "Etapa 21 base_seed2 BC16 (treino)",
+    "target": "contato no treino",
+    "origin": 40,
+    "best_mae_pp": 11.724280530767356,
+    "worst_mae_pp": 31.25000000000001,
+    "best_coverage": 0.75
+   },
+   {
+    "series": "Etapa 21 base_seed2 BC16 (treino)",
+    "target": "contato no treino",
+    "origin": 60,
+    "best_mae_pp": 8.775220377743048,
+    "worst_mae_pp": 33.33333333333332,
+    "best_coverage": 1.0
+   },
+   {
+    "series": "Etapa 21 uvf_seed0 BC16 (treino)",
+    "target": "contato no treino",
+    "origin": 40,
+    "best_mae_pp": 13.144468938166328,
+    "worst_mae_pp": 34.99999999999999,
+    "best_coverage": 0.6666666666666666
+   },
+   {
+    "series": "Etapa 21 uvf_seed0 BC16 (treino)",
+    "target": "contato no treino",
+    "origin": 60,
+    "best_mae_pp": 9.84107689714781,
+    "worst_mae_pp": 27.500000000000004,
+    "best_coverage": 0.5
+   },
+   {
+    "series": "Etapa 21 uvf_seed1 BC16 (treino)",
+    "target": "contato no treino",
+    "origin": 40,
+    "best_mae_pp": 6.250000000000002,
+    "worst_mae_pp": 29.282165603347988,
+    "best_coverage": 1.0
+   },
+   {
+    "series": "Etapa 21 uvf_seed1 BC16 (treino)",
+    "target": "contato no treino",
+    "origin": 60,
+    "best_mae_pp": 4.567217054319564,
+    "worst_mae_pp": 15.000000000000016,
+    "best_coverage": 1.0
+   },
+   {
+    "series": "Etapa 21 uvf_seed2 BC16 (treino)",
+    "target": "contato no treino",
+    "origin": 40,
+    "best_mae_pp": 9.356990527086824,
+    "worst_mae_pp": 38.33333333333333,
+    "best_coverage": 1.0
+   },
+   {
+    "series": "Etapa 21 uvf_seed2 BC16 (treino)",
+    "target": "contato no treino",
+    "origin": 60,
+    "best_mae_pp": 10.192057746588816,
+    "worst_mae_pp": 28.66666666666668,
+    "best_coverage": 1.0
+   },
+   {
+    "series": "Etapa 24D base (treino)",
+    "target": "contato no treino",
+    "origin": 40,
+    "best_mae_pp": 3.333333333333334,
+    "worst_mae_pp": 49.68462291766107,
+    "best_coverage": 1.0
+   },
+   {
+    "series": "Etapa 24D base (treino)",
+    "target": "contato no treino",
+    "origin": 60,
+    "best_mae_pp": 1.861160205079411,
+    "worst_mae_pp": 9.999999999999998,
+    "best_coverage": 1.0
+   },
+   {
+    "series": "Etapa 27 UVF (avaliações)",
+    "target": "contato determinístico",
+    "origin": 40,
+    "best_mae_pp": 20.0,
+    "worst_mae_pp": 54.64657325132413,
+    "best_coverage": 0.5
+   },
+   {
+    "series": "Etapa 27 UVF (avaliações)",
+    "target": "contato determinístico",
+    "origin": 60,
+    "best_mae_pp": 9.107142857142856,
+    "worst_mae_pp": 59.66735255032249,
+    "best_coverage": 0.8571428571428571
+   },
+   {
+    "series": "Etapa 27 UVF (avaliações)",
+    "target": "contato determinístico",
+    "origin": 100,
+    "best_mae_pp": 9.0,
+    "worst_mae_pp": 55.38537755086921,
+    "best_coverage": 1.0
+   },
+   {
+    "series": "Etapa 27 UVF (treino)",
+    "target": "contato no treino",
+    "origin": 40,
+    "best_mae_pp": 21.711929577681644,
+    "worst_mae_pp": 35.14725207465374,
+    "best_coverage": 0.5
+   },
+   {
+    "series": "Etapa 27 UVF (treino)",
+    "target": "contato no treino",
+    "origin": 60,
+    "best_mae_pp": 10.714285714285714,
+    "worst_mae_pp": 41.277845749297,
+    "best_coverage": 0.8571428571428571
+   },
+   {
+    "series": "Etapa 27 UVF (treino)",
+    "target": "contato no treino",
+    "origin": 100,
+    "best_mae_pp": 9.000000000000005,
+    "worst_mae_pp": 37.22037097381003,
+    "best_coverage": 1.0
+   },
+   {
+    "series": "Etapa 27 UVF (treino)",
+    "target": "contato no treino",
+    "origin": 140,
+    "best_mae_pp": 7.380952380952377,
+    "worst_mae_pp": 16.666666666666675,
+    "best_coverage": 1.0
+   },
+   {
+    "series": "Etapa 7 base v1 (treino)",
+    "target": "contato no treino",
+    "origin": 107,
+    "best_mae_pp": 13.357736240913809,
+    "worst_mae_pp": 85.74859132127072,
+    "best_coverage": 0.1111111111111111
+   },
+   {
+    "series": "Etapa 7 base v1 (treino)",
+    "target": "contato no treino",
+    "origin": 200,
+    "best_mae_pp": 24.27777777777778,
+    "worst_mae_pp": 90.89806869963843,
+    "best_coverage": 0.05555555555555555
+   },
+   {
+    "series": "Etapa 7 base v1 (treino)",
+    "target": "contato no treino",
+    "origin": 300,
+    "best_mae_pp": 29.3921568627451,
+    "worst_mae_pp": 89.84473803812104,
+    "best_coverage": 0.058823529411764705
+   },
+   {
+    "series": "Etapa 7 base v1 (treino)",
+    "target": "contato no treino",
+    "origin": 500,
+    "best_mae_pp": 10.989847841294045,
+    "worst_mae_pp": 33.432068161290616,
+    "best_coverage": 0.2
+   }
+  ]
+ },
+ "scenarios": {
+  "base": {
+   "A": {
+    "rule": "persistência da degradação: reta de mínimos quadrados sobre as avaliações >= ep. 20 (inclinação -0.750 por 1.000 ep.), limitada a [0, 1]",
+    "value_at_2000": 0.0
+   },
+   "B": {
+    "rule": "estabilização baixa: média das 3 últimas avaliações reais (0.050) mantida",
+    "value_at_2000": 0.05000000000000001
+   }
+  },
+  "uvf": {
+   "A": {
+    "rule": "persistência da degradação: reta de mínimos quadrados sobre as avaliações >= ep. 60 (inclinação -3.393 por 1.000 ep.), limitada a [0, 1]",
+    "value_at_2000": 0.0
+   },
+   "B": {
+    "rule": "estabilização baixa: média das 3 últimas avaliações reais (0.300) mantida",
+    "value_at_2000": 0.3
+   }
+  }
+ },
+ "scenarios_note": "A and B are deterministic rules applied to real evaluations; no probability or interval is attached. C (later recovery) and D (new oscillations/collapses) have no calibrated basis in these runs and are described qualitatively only, with long-run examples from other protocols.",
+ "long_run_examples": {
+  "stage7_eval": [
+   {
+    "after_episode": 200,
+    "contact": 4,
+    "n": 12
+   },
+   {
+    "after_episode": 400,
+    "contact": 4,
+    "n": 12
+   },
+   {
+    "after_episode": 600,
+    "contact": 3,
+    "n": 12
+   },
+   {
+    "after_episode": 800,
+    "contact": 1,
+    "n": 12
+   },
+   {
+    "after_episode": 1000,
+    "contact": 0,
+    "n": 12
+   },
+   {
+    "after_episode": 1200,
+    "contact": 1,
+    "n": 12
+   },
+   {
+    "after_episode": 1400,
+    "contact": 0,
+    "n": 12
+   },
+   {
+    "after_episode": 1600,
+    "contact": 0,
+    "n": 12
+   },
+   {
+    "after_episode": 1800,
+    "contact": 0,
+    "n": 12
+   },
+   {
+    "after_episode": 2000,
+    "contact": 0,
+    "n": 12
+   }
+  ],
+  "stage7_training_contact_per_100": [
+   {
+    "first": 0,
+    "contact": 15
+   },
+   {
+    "first": 100,
+    "contact": 46
+   },
+   {
+    "first": 200,
+    "contact": 45
+   },
+   {
+    "first": 300,
+    "contact": 33
+   },
+   {
+    "first": 400,
+    "contact": 10
+   },
+   {
+    "first": 500,
+    "contact": 4
+   },
+   {
+    "first": 600,
+    "contact": 9
+   },
+   {
+    "first": 700,
+    "contact": 2
+   },
+   {
+    "first": 800,
+    "contact": 2
+   },
+   {
+    "first": 900,
+    "contact": 2
+   },
+   {
+    "first": 1000,
+    "contact": 4
+   },
+   {
+    "first": 1100,
+    "contact": 3
+   },
+   {
+    "first": 1200,
+    "contact": 3
+   },
+   {
+    "first": 1300,
+    "contact": 3
+   },
+   {
+    "first": 1400,
+    "contact": 2
+   },
+   {
+    "first": 1500,
+    "contact": 3
+   },
+   {
+    "first": 1600,
+    "contact": 5
+   },
+   {
+    "first": 1700,
+    "contact": 4
+   },
+   {
+    "first": 1800,
+    "contact": 7
+   },
+   {
+    "first": 1900,
+    "contact": 5
+   }
+  ],
+  "stage21_bc16_episodes": [
+   {
+    "run": "base_seed0",
+    "episodes": 110,
+    "contact_first_20": 7,
+    "contact_last_20": 2
+   },
+   {
+    "run": "base_seed1",
+    "episodes": 124,
+    "contact_first_20": 6,
+    "contact_last_20": 1
+   },
+   {
+    "run": "base_seed2",
+    "episodes": 129,
+    "contact_first_20": 12,
+    "contact_last_20": 1
+   },
+   {
+    "run": "uvf_seed0",
+    "episodes": 105,
+    "contact_first_20": 12,
+    "contact_last_20": 3
+   },
+   {
+    "run": "uvf_seed1",
+    "episodes": 130,
+    "contact_first_20": 12,
+    "contact_last_20": 4
+   },
+   {
+    "run": "uvf_seed2",
+    "episodes": 163,
+    "contact_first_20": 14,
+    "contact_last_20": 3
+   }
+  ]
+ }
+}

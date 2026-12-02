@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "profile_id": "stage24c-pilot-ddpg-base-seed0-v1",
+  "description": "Etapa 24C, piloto de valida\u00e7\u00e3o (200 epis\u00f3dios): DDPG original (1 Actor, 1 Critic, sem TD3/BC), recompensa base: progresso at\u00e9 a bola, -0,01 por passo e terminais \u00b110, seed 0, inicializa\u00e7\u00e3o aleat\u00f3ria reprodut\u00edvel. Blocos cient\u00edficos do template 19A; ver docs/STAGE24C_DDPG_PREREGISTRATION.md.",
+  "ddpg": {
+    "state_dim": 16,
+    "action_dim": 1,
+    "action_limit": 3.141592653589793,
+    "hidden_sizes": [
+      256,
+      256
+    ],
+    "actor_learning_rate": 0.0001,
+    "critic_learning_rate": 0.001,
+    "gamma": 0.99,
+    "batch_size": 128,
+    "replay_capacity": 100000,
+    "exploration_noise_start": 0.5,
+    "exploration_noise_end": 0.05,
+    "tau": 0.005,
+    "warmup_steps": 256,
+    "update_after_steps": 256,
+    "update_frequency": 1,
+    "gradient_steps": 1,
+    "exploration_decay_steps": 100000,
+    "final_training_episodes": 200,
+    "max_episode_steps": 600
+  },
+  "environment": {
+    "max_steps": 600,
+    "control_interval_s": 0.1,
+    "observation_normalization": "none",
+    "collision_model": "v2_physical_contact",
+    "collision_contact_tolerance_m": 0.0002
+  },
+  "reward": {
+    "success_reward": 10.0,
+    "collision_penalty": -10.0,
+    "out_of_bounds_penalty": -10.0,
+    "progress_scale": 1.0,
+    "base_step_penalty": 0.01,
+    "uvf_reward_profile": "uvf_eq2_replaces_progress_v1",
+    "uvf_beta": 1.0,
+    "uvf_relative_step_penalty": 0.01,
+    "vmax_mps": 0.5
+  },
+  "execution": {
+    "variant": "base",
+    "seed": 0,
+    "episodes": 200,
+    "checkpoint_every": 20,
+    "evaluation_frequency": 20,
+    "execution_authorized": true
+  },
+  "experimental_reward": null,
+  "source_path": "/mnt/c/Users/Projeto/Desktop/PROJETOS FACUL/IA/academic_ai/configs/stage24c_pilot_ddpg_base_seed0_v1.json",
+  "source_sha256": "d852d87a7cbb41843fa17f1137a82689451f87488aa3759456c231112218a98d",
+  "environment_contract": {
+    "environment_version": "vsss_navigation_env_v2_physical_contact_stage18",
+    "collision_model": "v2_physical_contact",
+    "collision_contact_tolerance_m": 0.0002,
+    "corner_faces_modeled": true,
+    "success_criterion": "oriented_square_circle_contact_v1",
+    "timeout_semantics": "truncated_at_max_steps_with_bootstrap_v1",
+    "termination_priority": [
+      "collision",
+      "out_of_bounds",
+      "wall_collision",
+      "target_contact"
+    ],
+    "notes": "Ambiente corrigido da Etapa 18 (docs/STAGE18_ENVIRONMENT_VALIDATION.md). Vers\u00e3o do c\u00f3digo \u00e9 registrada em cada checkpoint (code_version)."
+  }
+}

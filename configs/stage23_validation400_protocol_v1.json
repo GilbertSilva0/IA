@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "protocol_id": "stage23-validation-400-td3bc-base-vs-uvf-v1",
+  "status": "preregistered_not_executed",
+  "preregistration": {
+    "path": "docs/STAGE23_VALIDATION_400_PREREGISTRATION.md",
+    "sha256": "103cb31a22e7c9b1024d8901389a2a4da9ba281cebe7ceec29f0796b2e351896"
+  },
+  "question": "Bateria de validação antes da campanha: estabilidade, preservação do BC16 e comportamento dos Critics em TD3+BC online base x uvf (seeds 0 e 1, 100 episódios cada).",
+  "declared_initialization": {
+    "actor": "BC16 (Etapa 19B): Behavior Cloning do UVF, contrato observation_16_uvf; comum às duas variantes",
+    "bc16_cost": {
+      "expert_demonstration_episodes": 200,
+      "expert_transitions": 6126,
+      "supervised_updates": 1422,
+      "training_cpu_s": 8.7,
+      "note": "custo comum às duas variantes; a direção UVF está na entrada do Actor"
+    }
+  },
+  "reference_variant": {
+    "stage": 22,
+    "variant": "C",
+    "profile": "configs/stage22_pilot_c_td3_bc_online_v1.json",
+    "profile_sha256": "c538f602295a8213aeae30411f22850a90f79d543c70d7623708dcadc05cabfc"
+  },
+  "actor": {
+    "checkpoint": "logs/stage19b_bc/training/bc16_round0/actor_best.pt",
+    "sha256": "9275eff2899a9020e1d28f5ad505a752853d3eaf5ddc7abe5aa4ce94bac4e9ee",
+    "weights_fingerprint": "ef001c8aa34ff3f28c1d7399c8b7c1dd0441ce0e37785e0c322393795bfd53c2",
+    "observation_contract": "observation_16_uvf",
+    "note": "o Actor recebe a direção UVF na observação (copia o UVF; ver STAGE19B)"
+  },
+  "warmup_dataset": {
+    "path": "data/stage20b/warmup_transitions_v1.npz",
+    "sha256": "dbd619c9ec4667138b8f50078f652ad53a493c29a0a70e1740b984b8abf5700a",
+    "transitions_used": 2249
+  },
+  "critic_initialization": {
+    "critic_updates": 20000,
+    "warmup_seed_rule": "2300 + seed (base e uvf da mesma seed compartilham)",
+    "tool": "tools/stage22_prepare_initialization.py --protocol <este arquivo> --warmup-seed <run.warmup_seed>"
+  },
+  "demonstrations": {
+    "sources": [
+      "logs/stage19b_bc/demonstrations/pilot_expert/transitions.csv",
+      "logs/stage19b_bc/demonstrations/full_expert/transitions.csv"
+    ],
+    "sha256": [
+      "52794682e01b4d2b3471a7021e1f8448d0a34ffe8a6f4e077f0162d7039aa3bc",
+      "cfda94bfcba35cee7a2084e6cbf47c9d751e79cdaf1f92318c58b1d057ac5519"
+    ],
+    "split": "train",
+    "rule": "load_demonstrations (Etapa 19B): só episódios do especialista com contato"
+  },
+  "seeds": {
+    "training": [
+      0,
+      1
+    ],
+    "critic_warmup": "2300 + seed",
+    "demonstration_sampling": "2310 + seed",
+    "probe": 2304
+  },
+  "runs": [
+    {
+      "variant": "base",
+      "seed": 0,
+      "guard": "configs/stage20b_guard_base_v1.json",
+      "guard_sha256": "a454b97cdb3b253454d8ffd98e906eadbdfe037c1ccd241f5965d217b6ac2a66",
+      "warmup_seed": 2300,
+      "demo_seed": 2310,
+      "order": 1,
+      "run_key": "val400_td3bc_base_seed0",
+      "run_id": "stage23_val400_td3bc_base_seed0",
+      "episodes": 100,
+      "profile": "configs/stage23_val400_td3bc_base_seed0_v1.json",
+      "profile_sha256": "124fcaff7abea7b586eb34e91ae9c7bf68347923ffb21d9b9cb24239952ac704",
+      "definitive_source_profile": "configs/stage23_td3bc_base_seed0_v1.json",
+      "definitive_source_sha256": "9241bac96ab6e916e94b3b3189b2123e54a60cacfd3a8ea5f8a8fda14cbdec36"
+    },
+    {
+      "variant": "uvf",
+      "seed": 0,
+      "guard": "configs/stage20b_guard_uvf_v1.json",
+      "guard_sha256": "40f225bf4e8faadca5927823b608ced6b13264a03cfc70e5094fd485ef709e86",
+      "warmup_seed": 2300,
+      "demo_seed": 2310,
+      "order": 2,
+      "run_key": "val400_td3bc_uvf_seed0",
+      "run_id": "stage23_val400_td3bc_uvf_seed0",
+      "episodes": 100,
+      "profile": "configs/stage23_val400_td3bc_uvf_seed0_v1.json",
+      "profile_sha256": "a934c1ab3b119d4ca335023faeeda46e729d232e9c61f48317636a09ba5221dc",
+      "definitive_source_profile": "configs/stage23_td3bc_uvf_seed0_v1.json",
+      "definitive_source_sha256": "d7690d878c87f7ce5bc32c3939c0022c9a71c00ccd2667f1903151a4a941c800"
+    },
+    {
+      "variant": "base",
+      "seed": 1,
+      "guard": "configs/stage20b_guard_base_v1.json",
+      "guard_sha256": "a454b97cdb3b253454d8ffd98e906eadbdfe037c1ccd241f5965d217b6ac2a66",
+      "warmup_seed": 2301,
+      "demo_seed": 2311,
+      "order": 3,
+      "run_key": "val400_td3bc_base_seed1",
+      "run_id": "stage23_val400_td3bc_base_seed1",
+      "episodes": 100,
+      "profile": "configs/stage23_val400_td3bc_base_seed1_v1.json",
+      "profile_sha256": "bffdffc4a7d3e47e837e37e8bb755f84905622155308f097a70d12c8c762633e",
+      "definitive_source_profile": "configs/stage23_td3bc_base_seed1_v1.json",
+      "definitive_source_sha256": "1f0c09c5c72e63bd5a661a842e5b870812bbe5dbf022a9966768729a8259f956"
+    },
+    {
+      "variant": "uvf",
+      "seed": 1,
+      "guard": "configs/stage20b_guard_uvf_v1.json",
+      "guard_sha256": "40f225bf4e8faadca5927823b608ced6b13264a03cfc70e5094fd485ef709e86",
+      "warmup_seed": 2301,
+      "demo_seed": 2311,
+      "order": 4,
+      "run_key": "val400_td3bc_uvf_seed1",
+      "run_id": "stage23_val400_td3bc_uvf_seed1",
+      "episodes": 100,
+      "profile": "configs/stage23_val400_td3bc_uvf_seed1_v1.json",
+      "profile_sha256": "d73cb8590b08a436d5eb9a442020269cf1f44607e5db1378bae2f6ccede0f222",
+      "definitive_source_profile": "configs/stage23_td3bc_uvf_seed1_v1.json",
+      "definitive_source_sha256": "ed8d01c35296c71121e0e55998f9581367f3e9ba15337ad351103b1741eac840"
+    }
+  ],
+  "execution_order": "sequencial, na ordem de 'order'; uma instância do FIRASim",
+  "evaluation": {
+    "scenarios": "configs/stage20b_pilot_evaluation_scenarios_v1.json",
+    "scenarios_sha256": "103b7db5bb75a3980aec16b19604e605dd5dac986bdc5a86dc8f691c62afc16f",
+    "every_episodes": 20,
+    "initial_evaluation": "episódio 0 (BC16 + Critics aquecidos) = referência",
+    "deterministic": true,
+    "max_steps": 600,
+    "evaluation_episodes_per_complete_run": 120
+  },
+  "checkpoint_every": 20,
+  "checkpoint_selection_rule": "entre as avaliações (episódios 0,20,...,100): maior taxa de contato; empate -> menor taxa de colisão (obstáculo+parede); empate -> episódio mais cedo. O episódio 0 é candidato.",
+  "guard_policy": "execução parada pela guarda é registrada e NÃO é retomada; a campanha segue para a próxima posição",
+  "operational_policy": {
+    "max_recovery_attempts_without_progress": 3,
+    "early_abort_rule": "falha antes da avaliação do episódio 0: diretório preservado com sufixo e execução recomeçada",
+    "resume": "último checkpoint íntegro; episódios posteriores arquivados, nunca contados duas vezes"
+  },
+  "classification": "docs/STAGE23_VALIDATION_400_PREREGISTRATION.md seção 5",
+  "budget": {
+    "planned_training_episodes": 400,
+    "per_run": 100,
+    "evaluation_episodes_counted_separately": true
+  },
+  "final_evaluation": {
+    "status": "não executar nesta campanha; exige congelamento dos checkpoints e nova autorização",
+    "reserved_final60_included_in_package": false
+  },
+  "prohibitions": {
+    "final60_use_during_training": false,
+    "reward_changes": false,
+    "architecture_changes": false,
+    "algorithm_changes": false,
+    "parallel_firasim_instances": false,
+    "resume_guard_stopped_run": false,
+    "seed_expansion": false,
+    "start_12k_campaign_automatically": false,
+    "modify_definitive_profiles": false
+  },
+  "definitive_protocol": {
+    "path": "configs/stage23_protocol_v1.json",
+    "sha256": "336a0f951d25fc74194be7aa27f5b9c0023c0313de9dbc71d7fbf3d0bb4696f3",
+    "note": "não alterado; seus perfis são a fonte destes"
+  },
+  "acceptance": {
+    "contact_tolerance": 0.1,
+    "q_bound": {
+      "base": 11.98495,
+      "uvf": 12.97495
+    },
+    "stable_run": "preservada + todas as avaliações >= C0 - 0,10 + Q médio dos últimos 20 episódios <= limite teórico",
+    "battery": "ESTÁVEL se as 4 execuções forem estáveis; caso contrário NÃO ESTÁVEL"
+  },
+  "execution_location": "somente no computador autorizado para treinamento (computador do Vi), antes da campanha",
+  "report_title": "Etapa 23 — Bateria de validação TD3+BC base × UVF (seeds 0 e 1, 400 episódios)",
+  "report_block_episodes": 10
+}

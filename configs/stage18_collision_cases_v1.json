@@ -1,0 +1,1562 @@
+{
+  "schema_version": 1,
+  "suite_id": "stage18_collision_cases_v1",
+  "purpose": "Reprodução física de contatos com paredes, cantos, obstáculos e bola; e giro no lugar.",
+  "reserved_final_scenarios_used": false,
+  "scenarios": [
+    {
+      "case_id": "wall-east-00",
+      "group": "wall",
+      "seed": 81000,
+      "mode": "absolute_heading",
+      "heading_rad": 0.0,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "wall_east",
+      "note": "incidência 0° a partir da normal",
+      "agent": {
+        "x": 0.55,
+        "y": 0.38,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": -0.3,
+        "y": 0.0
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.1,
+          "y": -0.45,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "wall-west-00",
+      "group": "wall",
+      "seed": 81001,
+      "mode": "absolute_heading",
+      "heading_rad": 3.141592652589793,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "wall_west",
+      "note": "",
+      "agent": {
+        "x": -0.55,
+        "y": -0.38,
+        "orientation_rad": 3.141592652589793
+      },
+      "target": {
+        "x": 0.3,
+        "y": 0.0
+      },
+      "obstacles": [
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.1,
+          "y": -0.45,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "wall-north-00",
+      "group": "wall",
+      "seed": 81002,
+      "mode": "absolute_heading",
+      "heading_rad": 1.5707963267948966,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "wall_north",
+      "note": "",
+      "agent": {
+        "x": 0.3,
+        "y": 0.45,
+        "orientation_rad": 1.5707963267948966
+      },
+      "target": {
+        "x": 0.0,
+        "y": -0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": -0.45,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "wall-south-00",
+      "group": "wall",
+      "seed": 81003,
+      "mode": "absolute_heading",
+      "heading_rad": -1.5707963267948966,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "wall_south",
+      "note": "",
+      "agent": {
+        "x": -0.3,
+        "y": -0.45,
+        "orientation_rad": -1.5707963267948966
+      },
+      "target": {
+        "x": 0.0,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.45,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "wall-east-30",
+      "group": "wall",
+      "seed": 81004,
+      "mode": "absolute_heading",
+      "heading_rad": 0.5235987755982988,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "wall_east",
+      "note": "incidência 30° a partir da normal",
+      "agent": {
+        "x": 0.55,
+        "y": 0.290510708275608,
+        "orientation_rad": 0.5235987755982988
+      },
+      "target": {
+        "x": -0.3,
+        "y": 0.0
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.1,
+          "y": -0.45,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "wall-west-30",
+      "group": "wall",
+      "seed": 81005,
+      "mode": "absolute_heading",
+      "heading_rad": -2.617993877991495,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "wall_west",
+      "note": "",
+      "agent": {
+        "x": -0.55,
+        "y": -0.290510708275608,
+        "orientation_rad": -2.617993877991495
+      },
+      "target": {
+        "x": 0.3,
+        "y": 0.0
+      },
+      "obstacles": [
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.1,
+          "y": -0.45,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "wall-north-30",
+      "group": "wall",
+      "seed": 81006,
+      "mode": "absolute_heading",
+      "heading_rad": 1.0471975511965979,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "wall_north",
+      "note": "",
+      "agent": {
+        "x": 0.210510708275608,
+        "y": 0.45,
+        "orientation_rad": 1.0471975511965979
+      },
+      "target": {
+        "x": 0.0,
+        "y": -0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": -0.45,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "wall-south-30",
+      "group": "wall",
+      "seed": 81007,
+      "mode": "absolute_heading",
+      "heading_rad": -2.0943951023931953,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "wall_south",
+      "note": "",
+      "agent": {
+        "x": -0.210510708275608,
+        "y": -0.45,
+        "orientation_rad": -2.0943951023931953
+      },
+      "target": {
+        "x": 0.0,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.45,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "wall-east-60",
+      "group": "wall",
+      "seed": 81008,
+      "mode": "absolute_heading",
+      "heading_rad": 1.0471975511965976,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "wall_east",
+      "note": "incidência 60° a partir da normal",
+      "agent": {
+        "x": 0.55,
+        "y": 0.11153212482682412,
+        "orientation_rad": 1.0471975511965976
+      },
+      "target": {
+        "x": -0.3,
+        "y": 0.0
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.1,
+          "y": -0.45,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "wall-west-60",
+      "group": "wall",
+      "seed": 81009,
+      "mode": "absolute_heading",
+      "heading_rad": -2.094395102393196,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "wall_west",
+      "note": "",
+      "agent": {
+        "x": -0.55,
+        "y": -0.11153212482682412,
+        "orientation_rad": -2.094395102393196
+      },
+      "target": {
+        "x": 0.3,
+        "y": 0.0
+      },
+      "obstacles": [
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.1,
+          "y": -0.45,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "wall-north-60",
+      "group": "wall",
+      "seed": 81010,
+      "mode": "absolute_heading",
+      "heading_rad": 0.5235987755982989,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "wall_north",
+      "note": "",
+      "agent": {
+        "x": 0.031532124826824104,
+        "y": 0.45,
+        "orientation_rad": 0.5235987755982989
+      },
+      "target": {
+        "x": 0.0,
+        "y": -0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": -0.45,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "wall-south-60",
+      "group": "wall",
+      "seed": 81011,
+      "mode": "absolute_heading",
+      "heading_rad": -2.617993877991494,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "wall_south",
+      "note": "",
+      "agent": {
+        "x": -0.031532124826824104,
+        "y": -0.45,
+        "orientation_rad": -2.617993877991494
+      },
+      "target": {
+        "x": 0.0,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.45,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "wall-east-80",
+      "group": "wall",
+      "seed": 81012,
+      "mode": "absolute_heading",
+      "heading_rad": 1.3962634015954636,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "wall_east",
+      "note": "incidência 80° a partir da normal",
+      "agent": {
+        "x": 0.55,
+        "y": -0.45,
+        "orientation_rad": 1.3962634015954636
+      },
+      "target": {
+        "x": -0.3,
+        "y": 0.0
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.1,
+          "y": -0.45,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "wall-west-80",
+      "group": "wall",
+      "seed": 81013,
+      "mode": "absolute_heading",
+      "heading_rad": -1.7453292519943295,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "wall_west",
+      "note": "",
+      "agent": {
+        "x": -0.55,
+        "y": 0.45,
+        "orientation_rad": -1.7453292519943295
+      },
+      "target": {
+        "x": 0.3,
+        "y": 0.0
+      },
+      "obstacles": [
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.1,
+          "y": -0.45,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "wall-north-80",
+      "group": "wall",
+      "seed": 81014,
+      "mode": "absolute_heading",
+      "heading_rad": 0.17453292519943298,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "wall_north",
+      "note": "",
+      "agent": {
+        "x": -0.58,
+        "y": 0.45,
+        "orientation_rad": 0.17453292519943298
+      },
+      "target": {
+        "x": 0.0,
+        "y": -0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": -0.45,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "wall-south-80",
+      "group": "wall",
+      "seed": 81015,
+      "mode": "absolute_heading",
+      "heading_rad": -2.9670597283903604,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "wall_south",
+      "note": "",
+      "agent": {
+        "x": 0.58,
+        "y": -0.45,
+        "orientation_rad": -2.9670597283903604
+      },
+      "target": {
+        "x": 0.0,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.45,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "corner-ne-25",
+      "group": "corner",
+      "seed": 81016,
+      "mode": "absolute_heading",
+      "heading_rad": 0.4363323129985824,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "corner_ne",
+      "note": "",
+      "agent": {
+        "x": 0.45,
+        "y": 0.35,
+        "orientation_rad": 0.4363323129985824
+      },
+      "target": {
+        "x": -0.3,
+        "y": -0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": -0.05,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "corner-ne-45",
+      "group": "corner",
+      "seed": 81017,
+      "mode": "absolute_heading",
+      "heading_rad": 0.7853981633974483,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "corner_ne",
+      "note": "",
+      "agent": {
+        "x": 0.45,
+        "y": 0.35,
+        "orientation_rad": 0.7853981633974483
+      },
+      "target": {
+        "x": -0.3,
+        "y": -0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": -0.05,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "corner-ne-65",
+      "group": "corner",
+      "seed": 81018,
+      "mode": "absolute_heading",
+      "heading_rad": 1.1344640137963142,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "corner_ne",
+      "note": "",
+      "agent": {
+        "x": 0.45,
+        "y": 0.35,
+        "orientation_rad": 1.1344640137963142
+      },
+      "target": {
+        "x": -0.3,
+        "y": -0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": -0.05,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "corner-nw-25",
+      "group": "corner",
+      "seed": 81019,
+      "mode": "absolute_heading",
+      "heading_rad": 2.705260340591211,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "corner_nw",
+      "note": "",
+      "agent": {
+        "x": -0.45,
+        "y": 0.35,
+        "orientation_rad": 2.705260340591211
+      },
+      "target": {
+        "x": 0.3,
+        "y": -0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": -0.05,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "corner-nw-45",
+      "group": "corner",
+      "seed": 81020,
+      "mode": "absolute_heading",
+      "heading_rad": 2.356194490192345,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "corner_nw",
+      "note": "",
+      "agent": {
+        "x": -0.45,
+        "y": 0.35,
+        "orientation_rad": 2.356194490192345
+      },
+      "target": {
+        "x": 0.3,
+        "y": -0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": -0.05,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "corner-nw-65",
+      "group": "corner",
+      "seed": 81021,
+      "mode": "absolute_heading",
+      "heading_rad": 2.007128639793479,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "corner_nw",
+      "note": "",
+      "agent": {
+        "x": -0.45,
+        "y": 0.35,
+        "orientation_rad": 2.007128639793479
+      },
+      "target": {
+        "x": 0.3,
+        "y": -0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": -0.05,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "corner-se-25",
+      "group": "corner",
+      "seed": 81022,
+      "mode": "absolute_heading",
+      "heading_rad": -0.4363323129985824,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "corner_se",
+      "note": "",
+      "agent": {
+        "x": 0.45,
+        "y": -0.35,
+        "orientation_rad": -0.4363323129985824
+      },
+      "target": {
+        "x": -0.3,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.05,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "corner-se-45",
+      "group": "corner",
+      "seed": 81023,
+      "mode": "absolute_heading",
+      "heading_rad": -0.7853981633974483,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "corner_se",
+      "note": "",
+      "agent": {
+        "x": 0.45,
+        "y": -0.35,
+        "orientation_rad": -0.7853981633974483
+      },
+      "target": {
+        "x": -0.3,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.05,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "corner-se-65",
+      "group": "corner",
+      "seed": 81024,
+      "mode": "absolute_heading",
+      "heading_rad": -1.1344640137963142,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "corner_se",
+      "note": "",
+      "agent": {
+        "x": 0.45,
+        "y": -0.35,
+        "orientation_rad": -1.1344640137963142
+      },
+      "target": {
+        "x": -0.3,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.05,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "corner-sw-25",
+      "group": "corner",
+      "seed": 81025,
+      "mode": "absolute_heading",
+      "heading_rad": -2.705260340591211,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "corner_sw",
+      "note": "",
+      "agent": {
+        "x": -0.45,
+        "y": -0.35,
+        "orientation_rad": -2.705260340591211
+      },
+      "target": {
+        "x": 0.3,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.05,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "corner-sw-45",
+      "group": "corner",
+      "seed": 81026,
+      "mode": "absolute_heading",
+      "heading_rad": -2.356194490192345,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "corner_sw",
+      "note": "",
+      "agent": {
+        "x": -0.45,
+        "y": -0.35,
+        "orientation_rad": -2.356194490192345
+      },
+      "target": {
+        "x": 0.3,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.05,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "corner-sw-65",
+      "group": "corner",
+      "seed": 81027,
+      "mode": "absolute_heading",
+      "heading_rad": -2.007128639793479,
+      "relative_offset_rad": null,
+      "max_steps": 50,
+      "expected_physical_event": "corner_sw",
+      "note": "",
+      "agent": {
+        "x": -0.45,
+        "y": -0.35,
+        "orientation_rad": -2.007128639793479
+      },
+      "target": {
+        "x": 0.3,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.05,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "obstacle-frontal-o0",
+      "group": "obstacle",
+      "seed": 81028,
+      "mode": "absolute_heading",
+      "heading_rad": 0.0,
+      "relative_offset_rad": null,
+      "max_steps": 30,
+      "expected_physical_event": "obstacle_chassis",
+      "note": "face a face",
+      "agent": {
+        "x": -0.25,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.45,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.05,
+          "y": 0.0,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.45,
+          "y": 0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.4,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "obstacle-frontal-o90",
+      "group": "obstacle",
+      "seed": 81029,
+      "mode": "absolute_heading",
+      "heading_rad": 0.0,
+      "relative_offset_rad": null,
+      "max_steps": 30,
+      "expected_physical_event": "obstacle_wheel",
+      "note": "roda do obstáculo voltada ao agente",
+      "agent": {
+        "x": -0.25,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.45,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.05,
+          "y": 0.0,
+          "orientation_rad": 1.5707963267948966
+        },
+        {
+          "x": -0.45,
+          "y": 0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.4,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "obstacle-frontal-o45",
+      "group": "obstacle",
+      "seed": 81030,
+      "mode": "absolute_heading",
+      "heading_rad": 0.0,
+      "relative_offset_rad": null,
+      "max_steps": 30,
+      "expected_physical_event": "obstacle_corner",
+      "note": "canto do obstáculo",
+      "agent": {
+        "x": -0.25,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.45,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.05,
+          "y": 0.0,
+          "orientation_rad": 0.7853981633974483
+        },
+        {
+          "x": -0.45,
+          "y": 0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.4,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "obstacle-offset-035",
+      "group": "obstacle",
+      "seed": 81031,
+      "mode": "absolute_heading",
+      "heading_rad": 0.0,
+      "relative_offset_rad": null,
+      "max_steps": 30,
+      "expected_physical_event": "obstacle_chassis",
+      "note": "réplica geométrica do caso Etapa 17",
+      "agent": {
+        "x": -0.25,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.45,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.05,
+          "y": 0.035,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.45,
+          "y": 0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.4,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "obstacle-oblique-20",
+      "group": "obstacle",
+      "seed": 81032,
+      "mode": "absolute_heading",
+      "heading_rad": 0.3490658503988659,
+      "relative_offset_rad": null,
+      "max_steps": 30,
+      "expected_physical_event": "obstacle_chassis",
+      "note": "aproximação oblíqua",
+      "agent": {
+        "x": -0.25,
+        "y": -0.12,
+        "orientation_rad": 0.3490658503988659
+      },
+      "target": {
+        "x": 0.45,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.05,
+          "y": 0.0,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.45,
+          "y": 0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.4,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "obstacle-pass-083",
+      "group": "obstacle",
+      "seed": 81033,
+      "mode": "absolute_heading",
+      "heading_rad": 0.0,
+      "relative_offset_rad": null,
+      "max_steps": 30,
+      "expected_physical_event": "obstacle_wheel_graze",
+      "note": "chassis a 8 mm; rodas sobrepõem 2 mm",
+      "agent": {
+        "x": -0.25,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.45,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.05,
+          "y": 0.083,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.45,
+          "y": 0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.4,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "obstacle-pass-088",
+      "group": "obstacle",
+      "seed": 81034,
+      "mode": "absolute_heading",
+      "heading_rad": 0.0,
+      "relative_offset_rad": null,
+      "max_steps": 30,
+      "expected_physical_event": "none_near_pass",
+      "note": "rodas a 3 mm; passagem segura",
+      "agent": {
+        "x": -0.25,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.45,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.05,
+          "y": 0.088,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.45,
+          "y": 0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.4,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "obstacle-pass-100",
+      "group": "obstacle",
+      "seed": 81035,
+      "mode": "absolute_heading",
+      "heading_rad": 0.0,
+      "relative_offset_rad": null,
+      "max_steps": 30,
+      "expected_physical_event": "none_near_pass",
+      "note": "rodas a 15 mm; passagem segura",
+      "agent": {
+        "x": -0.25,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.45,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": 0.05,
+          "y": 0.1,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.45,
+          "y": 0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.4,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "ball-frontal",
+      "group": "ball",
+      "seed": 81036,
+      "mode": "absolute_heading",
+      "heading_rad": 0.0,
+      "relative_offset_rad": null,
+      "max_steps": 25,
+      "expected_physical_event": "ball_contact",
+      "note": "contato frontal",
+      "agent": {
+        "x": -0.25,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.15,
+        "y": 0.0
+      },
+      "obstacles": [
+        {
+          "x": -0.45,
+          "y": 0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.4,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.45,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "ball-pass-070",
+      "group": "ball",
+      "seed": 81037,
+      "mode": "absolute_heading",
+      "heading_rad": 0.0,
+      "relative_offset_rad": null,
+      "max_steps": 25,
+      "expected_physical_event": "none_near_pass",
+      "note": "chassi a 11 mm; roda a 6 mm",
+      "agent": {
+        "x": -0.25,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.15,
+        "y": 0.07
+      },
+      "obstacles": [
+        {
+          "x": -0.45,
+          "y": 0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.4,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.45,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "ball-pass-062",
+      "group": "ball",
+      "seed": 81038,
+      "mode": "absolute_heading",
+      "heading_rad": 0.0,
+      "relative_offset_rad": null,
+      "max_steps": 25,
+      "expected_physical_event": "ball_wheel_graze",
+      "note": "chassi a 3 mm; roda sobrepõe 2 mm",
+      "agent": {
+        "x": -0.25,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.15,
+        "y": 0.062
+      },
+      "obstacles": [
+        {
+          "x": -0.45,
+          "y": 0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.4,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": -0.45,
+          "y": -0.42,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "spin-relative-120",
+      "group": "controller",
+      "seed": 81039,
+      "mode": "relative_offset",
+      "heading_rad": 0.0,
+      "relative_offset_rad": 2.0943951023931953,
+      "max_steps": 30,
+      "expected_physical_event": "spin_in_place",
+      "note": "comando sempre 120° à frente do heading atual (imita o Actor)",
+      "agent": {
+        "x": -0.1,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.4,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "spin-relative-80",
+      "group": "controller",
+      "seed": 81040,
+      "mode": "relative_offset",
+      "heading_rad": 0.0,
+      "relative_offset_rad": 1.3962634015954636,
+      "max_steps": 30,
+      "expected_physical_event": "arc_motion",
+      "note": "erro sempre 80° (<90°): avança girando",
+      "agent": {
+        "x": -0.1,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.4,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "turn-180-then-go",
+      "group": "controller",
+      "seed": 81041,
+      "mode": "absolute_heading",
+      "heading_rad": 3.141592652589793,
+      "relative_offset_rad": null,
+      "max_steps": 30,
+      "expected_physical_event": "turn_then_translate",
+      "note": "heading fixo oposto: gira e depois avança",
+      "agent": {
+        "x": 0.1,
+        "y": 0.0,
+        "orientation_rad": 0.0
+      },
+      "target": {
+        "x": 0.4,
+        "y": 0.3
+      },
+      "obstacles": [
+        {
+          "x": -0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": 0.4,
+          "orientation_rad": 0.0
+        },
+        {
+          "x": 0.5,
+          "y": -0.4,
+          "orientation_rad": 0.0
+        }
+      ]
+    }
+  ]
+}

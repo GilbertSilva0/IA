@@ -1,0 +1,35 @@
+{
+  "path": "warmup_transitions_v1.npz",
+  "sha256": "dbd619c9ec4667138b8f50078f652ad53a493c29a0a70e1740b984b8abf5700a",
+  "size_bytes": 411546,
+  "kind": "stage20b_warmup_dataset",
+  "schema_version": 1,
+  "sources": {
+    "stage20a": {
+      "path": "logs/stage20a_critic_warmup/collection_seed2001/transitions.csv",
+      "sha256": "abb940c113a05b997350d2f2a01b56641eafd1a08b2acecedfcffeb67c86f742"
+    },
+    "stage20a2": {
+      "path": "logs/stage20a2_critic_calibration/collection/transitions.csv",
+      "sha256": "20749e1c9404c7c4cb409caa267542601ed6f5327be815a9469fc23dcbeff079"
+    }
+  },
+  "actor": {
+    "checkpoint": "logs/stage19b_bc/training/bc16_round0/actor_best.pt",
+    "sha256": "9275eff2899a9020e1d28f5ad505a752853d3eaf5ddc7abe5aa4ce94bac4e9ee"
+  },
+  "collision_model": "v2_physical_contact",
+  "observation_contract": "observation_16_uvf",
+  "rewards": {
+    "base": "base_original",
+    "uvf": "base_plus_uvf_shaping:uvf_v2_beta_0_01:beta=0.01"
+  },
+  "uvf_reconstruction_note": "20A: shaping recalculado da próxima observação float32 (como na 20A.2)",
+  "split_counts": {
+    "stage20a2_dev_validation": 293,
+    "stage20a2_final_calibration": 168,
+    "stage20a_holdout": 155,
+    "warmup_train": 2249
+  },
+  "warmup_train_rule": "somente split == warmup_train entra no aquecimento (15 ep. 20A + 20 ep. ruidosos 20A.2)"
+}

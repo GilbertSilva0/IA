@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "protocol_id": "stage19b-uvf-behavior-cloning-v1",
+  "status": "preregistered_before_any_collection",
+  "created_utc": "2026-11-11T21:20:28.529436+00:00",
+  "scientific_label": "aprendizado supervisionado por imitação (Behavior Cloning; DAgger opcional). NÃO é aprendizado por reforço.",
+  "hypothesis": "Um Actor com a mesma arquitetura do DDPG, treinado por imitação do UVF clássico, navega sozinho até a bola no FIRASim (v2_physical_contact) com taxa de contato próxima à do UVF, inclusive sem receber a direção UVF na observação (14D).",
+  "environment": {
+    "profile": "configs/stage19b_actor_pretraining_environment_v1.json",
+    "profile_sha256": "267967a12929d01536f420e4cc6bb60b9eb005d7159c89243e9ae0c71b13c5a9",
+    "collision_model": "v2_physical_contact",
+    "max_steps_evaluation": 600
+  },
+  "scenario_files": {
+    "demonstrations": {
+      "path": "configs/stage19b_demonstration_scenarios_v1.json",
+      "sha256": "e352cc900cff21c0ffc33d88b558ee208240375e25533c2f18ca50d70ceaf7c9"
+    },
+    "evaluation": {
+      "path": "configs/stage19b_evaluation_scenarios_v1.json",
+      "sha256": "1d5590ea0e997d1156719068ca922b70301d286d1803babe7f1dba75d16819bf"
+    },
+    "dagger": {
+      "path": "configs/stage19b_dagger_scenarios_v1.json",
+      "sha256": "39e92bd929aec240459c3e9f0f12788591542ba782a4fe41dd87fd87ce816873"
+    },
+    "reserved_final60_used": false
+  },
+  "observation_contracts": {
+    "main": "observation_14_no_uvf",
+    "sanity": "observation_16_uvf"
+  },
+  "collection": {
+    "pilot": {
+      "selection": "pilot (20 cenários: 4 por categoria)",
+      "max_steps": 600,
+      "validity_checks": [
+        "20 episódios completos",
+        "nenhum valor não finito",
+        "cada linha pertence ao seu cenário e episódio",
+        "rótulo == ação executada pelo especialista em todos os passos",
+        "modelo de colisão v2 em todas as linhas",
+        "contato do UVF em pelo menos 14/20 episódios"
+      ],
+      "if_invalid": "não ampliar; investigar e documentar"
+    },
+    "full": {
+      "selection": "non-pilot (180 cenários restantes)",
+      "total_budget_episodes": 200,
+      "redundancy_rule": "um episódio por cenário; cenários gerados por seed distinta"
+    }
+  },
+  "behavior_cloning": {
+    "config": {
+      "hidden_sizes": [
+        256,
+        256
+      ],
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 300,
+      "early_stopping_patience": 30,
+      "seed": 1902,
+      "loss": "mean(1 - cos(theta_pred - theta_expert))",
+      "selection_rule": "menor perda de validação; empate -> época mais cedo"
+    },
+    "training_data_rule": "transições de especialista somente de episódios que terminaram em target_contact; transições DAgger todas",
+    "label": "heading UVF no estado pré-ação = ação executada pelo especialista",
+    "input_normalization": "none (mesmo contrato do DDPG)",
+    "variants": {
+      "A_16d": "observation_16_uvf (sanidade)",
+      "B_14d": "observation_14_no_uvf (principal)"
+    },
+    "selection_independent_of_physical_evaluation": true
+  },
+  "evaluation": {
+    "scenario_file": "configs/stage19b_evaluation_scenarios_v1.json",
+    "policies": [
+      "uvf",
+      "bc16",
+      "bc14"
+    ],
+    "order": "intercaladas por cenário: uvf, bc16, bc14",
+    "deterministic": true,
+    "exploration_noise": 0.0,
+    "network_updates": false,
+    "fallback_to_uvf": false,
+    "max_steps": 600,
+    "repetitions": "repetição 1 completa; repetição 2 para UVF e para a política 14D final, para caracterizar variabilidade física"
+  },
+  "success_criteria_bc14_vs_uvf_same_run": {
+    "C1_contact_rate": "taxa de contato bc14 >= 0,90 x taxa de contato do UVF",
+    "C2_collisions": "taxa (obstáculo + parede) bc14 <= taxa do UVF + 0,10",
+    "C3_timeouts": "taxa de timeout bc14 <= 0,10",
+    "C4_blocked_line": "contato bc14 em blocked_line >= 0,80 x UVF em blocked_line",
+    "C5_no_fallback": "fallback_violations == 0 em todos os episódios",
+    "C6_consistency": "nenhuma categoria com contato bc14 < 0,50 x UVF na mesma categoria",
+    "met": "C1 a C6 simultaneamente",
+    "proximity_is_not_contact": true
+  },
+  "dagger": {
+    "trigger": "somente se bc14 (BC puro) não atender C1-C4 ou C6 na repetição 1",
+    "label_source": "UVF (heading dos índices 8-9 da observação 16D do estado visitado); UVF nunca age",
+    "rounds_max": 3,
+    "per_round_budget": {
+      "episodes": 40,
+      "scenario_selection": "dagger-round:k (8 por categoria)",
+      "max_steps_collection": 300
+    },
+    "aggregation": "dados agregados (especialista + todas as rodadas anteriores) no split de treino; validação = validação do especialista (fixa)",
+    "retraining": "do zero, mesma configuração e seed",
+    "evaluation_after_round": "bc14 da rodada no conjunto de avaliação, repetição 1 do mesmo conjunto (reuso adaptativo documentado)",
+    "stop_rule": "parar quando C1-C6 forem atendidos ou após a rodada 3"
+  },
+  "prohibitions": {
+    "ddpg_training": false,
+    "critic_training": false,
+    "reward_changes": false,
+    "controller_changes": false,
+    "final60_use": false,
+    "criteria_change_after_results": false
+  }
+}

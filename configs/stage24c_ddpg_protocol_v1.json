@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "preregistration": {
+    "path": "docs/STAGE24C_DDPG_PREREGISTRATION.md",
+    "sha256": "222ef8d55e50f2a42df907399821c593f16de72b6bbfc256ffea6d1304169884"
+  },
+  "algorithm": "ddpg_original (DDPGAgent: 1 Actor, 1 Critic, redes-alvo; sem TD3, sem BC)",
+  "initialization": "aleatória reprodutível: seed_everything(seed) antes de construir as redes; sem --init-*",
+  "reference_template": {
+    "path": "configs/stage19a_ddpg_base_v2env_template_v1.json",
+    "sha256": "6bd6287f275fee5b5ceb95efe092d9e948b7de9a20238199fadd06317103b0a3",
+    "blocks_equal": [
+      "methodology_contract",
+      "environment_contract",
+      "ddpg",
+      "environment"
+    ]
+  },
+  "reward_identities": {
+    "base": "ddpg_base_progress_v1: progress_scale*(d_prev-d)-0.01, terminais +10/-10/-10",
+    "uvf": "ddpg_uvf_eq2_v1: (F_hat.v)/vmax - c, vmax=0.5, c=0.01, beta=1, sem progresso, terminais +10/-10/-10 (uvf_eq2_replaces_progress_v1)"
+  },
+  "reward_difference": "integral no termo denso (progresso x Eq. 2); custo por passo 0,01 e terminais iguais",
+  "q_theoretical_bound": {
+    "base": 11.98494,
+    "uvf": 109.0
+  },
+  "success_criterion": "oriented_square_circle_contact_v1 (contato físico v2)",
+  "secondary_metrics": [
+    "menor folga chassi-bola nas avaliações e fração com folga <= 0,05 m (só relatório)",
+    "menor distância entre centros"
+  ],
+  "evaluation": {
+    "scenarios": "configs/stage20b_pilot_evaluation_scenarios_v1.json",
+    "scenarios_sha256": "103b7db5bb75a3980aec16b19604e605dd5dac986bdc5a86dc8f691c62afc16f",
+    "deterministic": true,
+    "initial_evaluation": "antes do primeiro episódio (pesos aleatórios iniciais)",
+    "max_steps": 600
+  },
+  "uvf_reference": {
+    "enabled": true,
+    "policy": "UVF clássico (tools/evaluate_uvf_baseline.py)",
+    "collision_model": "v2_physical_contact",
+    "scenarios": "configs/stage20b_pilot_evaluation_scenarios_v1.json"
+  },
+  "training_reset_seed_rule": "10000000 + 100000*seed + episódio (igual nas duas variantes da seed)",
+  "guard_policy": "Q médio do episódio > 2x limite teórico por 5 episódios -> parada segura; NÃO retomada",
+  "checkpoint_selection_rule": "entre as avaliações: maior taxa de contato; empate -> menor taxa de colisão (adversário+parede); empate -> episódio mais cedo; o checkpoint final também é relatado",
+  "operational_policy": {
+    "max_recovery_attempts_without_progress": 3,
+    "early_abort_rule": "falha antes do primeiro checkpoint posterior ao ep. 0: diretório preservado e execução recomeçada",
+    "resume": "último checkpoint íntegro; episódios posteriores arquivados, nunca contados duas vezes"
+  },
+  "prohibitions": {
+    "td3": false,
+    "twin_critics": false,
+    "behavior_cloning": false,
+    "imitation_regularization": false,
+    "bc16_initialization": false,
+    "reuse_stage23_state": false,
+    "final60_use": false,
+    "parallel_firasim_instances": false,
+    "resume_guard_stopped_run": false
+  },
+  "protocol_id": "stage24c-ddpg-original-base-vs-uvf-12k-v1",
+  "kind": "campaign",
+  "status": "prepared_blocked_until_pilot_review",
+  "authorization": "perfis com execution_authorized=false; autorizar exige veredito do piloto, decisão explícita do grupo, novo registro dos hashes e confirmação da política da guarda",
+  "seeds": {
+    "training": [
+      0,
+      1,
+      2
+    ]
+  },
+  "runs": [
+    {
+      "order": 1,
+      "run_key": "ddpg_base_seed0",
+      "run_id": "stage24c_ddpg_base_seed0",
+      "variant": "base",
+      "seed": 0,
+      "episodes": 2000,
+      "profile": "configs/stage24c_ddpg_base_seed0_v1.json",
+      "profile_sha256": "e77804eaadfec6f97fc43eb60f37fd3412069299e3bdad6df4f7fbe476bf5459",
+      "guard": "configs/stage20b_guard_base_v1.json",
+      "guard_sha256": "a454b97cdb3b253454d8ffd98e906eadbdfe037c1ccd241f5965d217b6ac2a66",
+      "q_bound": 11.98494
+    },
+    {
+      "order": 2,
+      "run_key": "ddpg_uvf_seed0",
+      "run_id": "stage24c_ddpg_uvf_seed0",
+      "variant": "uvf",
+      "seed": 0,
+      "episodes": 2000,
+      "profile": "configs/stage24c_ddpg_uvf_seed0_v1.json",
+      "profile_sha256": "f3b9a5497555c8a17d0eeb275040d64eb20ea167e7456727b49e660be2bc7e91",
+      "guard": "configs/stage24c_guard_uvf_eq2_v1.json",
+      "guard_sha256": "a45208ac4e1ae68dc0569c149ac7e39b7efea34edffbe0c8172b7984fd7efc0c",
+      "q_bound": 109.0
+    },
+    {
+      "order": 3,
+      "run_key": "ddpg_uvf_seed1",
+      "run_id": "stage24c_ddpg_uvf_seed1",
+      "variant": "uvf",
+      "seed": 1,
+      "episodes": 2000,
+      "profile": "configs/stage24c_ddpg_uvf_seed1_v1.json",
+      "profile_sha256": "adcc07755f18a4600447a6e67a16f08f7adb25fd3f83261764dc3d589c0fcfbf",
+      "guard": "configs/stage24c_guard_uvf_eq2_v1.json",
+      "guard_sha256": "a45208ac4e1ae68dc0569c149ac7e39b7efea34edffbe0c8172b7984fd7efc0c",
+      "q_bound": 109.0
+    },
+    {
+      "order": 4,
+      "run_key": "ddpg_base_seed1",
+      "run_id": "stage24c_ddpg_base_seed1",
+      "variant": "base",
+      "seed": 1,
+      "episodes": 2000,
+      "profile": "configs/stage24c_ddpg_base_seed1_v1.json",
+      "profile_sha256": "fd0d5886316be0a8a789891d3859d1b57077f05fe7021b90b6fa9ebe13633c68",
+      "guard": "configs/stage20b_guard_base_v1.json",
+      "guard_sha256": "a454b97cdb3b253454d8ffd98e906eadbdfe037c1ccd241f5965d217b6ac2a66",
+      "q_bound": 11.98494
+    },
+    {
+      "order": 5,
+      "run_key": "ddpg_base_seed2",
+      "run_id": "stage24c_ddpg_base_seed2",
+      "variant": "base",
+      "seed": 2,
+      "episodes": 2000,
+      "profile": "configs/stage24c_ddpg_base_seed2_v1.json",
+      "profile_sha256": "c54afa00dd2ccf15bcf10a46d454019c12422add0e9cd8f7bc140af47ffe6b0f",
+      "guard": "configs/stage20b_guard_base_v1.json",
+      "guard_sha256": "a454b97cdb3b253454d8ffd98e906eadbdfe037c1ccd241f5965d217b6ac2a66",
+      "q_bound": 11.98494
+    },
+    {
+      "order": 6,
+      "run_key": "ddpg_uvf_seed2",
+      "run_id": "stage24c_ddpg_uvf_seed2",
+      "variant": "uvf",
+      "seed": 2,
+      "episodes": 2000,
+      "profile": "configs/stage24c_ddpg_uvf_seed2_v1.json",
+      "profile_sha256": "7833ea97eda5775d015140e61ead490f27629f4ecc5116ae2e4195d99db945ed",
+      "guard": "configs/stage24c_guard_uvf_eq2_v1.json",
+      "guard_sha256": "a45208ac4e1ae68dc0569c149ac7e39b7efea34edffbe0c8172b7984fd7efc0c",
+      "q_bound": 109.0
+    }
+  ],
+  "checkpoint_every": 100,
+  "evaluation_every_episodes": 100,
+  "budget": {
+    "planned_training_episodes": 12000,
+    "per_run": 2000,
+    "evaluation_episodes_counted_separately": true
+  },
+  "final_evaluation": {
+    "status": "não executar nesta etapa; exige checkpoints congelados e autorização própria",
+    "reserved_final60_used": false
+  }
+}

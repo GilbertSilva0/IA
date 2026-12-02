@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "profile_id": "stage19b-actor-pretraining-environment-v1",
+  "status": "infrastructure_only_not_authorized",
+  "description": "Ambiente compartilhado para a futura Etapa 19B (pré-treinamento supervisionado do Actor com demonstrações UVF). Somente identidade de ambiente; nenhuma coleta ou treino está implementado ou autorizado.",
+  "environment": {
+    "max_steps": 600,
+    "control_interval_s": 0.1,
+    "observation_normalization": "none",
+    "collision_model": "v2_physical_contact",
+    "collision_contact_tolerance_m": 0.0002
+  },
+  "environment_contract": {
+    "environment_version": "vsss_navigation_env_v2_physical_contact_stage18",
+    "collision_model": "v2_physical_contact",
+    "collision_contact_tolerance_m": 0.0002,
+    "corner_faces_modeled": true,
+    "success_criterion": "oriented_square_circle_contact_v1",
+    "timeout_semantics": "truncated_at_max_steps_with_bootstrap_v1",
+    "termination_priority": [
+      "collision",
+      "out_of_bounds",
+      "wall_collision",
+      "target_contact"
+    ],
+    "notes": "Ambiente corrigido da Etapa 18 (docs/STAGE18_ENVIRONMENT_VALIDATION.md). Versão do código é registrada em cada checkpoint (code_version)."
+  },
+  "methodology_contract": {
+    "observation_dimension": 16,
+    "action_dimension": 1,
+    "action_semantics": "absolute_heading_radians"
+  },
+  "planned_experiment": {
+    "stage": "19B",
+    "teacher": "UVFPolicy analítica (src/vsss_ai/policy.py), mesmo controlador e ambiente",
+    "observation_variants_to_compare": [
+      {
+        "id": "obs16_with_uvf_heading",
+        "dimension": 16,
+        "note": "contrato atual; imitação trivial (UVF na entrada)"
+      },
+      {
+        "id": "obs14_without_uvf_heading",
+        "dimension": 14,
+        "note": "remove índices 8-9; exige extensão revisada do contrato antes da implementação"
+      }
+    ],
+    "evaluation": "Actor sozinho, sem ruído, em cenários de desenvolvimento; 60 cenários finais reservados",
+    "scientific_label": "aprendizado supervisionado (imitação), não aprendizado por reforço",
+    "preserves_main_comparison": "DDPG base x DDPG + shaping UVF nos perfis stage19a_*"
+  },
+  "execution_authorized": false
+}

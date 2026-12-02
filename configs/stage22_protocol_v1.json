@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "protocol_id": "stage22-stabilization-pilots-v1",
+  "status": "preregistered_not_executed",
+  "preregistration": {
+    "path": "docs/STAGE22_PREREGISTRATION.md",
+    "sha256": "1ef243e9011b9f0689a87056df952e44321c9ed6a3f8855b9797c25f9abad5f5"
+  },
+  "question": "Quais intervenções impedem a degradação da política BC16 durante o aprendizado por reforço? (estudo complementar; não substitui a comparação do artigo)",
+  "actor": {
+    "checkpoint": "logs/stage19b_bc/training/bc16_round0/actor_best.pt",
+    "sha256": "9275eff2899a9020e1d28f5ad505a752853d3eaf5ddc7abe5aa4ce94bac4e9ee",
+    "weights_fingerprint": "ef001c8aa34ff3f28c1d7399c8b7c1dd0441ce0e37785e0c322393795bfd53c2",
+    "observation_contract": "observation_16_uvf",
+    "note": "o Actor recebe a direção UVF na observação (copia o UVF; ver STAGE19B)"
+  },
+  "warmup_dataset": {
+    "path": "data/stage20b/warmup_transitions_v1.npz",
+    "sha256": "dbd619c9ec4667138b8f50078f652ad53a493c29a0a70e1740b984b8abf5700a",
+    "transitions_used": 2249
+  },
+  "critic_initialization": {
+    "seed": 2201,
+    "critic_updates": 20000,
+    "tool": "tools/stage22_prepare_initialization.py",
+    "rule": "procedimento da 20B; cada variante usa sua própria regra/lr de Critic"
+  },
+  "demonstrations": {
+    "sources": [
+      "logs/stage19b_bc/demonstrations/pilot_expert/transitions.csv",
+      "logs/stage19b_bc/demonstrations/full_expert/transitions.csv"
+    ],
+    "sha256": [
+      "52794682e01b4d2b3471a7021e1f8448d0a34ffe8a6f4e077f0162d7039aa3bc",
+      "cfda94bfcba35cee7a2084e6cbf47c9d751e79cdaf1f92318c58b1d057ac5519"
+    ],
+    "split": "train",
+    "rule": "load_demonstrations (Etapa 19B): só episódios do especialista com contato"
+  },
+  "seeds": {
+    "training": 2202,
+    "critic_warmup": 2201,
+    "demonstration_sampling": 2203,
+    "probe": 2204
+  },
+  "reward": "base_original (todas as variantes)",
+  "variants": {
+    "A": {
+      "name": "ddpg_stabilized",
+      "algorithm": "ddpg",
+      "profile": "configs/stage22_pilot_a_ddpg_stabilized_v1.json",
+      "profile_sha256": "501ecd16d2712345f4a8f6752c061886480de3c6f2b43ba80d0684c06ddcd570"
+    },
+    "B": {
+      "name": "td3",
+      "algorithm": "td3",
+      "profile": "configs/stage22_pilot_b_td3_v1.json",
+      "profile_sha256": "ec594c42f7eeaa7074c0f2fb18e12f435ca743e52969ff3eeede0a9e72f6a058"
+    },
+    "C": {
+      "name": "td3_bc_online",
+      "algorithm": "td3_bc_online",
+      "profile": "configs/stage22_pilot_c_td3_bc_online_v1.json",
+      "profile_sha256": "c538f602295a8213aeae30411f22850a90f79d543c70d7623708dcadc05cabfc"
+    }
+  },
+  "smoke": {
+    "A": {
+      "profile": "configs/stage22_smoke_a_ddpg_stabilized_v1.json",
+      "profile_sha256": "f0580c7f155822821a7dabb06393e7cb2e4ba70705f3f9cec80d4e4b8f33fbb2",
+      "training_episodes": 2
+    },
+    "C": {
+      "profile": "configs/stage22_smoke_c_td3_bc_online_v1.json",
+      "profile_sha256": "4da96f8cc4e6c6d2fffe165e36135ca94f17b89a405e125e464e00512384d254",
+      "training_episodes": 2
+    }
+  },
+  "execution_order": [
+    "A",
+    "B",
+    "C"
+  ],
+  "guard": {
+    "path": "configs/stage20b_guard_base_v1.json",
+    "sha256": "a454b97cdb3b253454d8ffd98e906eadbdfe037c1ccd241f5965d217b6ac2a66",
+    "theoretical_return_bound": 11.98495
+  },
+  "evaluation": {
+    "scenarios": "configs/stage20b_pilot_evaluation_scenarios_v1.json",
+    "scenarios_sha256": "103b7db5bb75a3980aec16b19604e605dd5dac986bdc5a86dc8f691c62afc16f",
+    "deterministic": true,
+    "after_episodes": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "max_steps": 600
+  },
+  "budget": {
+    "max_training_episodes_per_variant": 100,
+    "max_training_episodes_total": 300,
+    "smoke_training_episodes_total": 4,
+    "evaluation_episodes": "contados e reportados separadamente (até 6 x 20 por variante)"
+  },
+  "classification": "docs/STAGE22_PREREGISTRATION.md seção 9",
+  "checkpoint_selection_rule": "maior contato; empate -> menor colisão (obstáculo+parede); empate -> episódio mais cedo; episódio 0 é candidato; classificação usa a avaliação final",
+  "prohibitions": {
+    "final60_use": false,
+    "reward_changes": false,
+    "environment_changes": false,
+    "controller_changes": false,
+    "episodes_2000": false,
+    "campaign_12000": false,
+    "seed_expansion": false,
+    "repeat_to_replace_result": false
+  }
+}

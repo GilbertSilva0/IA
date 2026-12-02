@@ -1,0 +1,3 @@
+seed,base_evaluation_episode,uvf_evaluation_episode,both_final,base_contact,uvf_contact,uvf_minus_base_contact,scenarios,only_base_contact,only_uvf_contact
+0,100,100,True,0.9,0.9,0.0,20,1,1
+1,100,100,True,1.0,0.95,-0.050000000000000044,20,1,0

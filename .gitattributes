@@ -1,0 +1,9 @@
+# Os protocolos registram o SHA-256 exato dos arquivos (perfis, pré-registros,
+# cenários, dados). Nenhuma conversão de fim de linha pode alterar esses bytes,
+# em clones Linux ou Windows (mesmo com core.autocrlf=true).
+* -text
+
+# Exceções históricas: estes arquivos sempre existiram com CRLF na árvore de
+# trabalho (blob em LF) e o hash congelado de configs/independent_final_scenarios_v1.json
+# (918b1a3f…, Etapas 7-21) é o da versão CRLF. Mantê-los em CRLF no checkout.
+configs/independent_final_scenarios_v1.json text eol=crlf

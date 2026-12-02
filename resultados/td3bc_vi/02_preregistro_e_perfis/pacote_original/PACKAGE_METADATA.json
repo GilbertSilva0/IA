@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "package_id": "academic-ai-stage23-training-v1",
+  "source_commit": "4823e2ff481d6f560989174e87044d06fae7c437",
+  "source_branch": "etapa-22-23-td3bc",
+  "created_utc": "2026-11-12T19:16:14Z",
+  "payload_untracked": [
+    "logs/stage19b_bc/training/bc16_round0/actor_best.pt",
+    "logs/stage19b_bc/training/bc16_round0/actor_best.pt.sha256.json",
+    "logs/stage19b_bc/demonstrations/pilot_expert/transitions.csv",
+    "logs/stage19b_bc/demonstrations/full_expert/transitions.csv"
+  ],
+  "excluded_tracked": {
+    "configs/independent_final_scenarios_v1.json": "conjunto final reservado (final60)",
+    "tools/generate_independent_evaluation_scenarios.py": "geraria o conjunto final reservado"
+  },
+  "starts_training_on_install": false,
+  "contains_reserved_final_scenarios": false,
+  "contains_historical_training_logs": false,
+  "protocol": "configs/stage23_protocol_v1.json",
+  "protocol_sha256": "336a0f951d25fc74194be7aa27f5b9c0023c0313de9dbc71d7fbf3d0bb4696f3",
+  "firasim": {
+    "repository": "https://github.com/VSSSLeague/FIRASim.git",
+    "commit": "8955749cb4c4f5e4f6fb3db89903742624ad3314"
+  },
+  "vartypes": {
+    "repository": "https://github.com/jpfeltracco/vartypes.git",
+    "commit": "5853b6df05f801e8f2b9684b57731d056b383b86"
+  },
+  "entry_point": "COMECE_AQUI_TREINAMENTO.md"
+}

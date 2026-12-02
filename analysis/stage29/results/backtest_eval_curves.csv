@@ -1,0 +1,81 @@
+series,origin,model,after_episode,predicted,observed
+Etapa 27 UVF (avaliações),40,persistência,60,0.65,0.8
+Etapa 27 UVF (avaliações),40,persistência,80,0.65,0.6
+Etapa 27 UVF (avaliações),40,persistência,100,0.65,0.45
+Etapa 27 UVF (avaliações),40,persistência,120,0.65,0.4
+Etapa 27 UVF (avaliações),40,persistência,140,0.65,0.45
+Etapa 27 UVF (avaliações),40,persistência,160,0.65,0.4
+Etapa 27 UVF (avaliações),40,persistência,180,0.65,0.25
+Etapa 27 UVF (avaliações),40,persistência,200,0.65,0.25
+Etapa 27 UVF (avaliações),40,média acumulada,60,0.25,0.8
+Etapa 27 UVF (avaliações),40,média acumulada,80,0.25,0.6
+Etapa 27 UVF (avaliações),40,média acumulada,100,0.25,0.45
+Etapa 27 UVF (avaliações),40,média acumulada,120,0.25,0.4
+Etapa 27 UVF (avaliações),40,média acumulada,140,0.25,0.45
+Etapa 27 UVF (avaliações),40,média acumulada,160,0.25,0.4
+Etapa 27 UVF (avaliações),40,média acumulada,180,0.25,0.25
+Etapa 27 UVF (avaliações),40,média acumulada,200,0.25,0.25
+Etapa 27 UVF (avaliações),40,logit linear,60,0.9732380519092517,0.8
+Etapa 27 UVF (avaliações),40,logit linear,80,0.9985668373963597,0.6
+Etapa 27 UVF (avaliações),40,logit linear,100,0.9999250959186762,0.45
+Etapa 27 UVF (avaliações),40,logit linear,120,0.9999960901868705,0.4
+Etapa 27 UVF (avaliações),40,logit linear,140,0.9999997959308783,0.45
+Etapa 27 UVF (avaliações),40,logit linear,160,0.9999999893488362,0.4
+Etapa 27 UVF (avaliações),40,logit linear,180,0.9999999994440743,0.25
+Etapa 27 UVF (avaliações),40,logit linear,200,0.9999999999709841,0.25
+Etapa 27 UVF (avaliações),40,logit log-episódio,60,0.905277626220472,0.8
+Etapa 27 UVF (avaliações),40,logit log-episódio,80,0.9687409539010161,0.6
+Etapa 27 UVF (avaliações),40,logit log-episódio,100,0.9872467243996591,0.45
+Etapa 27 UVF (avaliações),40,logit log-episódio,120,0.993931952350172,0.4
+Etapa 27 UVF (avaliações),40,logit log-episódio,140,0.9967737939775232,0.45
+Etapa 27 UVF (avaliações),40,logit log-episódio,160,0.9981365966426108,0.4
+Etapa 27 UVF (avaliações),40,logit log-episódio,180,0.9988527484612083,0.25
+Etapa 27 UVF (avaliações),40,logit log-episódio,200,0.9992569680106325,0.25
+Etapa 27 UVF (avaliações),60,persistência,80,0.8,0.6
+Etapa 27 UVF (avaliações),60,persistência,100,0.8,0.45
+Etapa 27 UVF (avaliações),60,persistência,120,0.8,0.4
+Etapa 27 UVF (avaliações),60,persistência,140,0.8,0.45
+Etapa 27 UVF (avaliações),60,persistência,160,0.8,0.4
+Etapa 27 UVF (avaliações),60,persistência,180,0.8,0.25
+Etapa 27 UVF (avaliações),60,persistência,200,0.8,0.25
+Etapa 27 UVF (avaliações),60,média acumulada,80,0.3875,0.6
+Etapa 27 UVF (avaliações),60,média acumulada,100,0.3875,0.45
+Etapa 27 UVF (avaliações),60,média acumulada,120,0.3875,0.4
+Etapa 27 UVF (avaliações),60,média acumulada,140,0.3875,0.45
+Etapa 27 UVF (avaliações),60,média acumulada,160,0.3875,0.4
+Etapa 27 UVF (avaliações),60,média acumulada,180,0.3875,0.25
+Etapa 27 UVF (avaliações),60,média acumulada,200,0.3875,0.25
+Etapa 27 UVF (avaliações),60,logit linear,80,0.9801761833255798,0.6
+Etapa 27 UVF (avaliações),60,logit linear,100,0.9970465664086822,0.45
+Etapa 27 UVF (avaliações),60,logit linear,120,0.9995663373389341,0.4
+Etapa 27 UVF (avaliações),60,logit linear,140,0.9999364608422482,0.45
+Etapa 27 UVF (avaliações),60,logit linear,160,0.9999906933442854,0.4
+Etapa 27 UVF (avaliações),60,logit linear,180,0.9999986369062117,0.25
+Etapa 27 UVF (avaliações),60,logit linear,200,0.9999998003566334,0.25
+Etapa 27 UVF (avaliações),60,logit log-episódio,80,0.9328237354743832,0.6
+Etapa 27 UVF (avaliações),60,logit log-episódio,100,0.9669662407082995,0.45
+Etapa 27 UVF (avaliações),60,logit log-episódio,120,0.9817861317757415,0.4
+Etapa 27 UVF (avaliações),60,logit log-episódio,140,0.9890578997876459,0.45
+Etapa 27 UVF (avaliações),60,logit log-episódio,160,0.992983114001603,0.4
+Etapa 27 UVF (avaliações),60,logit log-episódio,180,0.9952653299595168,0.25
+Etapa 27 UVF (avaliações),60,logit log-episódio,200,0.996672779631198,0.25
+Etapa 27 UVF (avaliações),100,persistência,120,0.45,0.4
+Etapa 27 UVF (avaliações),100,persistência,140,0.45,0.45
+Etapa 27 UVF (avaliações),100,persistência,160,0.45,0.4
+Etapa 27 UVF (avaliações),100,persistência,180,0.45,0.25
+Etapa 27 UVF (avaliações),100,persistência,200,0.45,0.25
+Etapa 27 UVF (avaliações),100,média acumulada,120,0.43333333333333335,0.4
+Etapa 27 UVF (avaliações),100,média acumulada,140,0.43333333333333335,0.45
+Etapa 27 UVF (avaliações),100,média acumulada,160,0.43333333333333335,0.4
+Etapa 27 UVF (avaliações),100,média acumulada,180,0.43333333333333335,0.25
+Etapa 27 UVF (avaliações),100,média acumulada,200,0.43333333333333335,0.25
+Etapa 27 UVF (avaliações),100,logit linear,120,0.8076602877151025,0.4
+Etapa 27 UVF (avaliações),100,logit linear,140,0.8737990959499956,0.45
+Etapa 27 UVF (avaliações),100,logit linear,160,0.9194629443031731,0.4
+Etapa 27 UVF (avaliações),100,logit linear,180,0.9495578501460418,0.25
+Etapa 27 UVF (avaliações),100,logit linear,200,0.9687886994291475,0.25
+Etapa 27 UVF (avaliações),100,logit log-episódio,120,0.7364576703425401,0.4
+Etapa 27 UVF (avaliações),100,logit log-episódio,140,0.7697338003946377,0.45
+Etapa 27 UVF (avaliações),100,logit log-episódio,160,0.7961127073550606,0.4
+Etapa 27 UVF (avaliações),100,logit log-episódio,180,0.8174734062718325,0.25
+Etapa 27 UVF (avaliações),100,logit log-episódio,200,0.8350821396171464,0.25

@@ -1,0 +1,11 @@
+{
+  "checkpoint_id": "3f91359054a442928502dad2950193f5",
+  "checkpoint_schema_version": 2,
+  "completed_episodes": 100,
+  "episode_boundary": true,
+  "path": "episode_0100.pt",
+  "resume_eligible": true,
+  "schema_version": 1,
+  "sha256": "a5f1a9f0b1dceb82105866c59c6c6f0da4b18b88e495caf0ba0b7243d7eadc88",
+  "size_bytes": 7627244
+}

@@ -1,0 +1,7 @@
+gymnasium==1.2.2
+matplotlib==3.11.2
+numpy==2.3.4
+protobuf==4.21.12
+pytest==9.0.1
+torch==2.12.1
+

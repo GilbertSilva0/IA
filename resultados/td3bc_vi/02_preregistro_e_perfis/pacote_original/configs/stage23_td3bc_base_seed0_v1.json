@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "profile_id": "stage23-td3bc-online-base-seed0-v1",
+  "description": "Etapa 23, execução definitiva: TD3 com regularização periódica por demonstrações do UVF (adaptação online inspirada no TD3+BC; variante C da Etapa 22), recompensa base, seed 0, 2.000 episódios. Actor inicial BC16, que recebe a direção UVF na observação 16D. Hiperparâmetros idênticos à variante C; novos: seed, demo_seed=2310, episódios, checkpoint e avaliação a cada 100 (pré-registro da Etapa 23).",
+  "methodology_contract": {
+    "observation_dimension": 16,
+    "action_dimension": 1,
+    "action_semantics": "absolute_heading_radians"
+  },
+  "environment_contract": {
+    "environment_version": "vsss_navigation_env_v2_physical_contact_stage18",
+    "collision_model": "v2_physical_contact",
+    "collision_contact_tolerance_m": 0.0002,
+    "corner_faces_modeled": true,
+    "success_criterion": "oriented_square_circle_contact_v1",
+    "timeout_semantics": "truncated_at_max_steps_with_bootstrap_v1",
+    "termination_priority": [
+      "collision",
+      "out_of_bounds",
+      "wall_collision",
+      "target_contact"
+    ],
+    "notes": "Ambiente corrigido da Etapa 18 (docs/STAGE18_ENVIRONMENT_VALIDATION.md). Versão do código é registrada em cada checkpoint (code_version)."
+  },
+  "ddpg": {
+    "hidden_sizes": [
+      256,
+      256
+    ],
+    "actor_learning_rate": 0.0001,
+    "critic_learning_rate": 0.0003,
+    "gamma": 0.99,
+    "batch_size": 128,
+    "replay_capacity": 100000,
+    "exploration_noise_start": 0.15,
+    "exploration_noise_end": 0.05,
+    "tau": 0.005,
+    "warmup_steps": 1,
+    "update_after_steps": 1,
+    "update_frequency": 1,
+    "gradient_steps": 1,
+    "exploration_decay_steps": 100000
+  },
+  "environment": {
+    "max_steps": 600,
+    "control_interval_s": 0.1,
+    "observation_normalization": "none",
+    "collision_model": "v2_physical_contact",
+    "collision_contact_tolerance_m": 0.0002
+  },
+  "reward": {
+    "success_reward": 10.0,
+    "collision_penalty": -10.0,
+    "out_of_bounds_penalty": -10.0,
+    "progress_scale": 1.0,
+    "base_step_penalty": 0.01,
+    "uvf_reward_profile": "uvf_v2_beta_0_01",
+    "uvf_beta": 0.01,
+    "uvf_relative_step_penalty": 0.01,
+    "vmax_mps": 0.5
+  },
+  "execution": {
+    "variant": "base",
+    "seed": 0,
+    "episodes": 2000,
+    "checkpoint_every": 100,
+    "evaluation_frequency": 100,
+    "execution_authorized": true
+  },
+  "algorithm": {
+    "name": "td3_bc_online",
+    "policy_delay": 2,
+    "target_policy_noise": 0.2,
+    "target_noise_clip": 0.5,
+    "bc_alpha": 2.5,
+    "demo_batch_size": 128,
+    "demo_seed": 2310,
+    "demonstration_sources": [
+      "logs/stage19b_bc/demonstrations/pilot_expert/transitions.csv",
+      "logs/stage19b_bc/demonstrations/full_expert/transitions.csv"
+    ],
+    "demonstration_sha256": [
+      "52794682e01b4d2b3471a7021e1f8448d0a34ffe8a6f4e077f0162d7039aa3bc",
+      "cfda94bfcba35cee7a2084e6cbf47c9d751e79cdaf1f92318c58b1d057ac5519"
+    ]
+  }
+}

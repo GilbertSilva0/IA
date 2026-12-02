@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "protocol_id": "stage20a-critic-warmup-v1",
+  "status": "preregistered_before_collection",
+  "created_utc": "2026-11-11T23:06:19.384822+00:00",
+  "scope": "Aquecimento e diagnóstico do Critic com Actor 16D supervisionado CONGELADO. Sem atualização do Actor; sem DDPG completo; sem TD3.",
+  "actor": {
+    "checkpoint": "logs/stage19b_bc/training/bc16_round0/actor_best.pt",
+    "sha256": "9275eff2899a9020e1d28f5ad505a752853d3eaf5ddc7abe5aa4ce94bac4e9ee",
+    "observation_contract": "observation_16_uvf",
+    "origin": "Etapa 19B, Behavior Cloning bc16_round0 (69/80 contatos)",
+    "frozen": true
+  },
+  "environment": {
+    "profile": "configs/stage19a_ddpg_base_v2env_template_v1.json",
+    "profile_sha256": "6bd6287f275fee5b5ceb95efe092d9e948b7de9a20238199fadd06317103b0a3",
+    "collision_model": "v2_physical_contact",
+    "max_steps": 600,
+    "reward": "recompensa base original (variante base; sem shaping UVF)"
+  },
+  "scenarios": {
+    "path": "configs/stage20a_critic_warmup_scenarios_v1.json",
+    "sha256": "72633fb678e35ca224c92eccb78a3e6411e28762df86e521ca43efe12f7a5437",
+    "seed_range": {
+      "first": 2010000,
+      "last": 2014003
+    },
+    "reserved_final60_used": false
+  },
+  "budget": {
+    "max_physical_episodes": 20,
+    "max_critic_updates": 2000,
+    "seeds": [
+      2001
+    ],
+    "collection_policy": "Actor congelado, determinístico, sem ruído (ações realmente produzidas pelo Actor)"
+  },
+  "critic_training": {
+    "architecture": "vsss_ai.ddpg.networks.Critic 256-256 (inalterada), inicialização nova",
+    "hyperparameters_from_profile": {
+      "critic_learning_rate": 0.001,
+      "gamma": 0.99,
+      "tau": 0.005,
+      "batch_size": 128,
+      "hidden_sizes": [
+        256,
+        256
+      ]
+    },
+    "update": "metade-Critic de DDPGAgent.update: alvo r + gamma*(1-terminated)*Q_alvo(s', actor_alvo(s')); MSE; soft update tau do Critic-alvo",
+    "terminated_vs_truncated": "terminated remove bootstrap; truncated (timeout) mantém bootstrap (protocolo DDPG existente)",
+    "data": "somente transições das 15 trajetórias critic_train desta etapa (nenhuma transição v1 histórica)",
+    "logging_every_updates": 100
+  },
+  "calibration": {
+    "reference": "retorno Monte Carlo descontado observado da MESMA política congelada (determinística), em trajetórias terminadas",
+    "sets": [
+      "in_sample: transições critic_train",
+      "out_of_sample: 5 trajetórias calibration_holdout"
+    ],
+    "truncated_episodes": "excluídos do erro de calibração (retorno verdadeiro desconhecido); reportados à parte",
+    "groups": [
+      "desfecho do episódio (contato/colisão/parede/timeout)",
+      "passos até o término (1, 2-5, 6-20, >20)",
+      "estagnação (deslocamento < 1 mm)"
+    ],
+    "action_sensitivity_diagnostic": "Q(s, a_actor + delta), delta em {-pi/2,-0.5,-0.25,0,0.25,0.5,pi/2,pi}; informativo (dados sem diversidade de ação)",
+    "base_reward_return_bounds": {
+      "upper": 11.98494332412792,
+      "upper_basis": "diagonal do campo + sucesso 10 (Etapa 13)"
+    }
+  },
+  "success_criteria_out_of_sample_terminated": {
+    "S1_numerical": "nenhum NaN/inf em perdas, Q ou alvos",
+    "S2_bias": "|média(Q - G)| <= 1.5",
+    "S3_rank": "correlação de Spearman(Q, G) >= 0.5",
+    "S4_bound": "fração de Q acima de 11.985 <= 5% e max Q <= 23.97 (2x limite) em todas as transições",
+    "S5_no_growth": "|média de Q no replay em 2000 atualizações - em 1500| <= 1.0",
+    "S6_actor_unchanged": "impressão digital dos pesos do Actor idêntica antes/depois da coleta e do aquecimento"
+  },
+  "interruption_criteria": [
+    "NaN ou infinito",
+    "max Q > 59.9 (5x limite) em dois registros consecutivos",
+    "dados incompatíveis (dimensão, modelo de colisão != v2)",
+    "alteração do Actor"
+  ],
+  "readiness_for_20B": "somente se S1-S6 forem atendidos; a limitação de diversidade de ação deve ser considerada explicitamente",
+  "prohibitions": {
+    "actor_updates": false,
+    "td3": false,
+    "reward_changes": false,
+    "architecture_changes": false,
+    "budget_expansion": false,
+    "final60_use": false
+  }
+}

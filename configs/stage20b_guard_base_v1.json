@@ -1,0 +1,7 @@
+{
+  "max_episode_mean_q": 23.9699,
+  "consecutive_q_violations": 5,
+  "max_contact_rate_drop": 0.3,
+  "consecutive_evaluation_violations": 2,
+  "rule": "2x o limite superior teórico do retorno da variante; queda de 30 p.p. vs avaliação inicial"
+}
